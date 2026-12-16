@@ -1,0 +1,199 @@
+import {
+  generatePracticeProblem,
+  generatedPracticeIds,
+  initialPracticeSeed,
+  nextPracticeSeed,
+} from "../lib/practice-generators.js";
+
+const expectedIds = [
+  "u12c-1", "u12c-2", "u12c-3", "u12v-1", "u12v-2", "u12v-3",
+  "u12d-1", "u12d-2", "u12d-3", "u12x-1", "u12x-2", "u12x-3",
+  "u12l-1", "u12l-2", "u12l-3", "u12q-1", "u12q-2", "u12q-3",
+  "v-1", "v-2", "v-3", "a-1", "a-2", "a-3", "c-1", "c-2", "c-3",
+  "t-1", "t-2", "t-3", "u13m-1", "u13m-2", "u13m-3",
+  "m-1", "m-2", "m-3", "p-1", "p-2", "p-3", "tp-1", "tp-2", "tp-3", "tp-4",
+  "cl-1", "cl-2", "cl-3", "ch-1", "ch-2", "ch-3", "g-1", "g-2", "g-3",
+  "d-1", "d-2", "d-3", "ex-1", "ex-2", "ex-3", "ex-4",
+  "lag-1", "lag-2", "lag-3", "lag-4", "lag-5",
+  "di-1", "di-2", "di-3", "di-4", "di-5", "di-6", "di-7", "di-8", "di-9",
+  "gr-1", "gr-2", "gr-3", "gr-4", "gr-5", "gr-6",
+  "pc-1", "pc-2", "pc-3", "pc-4", "pc-5", "pc-6", "pc-7", "pc-8",
+].sort();
+
+const actualIds = [...generatedPracticeIds].sort();
+if (JSON.stringify(actualIds) !== JSON.stringify(expectedIds)) {
+  const missing = expectedIds.filter((id) => !actualIds.includes(id));
+  const extra = actualIds.filter((id) => !expectedIds.includes(id));
+  throw new Error(`Generator coverage mismatch. Missing: ${missing.join(", ") || "none"}. Extra: ${extra.join(", ") || "none"}.`);
+}
+
+const newIds = new Set([
+  "lag-1", "lag-2", "lag-3", "lag-4", "lag-5",
+  "di-1", "di-2", "di-3", "di-4", "di-5", "di-6", "di-7", "di-8", "di-9",
+  "gr-1", "gr-2", "gr-3", "gr-4", "gr-5", "gr-6",
+  "pc-1", "pc-2", "pc-3", "pc-4", "pc-5", "pc-6", "pc-7", "pc-8",
+]);
+
+type Generated = ReturnType<typeof generatePracticeProblem>;
+
+function numeric(problem: Generated, key: string) {
+  const value = problem.parameters[key];
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new Error(`Generator ${problem.id} has an invalid numeric parameter ${key}.`);
+  }
+  return value;
+}
+
+function exact(actual: number, expected: number, problem: Generated, label: string) {
+  if (actual !== expected) {
+    throw new Error(`Generator ${problem.id} failed ${label}: expected ${expected}, received ${actual}, seed ${problem.seed}.`);
+  }
+}
+
+function validateNewMathematics(problem: Generated) {
+  const p = (key: string) => numeric(problem, key);
+  switch (problem.id) {
+    case "pc-1":
+      exact(p("areaNumerator"), p("b")**2-p("a")**2, problem, "sector radial area numerator");
+      if (!(p("a")>=1 && p("b")>p("a") && p("n")>0)) throw new Error(`Invalid pc-1 bounds at ${problem.seed}`);
+      break;
+    case "pc-2":
+      if (!["x", "y"].includes(String(problem.parameters.axis)) || p("a")<=0) throw new Error(`Invalid offset circle ${problem.seed}`);
+      break;
+    case "pc-3":
+      if (!(p("a")>=1 && p("b")>p("a") && p("n")>0)) throw new Error(`Invalid polar bounds at ${problem.seed}`);
+      break;
+    case "pc-4":
+      exact(p("numerator") / p("denominator"), p("c")*p("R")**(2*p("k")+2)/(p("k")+1), problem, "radial disk moment");
+      break;
+    case "pc-5":
+      exact(p("numerator") / p("denominator"), p("c")*(p("b")**2-p("a")**2)/(2*p("n")), problem, "annular density integral");
+      break;
+    case "pc-6":
+      exact(p("square"), p("R")**2, problem, "full Cartesian disk radius");
+      break;
+    case "pc-7":
+      exact(p("numerator")/3, 2*p("c")*p("R")**3/3, problem, "radial distance integral");
+      break;
+    case "pc-8":
+      exact(p("H"), p("R")**2+p("clearance"), problem, "nonnegative paraboloid height");
+      exact(p("numerator")/2, p("H")*p("R")**2-p("R")**4/2, problem, "paraboloid volume");
+      break;
+    case "gr-1":
+      exact(p("areaNumerator"), p("k") ** 3, problem, "Type I area numerator");
+      break;
+    case "gr-2":
+      exact(p("k"), 2 * p("s") ** 2, problem, "Type II meeting coordinates");
+      exact(p("areaNumerator"), 8 * p("s") ** 3, problem, "Type II area numerator");
+      break;
+    case "gr-3":
+      exact(p("resultNumerator"), p("c") * p("k") ** 4, problem, "curved integral numerator");
+      break;
+    case "gr-4":
+      exact(p("yMax"), p("k") ** 2, problem, "reversed order y boundary");
+      break;
+    case "gr-5":
+      exact(p("areaNumerator"), 3 * p("a") ** 2 + 4 * p("a") * p("b"), problem, "split area numerator");
+      break;
+    case "gr-6":
+      exact(p("resultNumerator"), p("c") * p("b") ** 3, problem, "triangular volume numerator");
+      break;
+    case "lag-1":
+      exact(p("radius"), p("k") * p("norm"), problem, "circle radius");
+      exact(p("maxX"), p("k") * p("a"), problem, "maximum x-coordinate");
+      exact(p("maxY"), p("k") * p("b"), problem, "maximum y-coordinate");
+      exact(p("maxX") ** 2 + p("maxY") ** 2, p("radius") ** 2, problem, "circle constraint");
+      exact(p("a") * p("maxX") + p("b") * p("maxY"), p("maxValue"), problem, "linear objective value");
+      break;
+    case "lag-2":
+      exact(p("radiusSquared"), 2 * p("s") ** 2, problem, "product circle constraint");
+      exact(p("extreme"), p("s") ** 2, problem, "product extrema");
+      break;
+    case "lag-3":
+      exact(p("perimeter"), 4 * p("side"), problem, "rectangle perimeter");
+      exact(p("maxArea"), p("side") ** 2, problem, "maximum rectangle area");
+      break;
+    case "lag-4":
+      exact(p("a") * p("x") + p("b") * p("y"), p("c"), problem, "line constraint");
+      exact(p("x") ** 2 + p("y") ** 2, p("minD2"), problem, "closest-point squared distance");
+      exact(p("distance") ** 2, p("minD2"), problem, "closest-point distance");
+      break;
+    case "lag-5":
+      exact(p("a") * p("x") + p("b") * p("y") + p("c") * p("z"), p("planeConstant"), problem, "plane constraint");
+      exact(p("x") ** 2 + p("y") ** 2 + p("z") ** 2, p("minValue"), problem, "three-variable objective");
+      exact(p("distance") ** 2, p("minValue"), problem, "three-variable distance");
+      break;
+    case "di-1":
+      exact(p("sum"), p("p") * p("n") * p("m") ** 2 / 2 + p("q") * p("m") * p("n") ** 2 / 2 + p("c") * p("m") * p("n"), problem, "midpoint Riemann sum");
+      break;
+    case "di-2":
+      if (!(p("x1") > p("x0") && p("y1") > p("y0"))) {
+        throw new Error(`Generator ${problem.id} produced invalid rectangle bounds for seed ${problem.seed}.`);
+      }
+      break;
+    case "di-3":
+    case "di-4":
+      exact(p("resultNumerator"), p("p") * p("b") * p("a") ** 2 + p("q") * p("a") * p("b") ** 2 + 2 * p("c") * p("a") * p("b"), problem, "affine double integral");
+      break;
+    case "di-5":
+      exact(p("resultNumerator"), p("coefficientValue") * p("a") ** (p("xPower") + 1) * p("b") ** (p("yPower") + 1), problem, "separable numerator");
+      exact(p("resultDenominator"), (p("xPower") + 1) * (p("yPower") + 1), problem, "separable denominator");
+      break;
+    case "di-6":
+      exact(p("result"), 2 * p("k"), problem, "efficient-order integral");
+      break;
+    case "di-7":
+      exact(p("h") - p("p") * p("a") - p("q") * p("b"), p("clearance"), problem, "surface clearance");
+      exact(p("resultNumerator"), 2 * p("h") * p("a") * p("b") - p("p") * p("b") * p("a") ** 2 - p("q") * p("a") * p("b") ** 2, problem, "volume beneath surface");
+      break;
+    case "di-8":
+      exact(p("gapConstant") - p("p") * p("a") - p("q") * p("b"), p("clearance"), problem, "between-surfaces clearance");
+      exact(p("topConstant"), p("base") + p("gapConstant"), problem, "top surface constant");
+      exact(p("resultNumerator"), 2 * p("gapConstant") * p("a") * p("b") - p("p") * p("b") * p("a") ** 2 - p("q") * p("a") * p("b") ** 2, problem, "volume between surfaces");
+      break;
+    case "di-9":
+      exact(p("averageNumerator"), 2 * p("c") + p("p") * p("a") + p("q") * p("b"), problem, "average-value numerator");
+      exact(p("totalNumerator"), p("averageNumerator") * p("a") * p("b"), problem, "average-value total");
+      break;
+  }
+}
+
+let generated = 0;
+let mathematicallyValidated = 0;
+for (const id of actualIds) {
+  let seed = initialPracticeSeed(id);
+  const signatures = new Set<string>();
+
+  for (let index = 0; index < 200; index += 1) {
+    const problem = generatePracticeProblem(id, seed);
+    if (!problem.prompt || !problem.answer || !problem.hint || problem.steps.length < 2) {
+      throw new Error(`Generator ${id} returned an incomplete problem for seed ${seed}.`);
+    }
+
+    const values = [
+      problem.prompt,
+      problem.answer,
+      ...(problem.display ? [problem.display] : []),
+      ...problem.steps.flatMap((step) => [step.explanation, ...(step.math ? [step.math] : [])]),
+    ];
+    if (values.some((value) => /NaN|undefined|Infinity/.test(value))) {
+      throw new Error(`Generator ${id} returned an invalid numeric value for seed ${seed}.`);
+    }
+
+    if (newIds.has(id)) {
+      validateNewMathematics(problem);
+      mathematicallyValidated += 1;
+    }
+
+    signatures.add(`${problem.prompt}|${problem.display ?? ""}|${problem.answer}`);
+    seed = nextPracticeSeed(seed);
+    generated += 1;
+  }
+
+  if (signatures.size < 2) {
+    throw new Error(`Generator ${id} did not vary across 200 seeds.`);
+  }
+}
+
+console.log(`Validated ${generated} instances across all ${actualIds.length} practice generators.`);
+console.log(`Mathematically validated ${mathematicallyValidated} instances across all ${newIds.size} new generator families.`);

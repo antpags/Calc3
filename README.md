@@ -1,0 +1,163 @@
+> **Current development build: 1.3.0-beta.2.** Section 15.3 adds lesson 23 and eight new practice families (87 total). See `BETA-2-RELEASE.md` for new features, verified tests and uncompleted build/browser QA. This is a separate development snapshot: do not deploy without review.
+
+# Multivariable Calculus
+
+A responsive multivariable-calculus study site built with Next.js, TypeScript, React, Tailwind CSS, and KaTeX.
+
+## Included learning modules
+
+The 22-module course is organized by Stewart Calculus Units 12–15.
+
+### Unit 12 — Vectors and the Geometry of Space
+
+1. Three-dimensional coordinate systems (12.1)
+2. Vectors in space (12.2)
+3. Dot product and projections (12.3)
+4. The cross product (12.4)
+5. Equations of lines and planes (12.5)
+6. Cylinders and quadric surfaces (12.6)
+
+### Unit 13 — Vector Functions
+
+7. Vector-valued functions (13.1–13.2)
+8. Arc length (13.3)
+9. Curvature (13.3)
+10. The TNB / Frenet frame (13.3)
+11. Motion in space (13.4)
+
+### Unit 14 — Functions of Several Variables
+
+12. Multivariable functions (14.1–14.2)
+13. Partial derivatives (14.3)
+14. Tangent planes, normal lines, and linearization (14.4)
+15. Clairaut's theorem (14.3)
+16. The multivariable chain rule (14.5)
+17. The gradient (14.6)
+18. Directional derivatives (14.6)
+19. Extrema and the Second Derivative Test (14.7)
+20. Lagrange Multipliers (14.8)
+
+### Unit 15 — Multiple Integrals
+
+21. Double Integrals over Rectangles (15.1)
+22. Double Integrals over General Regions (15.2) — Type I/II slices, reversing order, splitting, and area/volume
+
+Each module includes learning objectives, core formulas, concept explanations, step-by-step worked examples, infinite parameterized practice generators, collapsible hints and computed steps, local progress tracking, and related-topic navigation. Selected modules include opt-in Desmos embeds.
+
+## Infinite practice generators
+
+All 79 practice cards across Units 12–15 are backed by typed generator functions in `lib/practice-generators.ts`. Each generator:
+
+- samples a fresh set of parameters from a seeded pseudo-random stream;
+- constructs the prompt and mathematical display from those parameters;
+- computes the exact answer in code;
+- computes labeled worked steps from the same values;
+- provides a **New problem** button and a **Show steps** control; and
+- starts from a deterministic seed so server and client rendering remain hydration-safe.
+
+The generator verification script creates 200 versions of every practice type and checks coverage, required fields, invalid numeric output, and variation. It also recomputes mathematical invariants for every generated instance in the 20 Lagrange-multiplier and double-integral families, including six Section 15.2 families.
+
+## Interaction and design
+
+- Persistent collapsible course navigation
+- `Cmd/Ctrl + K` or `/` topic search
+- Responsive mobile drawer
+- Step-by-step example reveals
+- Collapsible hints and code-computed worked steps
+- An infinite **New problem** generator on every practice card
+- Browser-local module and problem progress
+- Keyboard-visible focus states and reduced-motion support
+- Black-and-gold collegiate visual system with serif headings
+- KaTeX output with accessible MathML
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Quality checks
+
+```bash
+npm run typecheck
+npm run test:generators
+npm run build
+```
+
+## Deployment guidance for the unchanged v1.2.0 baseline
+
+**Do not deploy this beta package as-is.** Install dependencies, run full typecheck, build, visual/browser and progress regression checks before any separate deployment decision. The commands below are inherited baseline instructions, not an authorization to deploy.
+
+## Deploy to Vercel
+
+### Clean project-root requirement
+
+This deployment package is intentionally flat: `package.json`, `app/`, `components/`, `lib/`, and `vercel.json` are at the archive root. Deploy the directory that directly contains `package.json`. Do not place an older `multivariable-calculus` project copy inside this directory, and remove any previously extracted Units 12–14 folders from the repository before committing this version.
+
+### From GitHub
+
+1. Create a new GitHub repository.
+2. Push this project to the repository.
+3. In Vercel, select **Add New → Project** and import the repository.
+4. Keep the detected framework as **Next.js**.
+5. Deploy. No environment variables are required.
+
+### With the Vercel CLI
+
+```bash
+npm i -g vercel
+vercel
+```
+
+## Push to GitHub
+
+```bash
+git init
+git add .
+git commit -m "Build multivariable calculus study site"
+git branch -M main
+git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
+git push -u origin main
+```
+
+## Project structure
+
+```text
+app/
+  learn/[slug]/page.tsx   # statically generated lesson route
+  globals.css             # visual system and global utilities
+  layout.tsx              # shell, metadata, analytics
+components/               # interactive UI and lesson components
+lib/content.ts            # typed curriculum index and Units 13–14 content
+lib/content-types.ts      # shared Module and lesson data contracts
+lib/practice-generators.ts # parameter sampling, answers, and worked steps
+lib/unit12-content.ts     # Unit 12 lessons, examples, and practice
+lib/unit13-motion.ts      # Section 13.4 lesson, examples, and practice
+lib/unit14-lagrange.ts    # Section 14.8 lesson, examples, and practice
+lib/unit15-content.ts     # Original Section 15.1
+lib/unit15-general-regions.ts # Additive Section 15.2 module
+components/region-slice-lab.tsx # Section 15.2 SVG interaction
+docs/HARMONIZED-LESSON-STANDARD.md # Lesson integration standard
+scripts/verify-generators.mts # stress test for every generator
+```
+
+## Content maintenance
+
+Curriculum data lives in the typed files under `lib/`. Add or revise a module in the exported course arrays; lesson routes, chapter groupings, navigation, and search results are generated automatically.
+
+## Privacy
+
+Progress is stored only in the visitor's browser with `localStorage`. The Desmos iframe is not loaded until the visitor chooses **Load interactive Desmos graph**.
+
+## Section 15.2 integration (development only)
+
+This additive lesson is derived from the harmonized Unit 15 student LaTeX notes and teacher key. It introduces an interactive SVG slice lab and six new code-computed practice generator families, `gr-1` through `gr-6`, while keeping all 73 existing generators, their IDs and their initial seeds. Existing lesson URLs, progress storage keys, KaTeX and Desmos support remain unchanged. No deployment or repository update is performed by this package.
+
+See `docs/HARMONIZED-LESSON-STANDARD.md` for source attribution, QA requirements, and the integration convention for future sections.
+
+### Verification status for this development copy
+
+The 79-family seeded mathematics audit has passed using `node scripts/verify-offline.mjs` (15,800 generated instances, 4,000 invariant checks across 20 recently added families). Full Next.js typecheck and production build were **not** run because both the configured npm package feed and the public npm registry returned HTTP 403 for `@types/node` in this workspace. This code has not been rendered/tested in a browser, and no deployment was attempted. After dependencies are accessible, rerun the standard checks above and inspect the SVG slice lab and progress persistence.
