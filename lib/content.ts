@@ -4,6 +4,7 @@ import { lagrangeMultipliersModule } from "@/lib/unit14-lagrange";
 import { unit15Modules } from "@/lib/unit15-content";
 import { generalRegionsModule } from "@/lib/unit15-general-regions";
 import { polarModule } from "@/lib/unit15-polar";
+import { surfaceAreaModule } from "@/lib/unit15-surface-area";
 import type { Module } from "@/lib/content-types";
 
 export type {
@@ -1601,6 +1602,7 @@ export const modules: Module[] = [
   ...unit15Modules,
   generalRegionsModule,
   polarModule,
+  surfaceAreaModule,
 ];
 
 export const moduleBySlug = (slug: string): Module | undefined =>

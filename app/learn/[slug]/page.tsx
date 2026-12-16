@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   FlaskConical,
   Lightbulb,
   ListChecks,
@@ -18,22 +17,23 @@ import { PracticeSet } from "@/components/practice-set";
 import { RegionSliceLab } from "@/components/region-slice-lab";
 import { PolarRegionExplorer, PolarAreaElementExplorer, CartesianToPolarConverter, PolarExampleDiagram } from "@/components/polar-explorers";
 import { WorkedExample } from "@/components/worked-example";
+import { SurfaceTiltExplorer, RadialSurfaceAreaExplorer, SurfaceExampleDiagram } from "@/components/surface-area-explorers";
 import { getAdjacentModules, moduleBySlug, modules } from "@/lib/content";
 import type { Module } from "@/lib/content-types";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return modules.map((module) => ({ slug: module.slug }));
+  return modules.map((lessonModule) => ({ slug: lessonModule.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const module = moduleBySlug(slug);
-  if (!module) return {};
+  const lessonModule = moduleBySlug(slug);
+  if (!lessonModule) return {};
   return {
-    title: module.title,
-    description: module.summary,
+    title: lessonModule.title,
+    description: lessonModule.summary,
   };
 }
 
@@ -77,6 +77,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           <a href="#concepts" className="hover:text-gold-300">Core ideas</a>
           {currentModule.section === "15.2" && <a href="#region-lab" className="hover:text-gold-300">Slice lab</a>}
           {currentModule.section === "15.3" && <a href="#polar-lab" className="hover:text-gold-300">Polar explorers</a>}
+          {currentModule.section === "15.5" && <a href="#surface-lab" className="hover:text-gold-300">Surface labs</a>}
           <a href="#examples" className="hover:text-gold-300">Worked examples</a>
           <a href="#practice" className="hover:text-gold-300">Practice</a>
           {currentModule.desmos && <a href="#explore" className="hover:text-gold-300">Explore</a>}
@@ -126,6 +127,17 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
             </>
           )}
 
+          {currentModule.section === "15.5" && (
+            <>
+              <div className="my-16 gold-rule" />
+              <section id="surface-lab" className="scroll-mt-32">
+                <SectionLabel icon={<Network className="h-4 w-4" />} text="Interactive surface-area labs" />
+                <h2 className="serif mb-7 mt-4 text-3xl font-semibold sm:text-4xl">Measure the surface, not just its shadow.</h2>
+                <div className="space-y-6"><SurfaceTiltExplorer /><RadialSurfaceAreaExplorer /></div>
+              </section>
+            </>
+          )}
+
           <div className="my-16 gold-rule" />
 
           <section id="concepts" className="scroll-mt-32">
@@ -156,7 +168,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               <p className="max-w-md text-sm leading-6 text-stone-500">Open one step at a time, or display the full solution when reviewing.</p>
             </div>
             <div className="mt-9 space-y-4">
-              {currentModule.workedExamples.map((example, index) => <WorkedExample key={example.title} example={example} index={index} diagram={currentModule.section === "15.3" ? <PolarExampleDiagram index={index} /> : undefined} />)}
+              {currentModule.workedExamples.map((example, index) => <WorkedExample key={example.title} example={example} index={index} diagram={currentModule.section === "15.3" ? <PolarExampleDiagram index={index} /> : currentModule.section === "15.5" ? <SurfaceExampleDiagram index={index} /> : undefined} />)}
             </div>
           </section>
 

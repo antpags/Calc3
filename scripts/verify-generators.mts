@@ -18,6 +18,7 @@ const expectedIds = [
   "di-1", "di-2", "di-3", "di-4", "di-5", "di-6", "di-7", "di-8", "di-9",
   "gr-1", "gr-2", "gr-3", "gr-4", "gr-5", "gr-6",
   "pc-1", "pc-2", "pc-3", "pc-4", "pc-5", "pc-6", "pc-7", "pc-8",
+  "sa-1", "sa-2", "sa-3", "sa-4", "sa-5", "sa-6", "sa-7", "sa-8",
 ].sort();
 
 const actualIds = [...generatedPracticeIds].sort();
@@ -32,6 +33,7 @@ const newIds = new Set([
   "di-1", "di-2", "di-3", "di-4", "di-5", "di-6", "di-7", "di-8", "di-9",
   "gr-1", "gr-2", "gr-3", "gr-4", "gr-5", "gr-6",
   "pc-1", "pc-2", "pc-3", "pc-4", "pc-5", "pc-6", "pc-7", "pc-8",
+  "sa-1", "sa-2", "sa-3", "sa-4", "sa-5", "sa-6", "sa-7", "sa-8",
 ]);
 
 type Generated = ReturnType<typeof generatePracticeProblem>;
@@ -53,6 +55,30 @@ function exact(actual: number, expected: number, problem: Generated, label: stri
 function validateNewMathematics(problem: Generated) {
   const p = (key: string) => numeric(problem, key);
   switch (problem.id) {
+    case "sa-1": case "sa-8":
+      exact(p("k"), 1+p("a")**2+p("b")**2, problem, "planar scale squared");
+      exact(p("shadow"),p("width")*p("height"),problem,"rectangular shadow");
+      break;
+    case "sa-2":
+      exact(p("k"),1+p("a")**2+p("b")**2,problem,"octant plane tilt");
+      exact(p("shadowNumerator")/p("shadowDenominator"),p("h")**2/(2*p("a")*p("b")),problem,"intercept shadow triangle");
+      break;
+    case "sa-3":
+      if (!["x","y"].includes(String(problem.parameters.axis))) throw new Error("Invalid projection axis");
+      exact(p("k"),1+p("a")**2+p("b")**2,problem,"alternate plane tilt");
+      exact(p("shadow"),p("w")*p("h"),problem,"alternate rectangle area");
+      break;
+    case "sa-4": case "sa-5": case "sa-6":
+      exact(p("q"), (problem.id==="sa-4"?1:4)*p("c")**2, problem,"radial gradient factor");
+      exact(p("K"),1+p("q")*p("R")**2,problem,"radial bound substitution");
+      if (!(p("K")>1)) throw new Error("Invalid radial upper bound");
+      break;
+    case "sa-7":
+      exact(p("k"),1+p("c")**2,problem,"cone slope");
+      exact(p("ring"),p("b")**2-p("a")**2,problem,"annular shadow");
+      if (!(p("a")>0 && p("b")>p("a"))) throw new Error("Apex must not lie in annulus");
+      break;
+
     case "pc-1":
       exact(p("areaNumerator"), p("b")**2-p("a")**2, problem, "sector radial area numerator");
       if (!(p("a")>=1 && p("b")>p("a") && p("n")>0)) throw new Error(`Invalid pc-1 bounds at ${problem.seed}`);
