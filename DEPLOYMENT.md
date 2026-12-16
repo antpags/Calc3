@@ -1,3 +1,5 @@
+> **Beta.4 development hold:** Do not deploy before completing dependency installation, typecheck, lint, production build and interactive browser smoke tests. The new `/learn/triple-integrals` lesson is not a production release. See `BETA-4-RELEASE.md`; sections below describe prior beta.3 release procedure.
+
 # Vercel Deployment
 
 This is the flat development website package for v1.3.0-beta.3 (24 modules, 95 generators). It does not alter the protected v1.2.0 baseline or deploy anything.

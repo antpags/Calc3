@@ -1,3 +1,7 @@
+> **Development update (v1.3.0-beta.5, not deployed):** Section 15.6 now also embeds the original [Triple Integral Coordinate Lab](public/labs/triple_integral_coordinate_lab_calc3_theme.html) in its existing lesson. The original HTML, Three.js interaction, MathJax, coordinate comparisons, prior Section 15.6 explorers, 25 lessons, 104 generators and local progress system are preserved. See `BETA-5-COORDINATE-LAB.md`.
+
+> **Development update (v1.3.0-beta.4, unreleased):** Section 15.6 Triple Integrals is now at `/learn/triple-integrals`. This ZIP contains 25 lessons and 104 parameterized practice generators. See `BETA-4-RELEASE.md` and `docs/SECTION-15.6-ALIGNMENT.md` for new features and verification. Historical beta.3 documentation below describes the previous 24-lesson/95-generator release; the protected v1.2.0 site and deployment are unchanged.
+
 > **Current development package: 1.3.0-beta.3, consolidated build/security patch (2026-12-16).** 24 lessons and 95 generator families. See `BETA-3-PATCH-VERIFICATION.md` for the exact corrections, offline verification and outstanding npm/build checks. The protected v1.2.0 release, GitHub and Vercel are unchanged.
 
 # Multivariable Calculus
