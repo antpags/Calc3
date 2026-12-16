@@ -5,6 +5,7 @@ import { unit15Modules } from "@/lib/unit15-content";
 import { generalRegionsModule } from "@/lib/unit15-general-regions";
 import { polarModule } from "@/lib/unit15-polar";
 import { surfaceAreaModule } from "@/lib/unit15-surface-area";
+import { tripleIntegralsModule } from "@/lib/unit15-triple-integrals";
 import type { Module } from "@/lib/content-types";
 
 export type {
@@ -1603,6 +1604,7 @@ export const modules: Module[] = [
   generalRegionsModule,
   polarModule,
   surfaceAreaModule,
+  tripleIntegralsModule,
 ];
 
 export const moduleBySlug = (slug: string): Module | undefined =>

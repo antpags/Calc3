@@ -19,6 +19,7 @@ const expectedIds = [
   "gr-1", "gr-2", "gr-3", "gr-4", "gr-5", "gr-6",
   "pc-1", "pc-2", "pc-3", "pc-4", "pc-5", "pc-6", "pc-7", "pc-8",
   "sa-1", "sa-2", "sa-3", "sa-4", "sa-5", "sa-6", "sa-7", "sa-8",
+  "ti-1", "ti-2", "ti-3", "ti-4", "ti-5", "ti-6", "ti-7", "ti-8", "ti-9",
 ].sort();
 
 const actualIds = [...generatedPracticeIds].sort();
@@ -34,6 +35,7 @@ const newIds = new Set([
   "gr-1", "gr-2", "gr-3", "gr-4", "gr-5", "gr-6",
   "pc-1", "pc-2", "pc-3", "pc-4", "pc-5", "pc-6", "pc-7", "pc-8",
   "sa-1", "sa-2", "sa-3", "sa-4", "sa-5", "sa-6", "sa-7", "sa-8",
+  "ti-1", "ti-2", "ti-3", "ti-4", "ti-5", "ti-6", "ti-7", "ti-8", "ti-9",
 ]);
 
 type Generated = ReturnType<typeof generatePracticeProblem>;
@@ -55,6 +57,31 @@ function exact(actual: number, expected: number, problem: Generated, label: stri
 function validateNewMathematics(problem: Generated) {
   const p = (key: string) => numeric(problem, key);
   switch (problem.id) {
+    case "ti-1":
+      exact(p("result"), p("a")*p("b")*p("c")*(p("p")*p("a")+p("q")*p("b")+p("s")*p("c"))/2, problem,"affine box integral");
+      break;
+    case "ti-2":
+      exact(p("result"),p("k")*p("a")**(p("p")+1)*p("b")**(p("q")+1)*p("c")**(p("s")+1)/((p("p")+1)*(p("q")+1)*(p("s")+1)),problem,"power integral");
+      break;
+    case "ti-3": case "ti-7":
+      exact(p("result"),p("L")**3/6,problem,"tetrahedron volume");
+      break;
+    case "ti-4":
+      exact(p("result"),p("k")*p("L")**4/24,problem,"tetrahedron moment");
+      break;
+    case "ti-5":
+      exact(p("result"),p("k")+(p("p")*p("a")+p("q")*p("b")+p("s")*p("c"))/2,problem,"box average");
+      break;
+    case "ti-6":
+      exact(p("mass"),p("a")*p("b")*p("c")*(p("rho")+p("p")*p("a")/2+p("q")*p("b")/2),problem,"box mass");
+      break;
+    case "ti-8":
+      exact(p("result"),p("A")*p("B")*p("C")/6,problem,"plane intercept volume");
+      break;
+    case "ti-9":
+      exact(p("result"),0,problem,"odd symmetry");
+      if (p("power")%2!==1) throw new Error("Symmetry exponent must be odd");
+      break;
     case "sa-1": case "sa-8":
       exact(p("k"), 1+p("a")**2+p("b")**2, problem, "planar scale squared");
       exact(p("shadow"),p("width")*p("height"),problem,"rectangular shadow");

@@ -18,6 +18,8 @@ import { RegionSliceLab } from "@/components/region-slice-lab";
 import { PolarRegionExplorer, PolarAreaElementExplorer, CartesianToPolarConverter, PolarExampleDiagram } from "@/components/polar-explorers";
 import { WorkedExample } from "@/components/worked-example";
 import { SurfaceTiltExplorer, RadialSurfaceAreaExplorer, SurfaceExampleDiagram } from "@/components/surface-area-explorers";
+import { VolumeBoxExplorer, TetrahedronOrderExplorer, TripleIntegralExampleDiagram } from "@/components/triple-integral-explorers";
+import { TripleIntegralCoordinateLab } from "@/components/triple-integral-coordinate-lab";
 import { getAdjacentModules, moduleBySlug, modules } from "@/lib/content";
 import type { Module } from "@/lib/content-types";
 
@@ -78,6 +80,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           {currentModule.section === "15.2" && <a href="#region-lab" className="hover:text-gold-300">Slice lab</a>}
           {currentModule.section === "15.3" && <a href="#polar-lab" className="hover:text-gold-300">Polar explorers</a>}
           {currentModule.section === "15.5" && <a href="#surface-lab" className="hover:text-gold-300">Surface labs</a>}
+          {currentModule.section === "15.6" && <><a href="#triple-lab" className="hover:text-gold-300">Solid labs</a><a href="#coordinate-lab" className="hover:text-gold-300">Coordinate lab</a></>}
           <a href="#examples" className="hover:text-gold-300">Worked examples</a>
           <a href="#practice" className="hover:text-gold-300">Practice</a>
           {currentModule.desmos && <a href="#explore" className="hover:text-gold-300">Explore</a>}
@@ -138,6 +141,31 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
             </>
           )}
 
+          {currentModule.section === "15.6" && (
+            <>
+              <div className="my-16 gold-rule" />
+              <section id="triple-lab" className="scroll-mt-32">
+                <SectionLabel icon={<Network className="h-4 w-4" />} text="Interactive triple-integral labs" />
+                <h2 className="serif mb-7 mt-4 text-3xl font-semibold sm:text-4xl">See the cells and sweep the solid.</h2>
+                <div className="space-y-6"><VolumeBoxExplorer /><TetrahedronOrderExplorer /></div>
+              </section>
+              <div className="my-16 gold-rule" />
+              <section id="coordinate-lab" className="scroll-mt-32" aria-labelledby="coordinate-lab-heading">
+                <SectionLabel icon={<Network className="h-4 w-4" />} text="Interactive coordinate comparison" />
+                <h2 id="coordinate-lab-heading" className="serif mb-4 mt-4 text-3xl font-semibold sm:text-4xl">One solid. Three coordinate systems.</h2>
+                <p className="mb-7 max-w-3xl text-sm leading-7 text-stone-400">
+                  Compare rectangular prisms, cylindrical wedges, and spherical sectors using the same region and integrand.
+                  Rotate and zoom the 3D solids, change the partitions, and inspect their Jacobians and integral solutions.
+                </p>
+                <TripleIntegralCoordinateLab />
+                <p className="mt-4 text-xs leading-6 text-stone-500">
+                  For the largest 3D workspace, <a href="/labs/triple_integral_coordinate_lab_calc3_theme.html" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-300 underline underline-offset-4 hover:text-gold-200">open the coordinate lab in its own tab</a>.
+                  Its interactive models and mathematical typesetting require an internet connection to load Three.js and MathJax.
+                </p>
+              </section>
+            </>
+          )}
+
           <div className="my-16 gold-rule" />
 
           <section id="concepts" className="scroll-mt-32">
@@ -168,7 +196,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               <p className="max-w-md text-sm leading-6 text-stone-500">Open one step at a time, or display the full solution when reviewing.</p>
             </div>
             <div className="mt-9 space-y-4">
-              {currentModule.workedExamples.map((example, index) => <WorkedExample key={example.title} example={example} index={index} diagram={currentModule.section === "15.3" ? <PolarExampleDiagram index={index} /> : currentModule.section === "15.5" ? <SurfaceExampleDiagram index={index} /> : undefined} />)}
+              {currentModule.workedExamples.map((example, index) => <WorkedExample key={example.title} example={example} index={index} diagram={currentModule.section === "15.3" ? <PolarExampleDiagram index={index} /> : currentModule.section === "15.5" ? <SurfaceExampleDiagram index={index} /> : currentModule.section === "15.6" ? <TripleIntegralExampleDiagram index={index} /> : undefined} />)}
             </div>
           </section>
 

@@ -1011,6 +1011,103 @@ const generators: Record<string, Generator> = {
       ],`A(S)=${shadow}\sqrt{${k}},\quad A(S)/A(D)=\sqrt{${k}}`);
   },
 
+  // Additive Stewart Section 15.6; previous 95 generator functions/IDs are untouched.
+  "ti-1": (r) => {
+    const a=r.int(1,4),b=r.int(1,4),c=r.int(1,4),p=r.int(1,4),q=r.int(1,4),s=r.int(1,4);
+    const numerator=a*b*c*(p*a+q*b+s*c), result=numerator/2;
+    return body({a,b,c,p,q,s,numerator,result},
+      `Evaluate the triple integral over 0≤x≤${a}, 0≤y≤${b}, 0≤z≤${c}.`, String.raw`\int_0^{${c}}\int_0^{${b}}\int_0^{${a}}(${p}x+${q}y+${s}z)\,dx\,dy\,dz`,
+      "Integrate x first; on a box each linear coordinate has average equal to its midpoint.",[
+        {label:"Identify the box",explanation:"The box has volume abc.",math:String.raw`V=${a}\cdot${b}\cdot${c}=${a*b*c}`},
+        {label:"Compute the average",explanation:"The mean of x on [0,a] is a/2, and likewise for y and z.",math:String.raw`\overline f=\frac{${p}(${a})+${q}(${b})+${s}(${c})}{2}`},
+        {label:"Integrate",explanation:"Total integral equals volume times average.",math:String.raw`I=${fraction(numerator,2)}`},
+      ],String.raw`\boxed{${fraction(numerator,2)}}`);
+  },
+  "ti-2": (r) => {
+    const a=r.int(1,4),b=r.int(1,4),c=r.int(1,4),p=r.int(1,3),q=r.int(1,3),s=r.int(1,3),k=r.int(1,4);
+    const numerator=k*a**(p+1)*b**(q+1)*c**(s+1),denominator=(p+1)*(q+1)*(s+1),result=numerator/denominator;
+    return body({a,b,c,p,q,s,k,numerator,denominator,result},
+      `Integrate a separable monomial over the rectangular box with side lengths ${a}, ${b}, and ${c}.`,String.raw`\int_0^{${a}}\int_0^{${b}}\int_0^{${c}}${k}x^{${p}}y^{${q}}z^{${s}}\,dz\,dy\,dx`,
+      "Use Fubini: factor the integral into three one-variable power integrals.",[
+        {label:"Separate",explanation:"Each bound is constant and the integrand is a product.",math:String.raw`I=${k}\left(\int_0^{${a}}x^{${p}}dx\right)\left(\int_0^{${b}}y^{${q}}dy\right)\left(\int_0^{${c}}z^{${s}}dz\right)`},
+        {label:"Integrate powers",explanation:"Apply the power rule to each coordinate.",math:String.raw`I=${k}\frac{${a}^{${p+1}}}{${p+1}}\frac{${b}^{${q+1}}}{${q+1}}\frac{${c}^{${s+1}}}{${s+1}}`},
+        {label:"Simplify",explanation:"Combine numerator and denominator exactly.",math:String.raw`I=${fraction(numerator,denominator)}`},
+      ],String.raw`\boxed{${fraction(numerator,denominator)}}`);
+  },
+  "ti-3": (r) => {
+    const L=r.int(1,8),numerator=L**3,result=numerator/6;
+    return body({L,numerator,result},
+      `Find the volume of the first-octant tetrahedron x+y+z≤${L}.`,undefined,
+      `Project onto the xy triangle and integrate vertical height ${L}−x−y.`,[
+        {label:"Project",explanation:"The shadow satisfies x+y≤L with nonnegative x and y.",math:String.raw`0\le x\le${L},\quad0\le y\le${L}-x`},
+        {label:"Sweep vertically",explanation:"Each z-fiber starts at the floor and ends at the plane.",math:String.raw`V=\int_0^{${L}}\int_0^{${L}-x}\int_0^{${L}-x-y}1\,dz\,dy\,dx`},
+        {label:"Evaluate",explanation:"For intercepts L,L,L, the tetrahedron volume is L³/6.",math:String.raw`V=\frac{${L}^3}{6}=${fraction(numerator,6)}`},
+      ],String.raw`\boxed{${fraction(numerator,6)}}`);
+  },
+  "ti-4": (r) => {
+    const L=r.int(1,7),k=r.int(1,5),numerator=k*L**4,denominator=24,result=numerator/denominator;
+    return body({L,k,numerator,denominator,result},
+      `Evaluate the x-moment of the tetrahedron x+y+z≤${L}, x,y,z≥0.`,String.raw`\iiint_E ${k}x\,dV`,
+      "The centroid has x-coordinate L/4 and the tetrahedron's volume is L³/6.",[
+        {label:"Set up",explanation:"Use the same triangular projection as the volume calculation.",math:String.raw`I=\int_0^{${L}}\int_0^{${L}-x}\int_0^{${L}-x-y}${k}x\,dz\,dy\,dx`},
+        {label:"Integrate inner variables",explanation:"The y,z cross-section is a right triangle with area (L−x)²/2.",math:String.raw`I=\frac{${k}}2\int_0^{${L}}x(${L}-x)^2\,dx`},
+        {label:"Finish",explanation:"The integral is k L⁴/24, also centroid x times mass at constant weight k.",math:String.raw`I=${fraction(numerator,denominator)}`},
+      ],String.raw`\boxed{${fraction(numerator,denominator)}}`);
+  },
+  "ti-5": (r) => {
+    const a=r.int(1,5),b=r.int(1,5),c=r.int(1,5),p=r.int(1,4),q=r.int(1,4),s=r.int(1,4),k=r.int(1,6);
+    const numerator=2*k+p*a+q*b+s*c,denominator=2,result=numerator/denominator;
+    return body({a,b,c,p,q,s,k,numerator,denominator,result},
+      `Find the average value of f=${k}+${p}x+${q}y+${s}z over [0,${a}]×[0,${b}]×[0,${c}].`,undefined,
+      "Divide the triple integral by volume, or evaluate the affine function at the box center.",[
+        {label:"Volume",explanation:"Multiply the three side lengths.",math:String.raw`V=${a*b*c}`},
+        {label:"Average",explanation:"For an affine function, the mean is its value at the center.",math:String.raw`\overline f=${k}+${p}\frac{${a}}2+${q}\frac{${b}}2+${s}\frac{${c}}2`},
+        {label:"Simplify",explanation:"Combine into a single exact rational number.",math:String.raw`\overline f=${fraction(numerator,denominator)}`},
+      ],String.raw`\boxed{${fraction(numerator,denominator)}}`);
+  },
+  "ti-6": (r) => {
+    const a=r.int(1,5),b=r.int(1,5),c=r.int(1,4),rho=r.int(1,5),p=r.int(1,4),q=r.int(1,4);
+    const numerator=a*b*c*(2*rho+p*a+q*b),denominator=2,mass=numerator/2;
+    return body({a,b,c,rho,p,q,numerator,denominator,mass},
+      `Find the mass of the box [0,${a}]×[0,${b}]×[0,${c}] with density ρ=${rho}+${p}x+${q}y.`,undefined,
+      "Integrate density, not 1; multiply the average density by the volume.",[
+        {label:"Volume and density",explanation:"The density is nonnegative throughout the box.",math:String.raw`V=${a*b*c},\quad\rho(x,y,z)=${rho}+${p}x+${q}y`},
+        {label:"Set up mass",explanation:"There is no Jacobian in rectangular coordinates.",math:String.raw`m=\int_0^{${a}}\int_0^{${b}}\int_0^{${c}}(${rho}+${p}x+${q}y)\,dz\,dy\,dx`},
+        {label:"Calculate",explanation:"Mass is volume times the mean density.",math:String.raw`m=${a*b*c}\left(${rho}+\frac{${p*a}}2+\frac{${q*b}}2\right)=${fraction(numerator,2)}`},
+      ],String.raw`\boxed{${fraction(numerator,2)}}`);
+  },
+  "ti-7": (r) => {
+    const L=r.int(2,8),order=r.pick(["dy dx dz","dx dy dz","dz dx dy"] as const),numerator=L**3,result=numerator/6;
+    const bounds=order==="dy dx dz"?String.raw`\int_0^{${L}}\int_0^{${L}-z}\int_0^{${L}-x-z}1\,dy\,dx\,dz`:order==="dx dy dz"?String.raw`\int_0^{${L}}\int_0^{${L}-z}\int_0^{${L}-y-z}1\,dx\,dy\,dz`:String.raw`\int_0^{${L}}\int_0^{${L}-y}\int_0^{${L}-x-y}1\,dz\,dx\,dy`;
+    return body({L,order,numerator,result},
+      `Rewrite the volume of x+y+z≤${L}, x,y,z≥0, in the order ${order}, and evaluate it.`,undefined,
+      "Read differentials left to right: the leftmost differential is inner; the rightmost is outer.",[
+        {label:"Describe the same solid",explanation:"Use nonnegative coordinates with their sum at most L.",math:String.raw`E=\{x,y,z\ge0:\ x+y+z\le ${L}\}`},
+        {label:"Choose new bounds",explanation:"Bounds of an inner variable use only the outer variables.",math:bounds},
+        {label:"Confirm volume",explanation:"The integration order does not change the tetrahedron's volume.",math:String.raw`V=${fraction(numerator,6)}`},
+      ],String.raw`\boxed{${bounds}=${fraction(numerator,6)}}`);
+  },
+  "ti-8": (r) => {
+    const A=r.int(1,5),B=r.int(1,5),C=r.int(1,5),volume=A*B*C,denominator=6,result=volume/6;
+    return body({A,B,C,volume,denominator,result},
+      `Set up and find the volume in the first octant under x/${A}+y/${B}+z/${C}=1.`,undefined,
+      "The triangular xy projection has intercepts A and B; z rises to C(1−x/A−y/B).",[
+        {label:"Project",explanation:"The xy-shadow is triangular.",math:String.raw`0\le x\le${A},\quad0\le y\le${B}\left(1-\frac{x}{${A}}\right)`},
+        {label:"Set z-bounds",explanation:"Height is nonnegative exactly over the triangular shadow.",math:String.raw`0\le z\le${C}\left(1-\frac{x}{${A}}-\frac{y}{${B}}\right)`},
+        {label:"Integrate",explanation:"A tetrahedron with perpendicular intercepts A, B, C has volume ABC/6.",math:String.raw`V=\frac{${A}\cdot${B}\cdot${C}}6=${fraction(volume,6)}`},
+      ],String.raw`\boxed{${fraction(volume,6)}}`);
+  },
+  "ti-9": (r) => {
+    const a=r.int(1,5),b=r.int(1,4),c=r.int(1,4),k=r.int(1,5),power=r.pick([1,3,5] as const);
+    return body({a,b,c,k,power,result:0},
+      `Evaluate the triple integral of ${k}x y^${power} z² on the symmetric box [0,${a}]×[−${b},${b}]×[0,${c}].`,undefined,
+      "An odd power of y integrated on a symmetric interval is zero.",[
+        {label:"Identify symmetry",explanation:"The integrand changes sign when y is replaced by −y.",math:String.raw`f(x,-y,z)=-f(x,y,z)`},
+        {label:"Integrate y first",explanation:"All other factors are constant in y.",math:String.raw`\int_{-${b}}^{${b}}y^{${power}}\,dy=0`},
+        {label:"Finish",explanation:"The remaining x,z integrals are multiplied by zero.",math:String.raw`\iiint_B ${k}xy^{${power}}z^2\,dV=0`},
+      ],String.raw`\boxed{0}`);
+  },
+
 };
 
 export const generatedPracticeIds = Object.freeze(Object.keys(generators));

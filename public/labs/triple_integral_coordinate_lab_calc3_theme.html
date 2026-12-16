@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Triple Integral Coordinate Lab</title>
+<meta name="theme-color" content="#0a0a0a" />
+<meta name="color-scheme" content="dark" />
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},chtml:{scale:1.01},options:{enableMenu:true}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#122033;--muted:#57667c;--line:#d9e0eb;--paper:#f5f7fb;--card:#fff;--rect:#2563eb;--cyl:#e85d04;--sph:#7c3aed;--good:#087f5b;--bad:#b42318;--shadow:0 14px 38px rgba(31,48,78,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:linear-gradient(140deg,#f5f9ff,#faf7ff 50%,#fff8f2);font:15.5px/1.48 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hero{max-width:1540px;margin:auto;padding:34px clamp(16px,4vw,64px) 22px}.eyebrow{font-size:.75rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#4f46e5}.hero h1{font-size:clamp(2.15rem,5.5vw,4.3rem);line-height:1;letter-spacing:-.05em;margin:8px 0 14px;max-width:1050px}.hero p{max-width:980px;color:var(--muted);font-size:clamp(1rem,2vw,1.16rem);margin:0}main{max-width:1540px;margin:auto;padding:0 clamp(16px,4vw,64px) 60px}.panel{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.controls{padding:18px;margin-bottom:18px}.control-grid{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:14px;align-items:end}.control{display:grid;gap:6px;min-width:0}.control label,.label{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}select,input[type=text]{width:100%;padding:10px 11px;border:1px solid #cbd4e1;border-radius:10px;background:#fff;color:var(--ink)}input[type=range]{width:100%;accent-color:#4f46e5}.expression-row{display:grid;grid-template-columns:1fr auto;gap:8px}.apply{border:0;border-radius:10px;padding:9px 15px;color:#fff;background:#4f46e5;font-weight:850}.apply:hover{background:#4338ca}.status{min-height:20px;font-size:.83rem;color:var(--good);margin-top:8px}.status.bad{color:var(--bad)}.secondary-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:13px;padding-top:12px;border-top:1px solid #edf0f5}.range-wrap{display:grid;grid-template-columns:auto minmax(150px,330px) auto;align-items:center;gap:9px;flex:1}.pill{font-weight:900;color:#4338ca;background:#eef2ff;border-radius:999px;padding:3px 8px}.tiny-note{color:var(--muted);font-size:.83rem}
+.problem{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:18px;align-items:center;background:#172033;color:#fff;padding:19px 22px;margin-bottom:18px}.problem .label{color:#aebbd0}.problem-math{font-size:clamp(1.02rem,2vw,1.25rem);overflow-x:auto}.exact{text-align:right;min-width:170px}.exact strong{display:block;color:#a7f3d0;font-size:clamp(1.5rem,3vw,2.3rem)}.exact small{color:#aebbd0}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.coord{--accent:var(--rect);border-top:5px solid var(--accent);overflow:hidden;min-width:0}.coord.cyl{--accent:var(--cyl)}.coord.sph{--accent:var(--sph)}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:15px 16px 9px}.card-head h2{font-size:1.25rem;margin:0}.tag{color:var(--accent);font-size:.77rem;font-weight:900;background:color-mix(in srgb,var(--accent) 9%,white);padding:5px 8px;border-radius:999px}.viewport{position:relative;border-top:1px solid #edf0f5;border-bottom:1px solid #edf0f5;background:radial-gradient(circle at 50% 38%,#fff 0,#f1f5fa 72%,#e7edf5 100%)}.three-host{display:block;width:100%;height:330px;touch-action:none;position:relative}.three-host canvas{display:block;width:100%!important;height:100%!important}.view-tools{position:absolute;right:9px;top:9px;display:grid;gap:5px;z-index:3}.view-tools button{width:32px;height:32px;border:1px solid rgba(95,109,130,.3);border-radius:9px;background:rgba(255,255,255,.88);font-weight:900;color:#334155;box-shadow:0 3px 10px rgba(30,41,59,.1)}.view-hint{position:absolute;left:9px;bottom:7px;background:rgba(255,255,255,.8);padding:3px 7px;border-radius:7px;color:#64748b;font-size:.68rem;z-index:3}.body{display:grid;gap:12px;padding:15px 16px 18px}.block .label{margin-bottom:4px}.formula{min-height:74px;display:flex;align-items:center;padding:9px 10px;border:1px solid #e6eaf1;border-radius:11px;background:#f8f9fc;overflow-x:auto;overflow-y:hidden}.formula mjx-container[display=true]{margin:.2em 0!important;min-width:max-content}.conversion{font-size:.88rem;padding:9px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,white);border-radius:0 9px 9px 0;overflow-x:auto}.metric{display:grid;grid-template-columns:1fr auto;gap:4px 10px;border-top:1px solid #edf0f5;padding-top:10px}.metric strong{color:var(--accent);font-size:1.22rem;font-variant-numeric:tabular-nums}.error{grid-column:1/-1;color:var(--muted);font-size:.82rem}.legend{display:flex;gap:10px;flex-wrap:wrap;color:#64748b;font-size:.76rem}.swatch{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}.swatch.cell{background:color-mix(in srgb,var(--accent) 65%,white)}.swatch.shell{border:1px solid #64748b;background:rgba(148,163,184,.16)}
+.element-section{margin:20px 0;padding:21px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(241,245,255,.94))}.element-section h2{margin:0 0 4px;font-size:1.5rem}.element-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.element-card{--accent:var(--rect);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;overflow:hidden;background:#fff;min-width:0}.element-card.cyl{--accent:var(--cyl)}.element-card.sph{--accent:var(--sph)}.element-head{padding:13px 14px 8px}.element-head h3{margin:0;font-size:1.08rem}.element-host{height:310px;background:radial-gradient(circle at 50% 42%,#fff,#edf3fa);position:relative}.element-controls{padding:11px 12px 13px;border-top:1px solid #edf0f5}.segmented{display:flex;gap:5px;flex-wrap:wrap}.segmented button{border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:6px 9px;font-weight:800;color:#475569}.segmented button.active{color:#fff;background:var(--accent);border-color:var(--accent)}.element-caption{min-height:44px;margin-top:8px;color:#475569;font-size:.85rem}.render-mode{display:flex;align-items:center;gap:8px}.render-mode select{min-width:150px;padding:7px 9px}.model-note{padding:10px 14px;background:#f8fafc;border-top:1px solid #edf0f5;color:#475569;font-size:.82rem}
+.section{margin-top:20px;padding:21px}.section h2{font-size:1.45rem;margin:0 0 4px}.intro{color:var(--muted);margin:0 0 16px}.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.concept{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff}.concept h3{margin:0 0 7px;color:var(--accent,#334155);font-size:1rem}.concept p{color:#45556b;margin:7px 0 0}.walk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.walk{--accent:var(--rect);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:15px;overflow:hidden;background:#fff}.walk.cyl{--accent:var(--cyl)}.walk.sph{--accent:var(--sph)}.walk h3{padding:13px 14px 8px;margin:0}.steps{counter-reset:step;display:grid}.step{counter-increment:step;display:grid;grid-template-columns:27px minmax(0,1fr);gap:8px;padding:11px 12px;border-top:1px solid #edf0f5;align-items:start}.step::before{content:counter(step);display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,white);color:var(--accent);font-weight:900;font-size:.75rem}.step .math{overflow-x:auto}.final-step{background:#f0fdf4}.final-step .math{font-weight:850;color:#086c4e}.notice{margin:14px 0 0;padding:11px 13px;border-left:4px solid #4f46e5;background:#eef2ff;border-radius:0 11px 11px 0;color:#34416c}.region-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:13px;overflow:hidden}.region-table th,.region-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.region-table tr:last-child td{border-bottom:0}.region-table th{background:#f3f5f9;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}footer{padding:20px 2px;color:var(--muted);font-size:.84rem}mjx-container{max-width:100%}
+@media(max-width:1130px){.control-grid{grid-template-columns:1fr 1fr}.grid3,.walk-grid,.concepts,.element-grid{grid-template-columns:1fr}.coord{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr}.card-head{grid-column:1/-1}.viewport{border-bottom:0;border-right:1px solid #edf0f5}.body{align-content:start}.element-card{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr}.element-head{grid-column:1/-1}.element-controls{border-top:0;border-left:1px solid #edf0f5;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:680px){.control-grid{grid-template-columns:1fr}.problem{grid-template-columns:1fr}.exact{text-align:left}.coord,.element-card{display:block}.viewport{border-right:0;border-bottom:1px solid #edf0f5}.three-host{height:290px}.element-host{height:280px}.element-controls{border-left:0;border-top:1px solid #edf0f5}.range-wrap{grid-template-columns:1fr auto}.range-wrap .label{grid-column:1/-1}.section,.element-section{padding:16px}.region-table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Calc3 / Multivariable Calculus visual system */
+:root{
+  --ink:#0a0a0a;--coal:#141414;--panel:#181818;--panel-2:#211f1a;
+  --parchment:#f5f2e9;--gold:#d8aa2d;--gold-soft:#e8c766;
+  --gold-deep:#8f670a;--muted:#a6a39b;--muted-2:#777164;
+  --line:rgba(255,255,255,.11);--card:rgba(255,255,255,.026);
+  --rect:#d8aa2d;--cyl:#e8c766;--sph:#b98a12;--good:#b8d5a7;--bad:#e39a86;
+  --shadow:0 22px 80px rgba(0,0,0,.45);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html{background:var(--ink)}
+body{
+  position:relative;isolation:isolate;color:var(--parchment);font-family:var(--sans);
+  background:
+    radial-gradient(circle at 88% 2%,rgba(216,170,45,.08),transparent 26rem),
+    radial-gradient(circle at 8% 45%,rgba(216,170,45,.035),transparent 32rem),
+    var(--ink);
+  font-synthesis:none;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.027) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.027) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent 92%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+::selection{background:var(--gold);color:var(--ink)}
+button,input,select{font-family:var(--sans)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{position:relative;overflow:hidden;max-width:none;padding:clamp(54px,7vw,96px) clamp(18px,5vw,72px) clamp(38px,5vw,66px);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;width:min(42rem,72vw);aspect-ratio:1;right:-10rem;top:-22rem;border-radius:50%;background:radial-gradient(circle,rgba(216,170,45,.18),rgba(216,170,45,.03) 42%,transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.72}
+.hero>*{position:relative;max-width:1400px;margin-left:auto;margin-right:auto}
+.eyebrow,.label,.control label{color:var(--gold-soft)}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:700}
+.hero h1,.section h2,.element-section h2,.card-head h2,.element-head h3,.walk h3,.concept h3{font-family:var(--serif)}
+.hero h1{color:var(--parchment);font-weight:600;letter-spacing:-.045em;text-shadow:0 1px 24px rgba(216,170,45,.055)}
+.hero p{color:#b7b3aa;line-height:1.78}
+main{max-width:1540px}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.048),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.045),var(--shadow);backdrop-filter:blur(16px)}
+.controls{background:linear-gradient(145deg,rgba(24,24,24,.96),rgba(13,13,13,.92));border-color:rgba(216,170,45,.17)}
+.control label,.label{font-weight:700;letter-spacing:.14em}
+select,input[type=text]{color:var(--parchment);background:rgba(0,0,0,.38);border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+select:hover,input[type=text]:hover{border-color:rgba(216,170,45,.38)}
+select:focus,input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,170,45,.12)}
+select option{color:var(--parchment);background:var(--coal)}
+input[type=range]{accent-color:var(--gold)}
+.apply{color:var(--ink);background:var(--gold);border-radius:999px;box-shadow:0 0 0 1px rgba(216,170,45,.28),0 10px 28px rgba(0,0,0,.32)}
+.apply:hover{background:var(--gold-soft)}
+.status{color:#bed6af}.status.bad{color:#e6a08e}.tiny-note{color:var(--muted)}
+.pill{color:var(--ink);background:var(--gold);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.secondary-row{border-color:var(--line)}
+.problem{background:linear-gradient(145deg,rgba(216,170,45,.075),rgba(255,255,255,.018));border-color:rgba(216,170,45,.28);box-shadow:0 0 0 1px rgba(216,170,45,.08),0 22px 80px rgba(0,0,0,.42)}
+.problem .label{color:var(--gold-soft)}.problem-math{color:#fff8dc}.exact strong{color:var(--gold-soft);font-family:var(--serif)}.exact small,.exact span{color:var(--muted)}
+.element-section{background:linear-gradient(145deg,rgba(216,170,45,.055),rgba(255,255,255,.018));border-color:rgba(216,170,45,.2)}
+.element-card,.coord,.walk,.concept{background:linear-gradient(145deg,rgba(255,255,255,.042),rgba(255,255,255,.016));border-color:var(--line)}
+.coord,.element-card{border-top-color:var(--accent)}
+.card-head,.element-head{background:rgba(0,0,0,.16)}
+.card-head h2,.element-head h3,.section h2,.element-section h2,.walk h3,.concept h3{color:var(--parchment);font-weight:600;letter-spacing:-.015em}
+.tag{color:var(--gold-soft);background:rgba(216,170,45,.075);border:1px solid rgba(216,170,45,.22)}
+.viewport,.element-host{background:radial-gradient(circle at 50% 42%,rgba(216,170,45,.075),rgba(20,20,20,.94) 54%,#0d0d0d 100%);border-color:var(--line)}
+.view-tools button{color:var(--gold-soft);background:rgba(10,10,10,.84);border-color:rgba(216,170,45,.28);backdrop-filter:blur(8px)}
+.view-tools button:hover{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.view-hint{color:#c4bfae;background:rgba(10,10,10,.72);border:1px solid rgba(255,255,255,.08)}
+.model-note{color:var(--muted);background:rgba(0,0,0,.2);border-color:var(--line)}
+.body{background:rgba(0,0,0,.08)}
+.formula{color:#fff8dc;background:rgba(0,0,0,.28);border-color:rgba(216,170,45,.14)}
+.formula mjx-container,.math mjx-container,.problem-math mjx-container,.conversion mjx-container,.notice mjx-container,.concept mjx-container{color:#fff8dc}
+.conversion{color:#c8c5bc;background:rgba(216,170,45,.045);border-left-color:var(--gold)}
+.metric{border-color:var(--line)}.metric strong{color:var(--gold-soft);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.error,.legend{color:var(--muted)}
+.swatch.cell{background:linear-gradient(135deg,var(--gold-deep),var(--gold-soft))}.swatch.shell{border-color:rgba(232,199,102,.48);background:rgba(216,170,45,.1)}
+.segmented button{color:#a9a59b;background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.12)}
+.segmented button:hover{color:var(--gold-soft);border-color:rgba(216,170,45,.45)}
+.segmented button.active{color:var(--ink);background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 1px rgba(216,170,45,.22)}
+.element-controls{border-color:var(--line);background:rgba(0,0,0,.16)}.element-caption{color:#bdb9af}
+.section{background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.014));border-color:var(--line)}
+.intro{color:var(--muted);line-height:1.75}.concept p{color:#aaa69c;line-height:1.7}
+.notice{color:#d4cec0;background:rgba(216,170,45,.055);border-left-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.steps{background:rgba(0,0,0,.08)}.step{border-color:var(--line)}.step::before{color:var(--gold-soft);background:var(--coal);border:1px solid rgba(216,170,45,.32);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.final-step{background:rgba(216,170,45,.065)}.final-step .math{color:#fff1b8}
+details{color:#c8c5bc;background:rgba(0,0,0,.25);border-color:var(--line)}summary{font-family:var(--serif);color:var(--parchment)}
+.region-table{border-color:var(--line);background:rgba(0,0,0,.18)}.region-table th,.region-table td{border-color:var(--line)}.region-table th{color:var(--gold-soft);background:rgba(216,170,45,.055)}.region-table td{color:#c8c5bc}
+footer{color:var(--muted-2);border-top:1px solid var(--line);font-family:var(--serif);text-align:center}
+.custom-scrollbar,.formula,.problem-math,.math{scrollbar-width:thin;scrollbar-color:#4e431f transparent}
+.custom-scrollbar::-webkit-scrollbar,.formula::-webkit-scrollbar,.problem-math::-webkit-scrollbar,.math::-webkit-scrollbar{width:7px;height:7px}
+.custom-scrollbar::-webkit-scrollbar-thumb,.formula::-webkit-scrollbar-thumb,.problem-math::-webkit-scrollbar-thumb,.math::-webkit-scrollbar-thumb{background:#4e431f;border-radius:999px}
+@media(max-width:680px){.hero{padding-top:44px}.hero h1{font-size:clamp(2.35rem,13vw,4rem)}.panel{backdrop-filter:blur(10px)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="eyebrow">Interactive multivariable calculus laboratory</div><h1>Same solid. Same integral.<br>Three different geometries.</h1><p>Define a region and integrand, then compare rectangular prisms, cylindrical wedges, and spherical sectors. Drag to rotate, zoom each model, inspect coordinate conversions, and follow the full integration pathway.</p></header>
+<main>
+<section class="panel controls" aria-label="Problem controls">
+  <div class="control-grid">
+    <div class="control"><label for="region">Solid region</label><select id="region"><option value="ball">Unit ball</option><option value="upperBall">Upper unit half-ball</option><option value="octantBall">First-octant unit ball</option><option value="cylinder">Unit cylinder, 0 ≤ z ≤ 1</option><option value="cube">Cube, −1 ≤ x,y,z ≤ 1</option><option value="cone">Cone, r ≤ z ≤ 1</option></select></div>
+    <div class="control"><label for="preset">Integrand preset</label><select id="preset"><option value="one">1 — volume</option><option value="radial">Distance squared</option><option value="z2">z²</option><option value="x">x — odd symmetry</option><option value="gauss">e^(−distance²)</option><option value="custom">Custom expression</option></select></div>
+    <div class="control"><label for="sourceSystem">Expression coordinates</label><select id="sourceSystem"><option value="rect">Rectangular: f(x,y,z)</option><option value="cyl">Cylindrical: f(r,theta,z)</option><option value="sph">Spherical: f(rho,theta,phi)</option></select></div>
+    <div class="control"><label for="expression">Integrand expression</label><div class="expression-row"><input id="expression" type="text" value="1" spellcheck="false" aria-describedby="functionHelp"/><button class="apply" id="applyFunction">Apply</button></div></div>
+  </div>
+  <div id="functionHelp" class="tiny-note"><strong>Automatic exact mode on the unit ball:</strong> constants and any rational-coefficient polynomial of total degree at most 2—including mixed terms—are recognized in rectangular, cylindrical, or spherical input. Other valid expressions use the numerical fallback. Functions: sin, cos, tan, asin, acos, atan, sqrt, abs, exp, log. Constants: pi, e. Use ^ for powers.</div>
+  <div id="status" class="status" role="status">Ready. All three models evaluate the same physical integrand.</div>
+  <div class="secondary-row"><div class="range-wrap"><span class="label">Partitions per parameter</span><input id="partitions" type="range" min="3" max="11" value="6"/><span id="nLabel" class="pill">6</span></div><div class="render-mode"><label class="label" for="renderMode">3D visibility</label><select id="renderMode"><option value="cutaway">Cutaway — recommended</option><option value="all">All cells</option><option value="shell">Outer layer</option></select></div><span class="tiny-note">All cells are used numerically. The visibility mode changes only the 3D display.</span></div>
+</section>
+
+<section class="panel problem"><div><div class="label">Current problem</div><div id="problemMath" class="problem-math"></div></div><div class="exact"><small>Reference value</small><strong id="referenceValue">Numerical</strong><span id="referenceNote"></span></div></section>
+
+<section class="panel element-section" aria-labelledby="elementTitle"><h2 id="elementTitle">Anatomy of one differential element</h2><p class="intro">Before viewing hundreds of cells, isolate one. Toggle a coordinate increment to stretch that direction while the other two remain thin; choose <strong>complete element</strong> to see the small volume used in the Riemann sum. Drag to orbit and scroll to zoom.</p><div class="element-grid">
+  <article class="element-card"><div class="element-head"><div class="label">Rectangular coordinates</div><h3>Box element</h3></div><div id="rectElement" class="element-host" aria-label="Interactive rectangular differential element"></div><div class="element-controls"><div class="segmented" data-element="rect"><button data-mode="x" class="active">Δx slice</button><button data-mode="y">Δy slice</button><button data-mode="z">Δz slice</button><button data-mode="all">ΔV box</button></div><div id="rectElementCaption" class="element-caption"></div></div></article>
+  <article class="element-card cyl"><div class="element-head"><div class="label">Cylindrical coordinates</div><h3>Polar wedge element</h3></div><div id="cylElement" class="element-host" aria-label="Interactive cylindrical differential element"></div><div class="element-controls"><div class="segmented" data-element="cyl"><button data-mode="r" class="active">Δr slice</button><button data-mode="theta">Δθ slice</button><button data-mode="z">Δz slice</button><button data-mode="all">r Δr Δθ Δz</button></div><div id="cylElementCaption" class="element-caption"></div></div></article>
+  <article class="element-card sph"><div class="element-head"><div class="label">Spherical coordinates</div><h3>Spherical sector element</h3></div><div id="sphElement" class="element-host" aria-label="Interactive spherical differential element"></div><div class="element-controls"><div class="segmented" data-element="sph"><button data-mode="rho" class="active">Δρ slice</button><button data-mode="theta">Δθ slice</button><button data-mode="phi">Δφ slice</button><button data-mode="all">ρ² sinφ Δρ Δφ Δθ</button></div><div id="sphElementCaption" class="element-caption"></div></div></article>
+</div><div class="notice"><strong>Read the geometry:</strong> the box keeps parallel faces; the polar wedge widens with radius because arc length is \(r\,\Delta\theta\); the spherical sector widens in two angular directions, producing \(\rho^2\sin\phi\).</div></section>
+
+<section class="grid3" aria-label="Three coordinate models">
+  <article class="panel coord" data-system="rect"><div class="card-head"><div><div class="label">Model 1</div><h2>Rectangular</h2></div><span class="tag">rectangular prisms</span></div><div class="viewport"><div id="rectCanvas" class="three-host" aria-label="Rotatable rectangular Riemann prism model"></div><div class="view-tools"><button data-action="in" aria-label="Zoom rectangular model in">+</button><button data-action="out" aria-label="Zoom rectangular model out">−</button><button data-action="reset" aria-label="Reset rectangular model view">↺</button></div><span class="view-hint">drag • wheel/pinch to zoom</span></div><div id="rectModelNote" class="model-note"></div><div class="body"><div class="block"><div class="label">Full integral</div><div id="rectIntegral" class="formula"></div></div><div class="block"><div class="label">Riemann sum</div><div id="rectSum" class="formula"></div></div><div class="conversion" id="rectConversion"></div><div class="metric"><span>Approximation</span><strong id="rectApprox">—</strong><span id="rectError" class="error"></span></div><div class="legend"><span><i class="swatch cell"></i>deep gold = lower, pale gold = higher field value</span><span><i class="swatch shell"></i>translucent region</span></div></div></article>
+  <article class="panel coord cyl" data-system="cyl"><div class="card-head"><div><div class="label">Model 2</div><h2>Cylindrical</h2></div><span class="tag">curved polar wedges</span></div><div class="viewport"><div id="cylCanvas" class="three-host" aria-label="Rotatable cylindrical Riemann wedge model"></div><div class="view-tools"><button data-action="in" aria-label="Zoom cylindrical model in">+</button><button data-action="out" aria-label="Zoom cylindrical model out">−</button><button data-action="reset" aria-label="Reset cylindrical model view">↺</button></div><span class="view-hint">drag • wheel/pinch to zoom</span></div><div id="cylModelNote" class="model-note"></div><div class="body"><div class="block"><div class="label">Full integral</div><div id="cylIntegral" class="formula"></div></div><div class="block"><div class="label">Riemann sum</div><div id="cylSum" class="formula"></div></div><div class="conversion" id="cylConversion"></div><div class="metric"><span>Approximation</span><strong id="cylApprox">—</strong><span id="cylError" class="error"></span></div><div class="legend"><span><i class="swatch cell"></i>deep gold = lower, pale gold = higher field value</span><span><i class="swatch shell"></i>translucent region</span></div></div></article>
+  <article class="panel coord sph" data-system="sph"><div class="card-head"><div><div class="label">Model 3</div><h2>Spherical</h2></div><span class="tag">curved spherical sectors</span></div><div class="viewport"><div id="sphCanvas" class="three-host" aria-label="Rotatable spherical Riemann sector model"></div><div class="view-tools"><button data-action="in" aria-label="Zoom spherical model in">+</button><button data-action="out" aria-label="Zoom spherical model out">−</button><button data-action="reset" aria-label="Reset spherical model view">↺</button></div><span class="view-hint">drag • wheel/pinch to zoom</span></div><div id="sphModelNote" class="model-note"></div><div class="body"><div class="block"><div class="label">Full integral</div><div id="sphIntegral" class="formula"></div></div><div class="block"><div class="label">Riemann sum</div><div id="sphSum" class="formula"></div></div><div class="conversion" id="sphConversion"></div><div class="metric"><span>Approximation</span><strong id="sphApprox">—</strong><span id="sphError" class="error"></span></div><div class="legend"><span><i class="swatch cell"></i>deep gold = lower, pale gold = higher field value</span><span><i class="swatch shell"></i>translucent region</span></div></div></article>
+</section>
+
+<section class="panel section"><h2>Why the cells have different shapes</h2><p class="intro">Each parameter grid is rectangular in its own coordinate space. The Jacobian converts that parameter cell into physical volume.</p><div class="concepts"><div class="concept" style="--accent:var(--rect)"><h3>Rectangular prism</h3><div>\(\Delta V=\Delta x\,\Delta y\,\Delta z\)</div><p>Straight coordinate planes produce box-shaped cells with no extra scale factor.</p></div><div class="concept" style="--accent:var(--cyl)"><h3>Polar wedge</h3><div>\(\Delta V\approx r_i^*\,\Delta r\,\Delta\theta\,\Delta z\)</div><p>The arc length is approximately \(r_i^*\Delta\theta\), so wedges widen away from the axis.</p></div><div class="concept" style="--accent:var(--sph)"><h3>Spherical sector</h3><div>\(\Delta V\approx(\rho_i^*)^2\sin\phi_j^*\,\Delta\rho\,\Delta\phi\,\Delta\theta\)</div><p>Radial expansion contributes \(\rho^2\); latitude stretching contributes \(\sin\phi\).</p></div></div></section>
+
+<section class="panel section" id="solutionSection"><h2 id="solutionTitle">Complete solution paths</h2><p id="solutionIntro" class="intro"></p><div class="walk-grid"><article class="walk"><h3>Rectangular path</h3><div id="rectSteps" class="steps"></div></article><article class="walk cyl"><h3>Cylindrical path</h3><div id="cylSteps" class="steps"></div></article><article class="walk sph"><h3>Spherical path</h3><div id="sphSteps" class="steps"></div></article></div><div id="solutionNotice" class="notice"></div></section>
+
+<section class="panel section"><h2>Coordinate conversion reference</h2><p class="intro">The applet evaluates one physical scalar field. Changing the expression language changes how that field is described—not the field itself.</p><table class="region-table"><thead><tr><th>Target</th><th>Substitution</th><th>Volume element</th></tr></thead><tbody><tr><td>Rectangular</td><td>\(r=\sqrt{x^2+y^2},\;\rho=\sqrt{x^2+y^2+z^2},\;\theta=\operatorname{atan2}(y,x),\;\phi=\arccos(z/\rho)\)</td><td>\(dV=dx\,dy\,dz\)</td></tr><tr><td>Cylindrical</td><td>\(x=r\cos\theta,\;y=r\sin\theta,\;\rho=\sqrt{r^2+z^2},\;\phi=\operatorname{atan2}(r,z)\)</td><td>\(dV=r\,dr\,d\theta\,dz\)</td></tr><tr><td>Spherical</td><td>\(x=\rho\sin\phi\cos\theta,\;y=\rho\sin\phi\sin\theta,\;z=\rho\cos\phi,\;r=\rho\sin\phi\)</td><td>\(dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\)</td></tr></tbody></table><div class="notice">For non-spherical preset regions, \(\mathbf1_D\) is an indicator: it equals 1 inside the selected solid and 0 outside. This lets each coordinate system use a simple bounding parameter box while still integrating only over \(D\).</div></section>
+<footer>Math is rendered with MathJax 4. Interactive 3D uses Three.js/WebGL with OrbitControls, custom buffer geometry, depth-aware transparency, and instancing for stable dense partitions. Custom expressions are evaluated locally. The exact engine recognizes rational quadratic polynomial fields on the unit ball; unsupported closed forms fall back explicitly to numerical mode.</footer>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+'use strict';
+const PI=Math.PI, $=id=>document.getElementById(id), tex=String.raw;
+const colors={rect:[216,170,45],cyl:[232,199,102],sph:[185,138,18]};
+const state={n:6,region:'ball',preset:'one',source:'rect',expr:'1',fn:null,symbolic:null,drafts:{rect:'1',cyl:'1',sph:'1'},cells:{},values:{},renderMode:'cutaway',elementModes:{rect:'x',cyl:'r',sph:'rho'}};
+const regions={
+ ball:{name:'unit ball',desc:tex`B=\{(x,y,z):x^2+y^2+z^2\le1\}`,kind:'ball',part:'full',box:[-1,1,-1,1,-1,1],cyl:[0,1,0,2*PI,-1,1],sph:[0,1,0,2*PI,0,PI],inside:(x,y,z)=>x*x+y*y+z*z<=1+1e-10,max:1.08},
+ upperBall:{name:'upper unit half-ball',desc:tex`H=\{x^2+y^2+z^2\le1,\ z\ge0\}`,kind:'ball',part:'upper',box:[-1,1,-1,1,0,1],cyl:[0,1,0,2*PI,0,1],sph:[0,1,0,2*PI,0,PI/2],inside:(x,y,z)=>x*x+y*y+z*z<=1+1e-10&&z>=-1e-10,max:1.08},
+ octantBall:{name:'first-octant unit ball',desc:tex`O=\{x^2+y^2+z^2\le1,\ x,y,z\ge0\}`,kind:'ball',part:'octant',box:[0,1,0,1,0,1],cyl:[0,1,0,PI/2,0,1],sph:[0,1,0,PI/2,0,PI/2],inside:(x,y,z)=>x*x+y*y+z*z<=1+1e-10&&x>=-1e-10&&y>=-1e-10&&z>=-1e-10,max:1.08},
+ cylinder:{name:'unit cylinder',desc:tex`C=\{x^2+y^2\le1,\ 0\le z\le1\}`,kind:'generic',box:[-1,1,-1,1,0,1],cyl:[0,1,0,2*PI,0,1],sph:[0,Math.sqrt(2),0,2*PI,0,PI/2],inside:(x,y,z)=>x*x+y*y<=1+1e-10&&z>=-1e-10&&z<=1+1e-10,max:1.15},
+ cube:{name:'centered cube',desc:tex`Q=[-1,1]^3`,kind:'generic',box:[-1,1,-1,1,-1,1],cyl:[0,Math.sqrt(2),0,2*PI,-1,1],sph:[0,Math.sqrt(3),0,2*PI,0,PI],inside:(x,y,z)=>Math.max(Math.abs(x),Math.abs(y),Math.abs(z))<=1+1e-10,max:1.78},
+ cone:{name:'solid cone',desc:tex`K=\{(r,\theta,z):0\le r\le z\le1\}`,kind:'generic',box:[-1,1,-1,1,0,1],cyl:[0,1,0,2*PI,0,1],sph:[0,Math.sqrt(2),0,2*PI,0,PI/4],inside:(x,y,z)=>z>=-1e-10&&z<=1+1e-10&&Math.hypot(x,y)<=z+1e-10,max:1.15}
+};
+const presetExpr={one:{rect:'1',cyl:'1',sph:'1'},radial:{rect:'x^2+y^2+z^2',cyl:'r^2+z^2',sph:'rho^2'},z2:{rect:'z^2',cyl:'z^2',sph:'rho^2*cos(phi)^2'},x:{rect:'x',cyl:'r*cos(theta)',sph:'rho*sin(phi)*cos(theta)'},gauss:{rect:'exp(-(x^2+y^2+z^2))',cyl:'exp(-(r^2+z^2))',sph:'exp(-rho^2)'}};
+const exactBall={one:{v:4*PI/3,t:tex`\frac{4\pi}{3}`},radial:{v:4*PI/5,t:tex`\frac{4\pi}{5}`},z2:{v:4*PI/15,t:tex`\frac{4\pi}{15}`},x:{v:0,t:'0'}};
+function normalizeTheta(t){t%=2*PI;return t<0?t+2*PI:t}
+function coords(x,y,z){const r=Math.hypot(x,y),rho=Math.hypot(x,y,z),theta=normalizeTheta(Math.atan2(y,x)),phi=rho<1e-12?0:Math.acos(Math.max(-1,Math.min(1,z/rho)));return{x,y,z,r,rho,theta,phi}}
+function compileExpression(raw){
+ const s=raw.trim(); if(!s)throw Error('Enter an expression.');
+ if(!/^[0-9A-Za-z_+\-*/^().,\s]+$/.test(s))throw Error('Only numbers, variables, arithmetic operators, parentheses, commas, and named functions are allowed.');
+ const ids=s.match(/[A-Za-z_]+/g)||[],allowed=new Set(['x','y','z','r','rho','theta','phi','sin','cos','tan','asin','acos','atan','sqrt','abs','exp','log','min','max','pi','e']);
+ const bad=ids.find(v=>!allowed.has(v));if(bad)throw Error(`Unknown name “${bad}”.`);
+ let js=s;
+ const power=/([A-Za-z_][A-Za-z_0-9]*\([^()]*\)|[A-Za-z_][A-Za-z_0-9]*|\([^()]+\)|\d+(?:\.\d+)?)\s*\^\s*(-?\d+(?:\.\d+)?|[A-Za-z_][A-Za-z_0-9]*)/g;
+ for(let pass=0;pass<6&&js.includes('^');pass++)js=js.replace(power,'($1**($2))');
+ if(js.includes('^'))throw Error('Use simple powers such as x^2, rho^4, or (x+y)^2.');
+ const body=`"use strict";const {sin,cos,tan,asin,acos,atan,sqrt,abs,exp,log,min,max}=Math;const pi=Math.PI,e=Math.E;return (${js});`;
+ const f=new Function('x','y','z','r','rho','theta','phi',body);
+ return p=>{const v=f(p.x,p.y,p.z,p.r,p.rho,p.theta,p.phi);if(!Number.isFinite(v))return 0;return v};
+}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1}
+function rationalize(x,maxDen=96){
+ if(Math.abs(x)<1e-11)return{n:0,d:1,v:0};
+ let best={n:Math.round(x),d:1,err:Math.abs(x-Math.round(x))};
+ for(let d=1;d<=maxDen;d++){const n=Math.round(x*d),err=Math.abs(x-n/d);if(err<best.err)best={n,d,err}}
+ if(best.err>1e-9*Math.max(1,Math.abs(x)))return null;
+ const g=gcd(best.n,best.d);return{n:best.n/g,d:best.d/g,v:best.n/best.d};
+}
+function radd(a,b){return rationalize(a.v+b.v,9216)}
+function rmul(a,b){return rationalize(a.v*b.v,9216)}
+function rscale(a,n,d=1){return rationalize(a.v*n/d,9216)}
+function rtex(r,absolute=false){let n=absolute?Math.abs(r.n):r.n;if(r.d===1)return String(n);return tex`\frac{${n}}{${r.d}}`}
+function polyTex(terms){
+ const kept=terms.filter(t=>t.c&&t.c.n!==0);if(!kept.length)return'0';let out='';
+ kept.forEach((t,i)=>{const neg=t.c.n<0,abs={n:Math.abs(t.c.n),d:t.c.d,v:Math.abs(t.c.v)},unit=abs.n===abs.d&&t.x,coef=unit?'':rtex(abs,true),piece=coef+(coef&&t.x?tex`\,`:'')+t.x;if(i===0)out+=(neg?'-':'')+piece;else out+=(neg?' - ':' + ')+piece});return out;
+}
+function analyzeQuadratic(fn){
+ const F=(x,y,z)=>fn(coords(x,y,z));let a;
+ try{
+  const a0=F(0,0,0),xp=F(1,0,0),xm=F(-1,0,0),yp=F(0,1,0),ym=F(0,-1,0),zp=F(0,0,1),zm=F(0,0,-1);
+  a={a0,ax:(xp-xm)/2,ay:(yp-ym)/2,az:(zp-zm)/2,axx:(xp+xm)/2-a0,ayy:(yp+ym)/2-a0,azz:(zp+zm)/2-a0};
+  a.axy=F(1,1,0)-a0-a.ax-a.ay-a.axx-a.ayy;
+  a.axz=F(1,0,1)-a0-a.ax-a.az-a.axx-a.azz;
+  a.ayz=F(0,1,1)-a0-a.ay-a.az-a.ayy-a.azz;
+ }catch{return null}
+ const probes=[[.21,-.37,.42],[-.63,.19,-.28],[.45,.31,-.52],[-.12,-.44,.73],[.8,-.1,.15]];
+ for(const [x,y,z] of probes){const q=a.a0+a.ax*x+a.ay*y+a.az*z+a.axx*x*x+a.ayy*y*y+a.azz*z*z+a.axy*x*y+a.axz*x*z+a.ayz*y*z,v=F(x,y,z);if(!Number.isFinite(v)||Math.abs(v-q)>2e-8*Math.max(1,Math.abs(v),Math.abs(q)))return null}
+ const r={};for(const k of Object.keys(a)){r[k]=rationalize(a[k]);if(!r[k])return null}
+ const trace=radd(radd(r.axx,r.ayy),r.azz),piCoef=radd(rscale(r.a0,4,3),rscale(trace,4,15));
+ return{degree:2,c:r,piCoef,value:piCoef.v*PI,label:'quadratic polynomial'};
+}
+function rectPoly(c){return polyTex([{c:c.a0,x:''},{c:c.ax,x:'x'},{c:c.ay,x:'y'},{c:c.az,x:'z'},{c:c.axx,x:'x^2'},{c:c.ayy,x:'y^2'},{c:c.azz,x:'z^2'},{c:c.axy,x:'xy'},{c:c.axz,x:'xz'},{c:c.ayz,x:'yz'}])}
+function cylPoly(c){return polyTex([{c:c.a0,x:''},{c:c.ax,x:tex`r\cos\theta`},{c:c.ay,x:tex`r\sin\theta`},{c:c.az,x:'z'},{c:c.axx,x:tex`r^2\cos^2\theta`},{c:c.ayy,x:tex`r^2\sin^2\theta`},{c:c.azz,x:'z^2'},{c:c.axy,x:tex`r^2\sin\theta\cos\theta`},{c:c.axz,x:tex`rz\cos\theta`},{c:c.ayz,x:tex`rz\sin\theta`}])}
+function sphPoly(c){return polyTex([{c:c.a0,x:''},{c:c.ax,x:tex`\rho\sin\phi\cos\theta`},{c:c.ay,x:tex`\rho\sin\phi\sin\theta`},{c:c.az,x:tex`\rho\cos\phi`},{c:c.axx,x:tex`\rho^2\sin^2\phi\cos^2\theta`},{c:c.ayy,x:tex`\rho^2\sin^2\phi\sin^2\theta`},{c:c.azz,x:tex`\rho^2\cos^2\phi`},{c:c.axy,x:tex`\rho^2\sin^2\phi\sin\theta\cos\theta`},{c:c.axz,x:tex`\rho^2\sin\phi\cos\phi\cos\theta`},{c:c.ayz,x:tex`\rho^2\sin\phi\cos\phi\sin\theta`}])}
+function exactTex(sym){if(sym.piCoef.n===0)return'0';const a=sym.piCoef,neg=a.n<0,abs={n:Math.abs(a.n),d:a.d,v:Math.abs(a.v)};let body=abs.d===1?(abs.n===1?tex`\pi`:tex`${abs.n}\pi`):tex`\frac{${abs.n}\pi}{${abs.d}}`;return(neg?'-':'')+body}
+function expressionForPreset(){return presetExpr[state.preset]?.[state.source]||state.expr}
+function simpleTex(s){return s.replace(/rho/g,'\\rho').replace(/theta/g,'\\theta').replace(/phi/g,'\\phi').replace(/sqrt\(([^()]*)\)/g,'\\sqrt{$1}').replace(/exp\(([^()]*)\)/g,'e^{$1}').replace(/\bexp\b/g,'\\exp').replace(/\blog\b/g,'\\log').replace(/\babs\b/g,'\\operatorname{abs}').replace(/\^(-?\d+)/g,'^{$1}').replace(/\*/g,'\\,').replace(/sin/g,'\\sin').replace(/cos/g,'\\cos').replace(/tan/g,'\\tan').replace(/pi/g,'\\pi')}
+function fieldName(sys){return sys==='rect'?tex`f_R(x,y,z)`:sys==='cyl'?tex`f_C(r,\theta,z)`:tex`f_S(\rho,\theta,\phi)`}
+function conversionTex(target){
+ const src=state.source,e=simpleTex(state.expr);
+ if(src===target)return tex`\(\displaystyle ${fieldName(target)}=${e}\)`;
+ const calls={
+  rect:{cyl:tex`f_C\!\left(\sqrt{x^2+y^2},\operatorname{atan2}(y,x),z\right)`,sph:tex`f_S\!\left(\sqrt{x^2+y^2+z^2},\operatorname{atan2}(y,x),\arccos\frac{z}{\sqrt{x^2+y^2+z^2}}\right)`},
+  cyl:{rect:tex`f_R(r\cos\theta,r\sin\theta,z)`,sph:tex`f_S\!\left(\sqrt{r^2+z^2},\theta,\operatorname{atan2}(r,z)\right)`},
+  sph:{rect:tex`f_R(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi)`,cyl:tex`f_C(\rho\sin\phi,\theta,\rho\cos\phi)`}
+ };
+ return tex`\(\displaystyle ${fieldName(target)}=${calls[target][src]}\), where \(${fieldName(src)}=${e}\).`;
+}
+function pRect(x,y,z){return{x,y,z}}
+function pCyl(r,t,z){return{x:r*Math.cos(t),y:r*Math.sin(t),z}}
+function pSph(rho,t,phi){return{x:rho*Math.sin(phi)*Math.cos(t),y:rho*Math.sin(phi)*Math.sin(t),z:rho*Math.cos(phi)}}
+function cell(vertices,w,p,focus=false,bounds=null){return{vertices,w,p,focus,bounds}}
+function boxVerts(x0,x1,y0,y1,z0,z1){return[pRect(x0,y0,z0),pRect(x1,y0,z0),pRect(x1,y1,z0),pRect(x0,y1,z0),pRect(x0,y0,z1),pRect(x1,y0,z1),pRect(x1,y1,z1),pRect(x0,y1,z1)]}
+function cylVerts(r0,r1,t0,t1,z0,z1){return[pCyl(r0,t0,z0),pCyl(r1,t0,z0),pCyl(r1,t1,z0),pCyl(r0,t1,z0),pCyl(r0,t0,z1),pCyl(r1,t0,z1),pCyl(r1,t1,z1),pCyl(r0,t1,z1)]}
+function sphVerts(q0,q1,t0,t1,f0,f1){return[pSph(q0,t0,f0),pSph(q1,t0,f0),pSph(q1,t1,f0),pSph(q0,t1,f0),pSph(q0,t0,f1),pSph(q1,t0,f1),pSph(q1,t1,f1),pSph(q0,t1,f1)]}
+function sampleBall(sys,R,n){const out=[];let total=0;
+ if(sys==='rect'){
+  let [xa,xb]=R.part==='octant'?[0,1]:[-1,1],dx=(xb-xa)/n;
+  for(let i=0;i<n;i++){let x0=xa+i*dx,x1=x0+dx,x=(x0+x1)/2,ym=Math.sqrt(Math.max(0,1-x*x)),ya=R.part==='octant'?0:-ym,yb=ym,dy=(yb-ya)/n;
+   for(let j=0;j<n;j++){let y0=ya+j*dy,y1=y0+dy,y=(y0+y1)/2,zm=Math.sqrt(Math.max(0,1-x*x-y*y)),za=R.part==='full'?-zm:0,zb=zm,dz=(zb-za)/n;
+    for(let k=0;k<n;k++){let z0=za+k*dz,z1=z0+dz,z=(z0+z1)/2,p=coords(x,y,z),w=dx*dy*dz;total+=state.fn(p)*w;out.push(cell(boxVerts(x0,x1,y0,y1,z0,z1),w,p,i===n-2&&j===n-2&&k===n-2,{type:'rect',x0,x1,y0,y1,z0,z1}));}}}
+ }else if(sys==='cyl'){
+  let ta=0,tb=R.part==='octant'?PI/2:2*PI,dr=1/n,dt=(tb-ta)/n;
+  for(let i=0;i<n;i++){let r0=i*dr,r1=r0+dr,r=(r0+r1)/2,zm=Math.sqrt(Math.max(0,1-r*r)),za=R.part==='full'?-zm:0,zb=zm,dz=(zb-za)/n;
+    for(let j=0;j<n;j++){let t0=ta+j*dt,t1=t0+dt,t=(t0+t1)/2;for(let k=0;k<n;k++){let z0=za+k*dz,z1=z0+dz,z=(z0+z1)/2,p0=pCyl(r,t,z),p=coords(p0.x,p0.y,p0.z),w=r*dr*dt*dz;total+=state.fn(p)*w;out.push(cell(cylVerts(r0,r1,t0,t1,z0,z1),w,p,i===n-2&&j===1&&k===n-2,{type:'cyl',r0,r1,t0,t1,z0,z1}));}}}
+ }else{
+  let ta=0,tb=R.part==='octant'?PI/2:2*PI,fa=0,fb=R.part==='full'?PI:PI/2,dq=1/n,dt=(tb-ta)/n,df=(fb-fa)/n;
+  for(let i=0;i<n;i++){let q0=i*dq,q1=q0+dq,q=(q0+q1)/2;for(let j=0;j<n;j++){let f0=fa+j*df,f1=f0+df,f=(f0+f1)/2;for(let k=0;k<n;k++){let t0=ta+k*dt,t1=t0+dt,t=(t0+t1)/2,p0=pSph(q,t,f),p=coords(p0.x,p0.y,p0.z),w=q*q*Math.sin(f)*dq*df*dt;total+=state.fn(p)*w;out.push(cell(sphVerts(q0,q1,t0,t1,f0,f1),w,p,i===n-2&&j===Math.floor(n/3)&&k===1,{type:'sph',q0,q1,t0,t1,f0,f1}));}}}
+ }
+ return{cells:out,total};
+}
+function sampleGeneric(sys,R,n){const out=[];let total=0;
+ if(sys==='rect'){const [xa,xb,ya,yb,za,zb]=R.box,dx=(xb-xa)/n,dy=(yb-ya)/n,dz=(zb-za)/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){let x0=xa+i*dx,x1=x0+dx,y0=ya+j*dy,y1=y0+dy,z0=za+k*dz,z1=z0+dz,p=coords((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);if(!R.inside(p.x,p.y,p.z))continue;let w=dx*dy*dz;total+=state.fn(p)*w;out.push(cell(boxVerts(x0,x1,y0,y1,z0,z1),w,p,false,{type:'rect',x0,x1,y0,y1,z0,z1}));}}
+ if(sys==='cyl'){const [ra,rb,ta,tb,za,zb]=R.cyl,dr=(rb-ra)/n,dt=(tb-ta)/n,dz=(zb-za)/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){let r0=ra+i*dr,r1=r0+dr,t0=ta+j*dt,t1=t0+dt,z0=za+k*dz,z1=z0+dz,r=(r0+r1)/2,t=(t0+t1)/2,z=(z0+z1)/2,p0=pCyl(r,t,z),p=coords(p0.x,p0.y,p0.z);if(!R.inside(p.x,p.y,p.z))continue;let w=r*dr*dt*dz;total+=state.fn(p)*w;out.push(cell(cylVerts(r0,r1,t0,t1,z0,z1),w,p,false,{type:'cyl',r0,r1,t0,t1,z0,z1}));}}
+ if(sys==='sph'){const [qa,qb,ta,tb,fa,fb]=R.sph,dq=(qb-qa)/n,dt=(tb-ta)/n,df=(fb-fa)/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){let q0=qa+i*dq,q1=q0+dq,t0=ta+j*dt,t1=t0+dt,f0=fa+k*df,f1=f0+df,q=(q0+q1)/2,t=(t0+t1)/2,f=(f0+f1)/2,p0=pSph(q,t,f),p=coords(p0.x,p0.y,p0.z);if(!R.inside(p.x,p.y,p.z))continue;let w=q*q*Math.sin(f)*dq*dt*df;total+=state.fn(p)*w;out.push(cell(sphVerts(q0,q1,t0,t1,f0,f1),w,p,false,{type:'sph',q0,q1,t0,t1,f0,f1}));}}
+ return{cells:out,total};
+}
+function sample(sys,R,n){return R.kind==='ball'?sampleBall(sys,R,n):sampleGeneric(sys,R,n)}
+const webglViews={}, elementViews={};
+function v3(p){return new THREE.Vector3(p.x,p.z,p.y)}
+function disposeObject(obj){obj.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.dispose())}})}
+class WebGLView{
+ constructor(hostId,{element=false}={}){
+  this.host=$(hostId);this.element=element;this.scene=new THREE.Scene();
+  this.camera=new THREE.PerspectiveCamera(35,1,.02,100);this.camera.position.set(3.25,2.55,3.25);
+  this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.setClearColor(0xffffff,0);this.host.appendChild(this.renderer.domElement);
+  this.controls=new OrbitControls(this.camera,this.renderer.domElement);this.controls.enableDamping=true;this.controls.dampingFactor=.075;this.controls.minDistance=2;this.controls.maxDistance=9;this.controls.target.set(0,0,0);
+  this.content=new THREE.Group();this.shell=new THREE.Group();this.scene.add(this.content,this.shell);
+  this.scene.add(new THREE.HemisphereLight(0xfff4d6,0x17130a,2.05));const key=new THREE.DirectionalLight(0xffedb0,2.65);key.position.set(3,5,4);this.scene.add(key);const fill=new THREE.DirectionalLight(0xd8aa2d,1.05);fill.position.set(-4,1,-3);this.scene.add(fill);
+  const grid=new THREE.GridHelper(2.35,8,0x8f670a,0x353127);grid.material.transparent=true;grid.material.opacity=.38;this.scene.add(grid);this.addAxes();
+  this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(this.host);this.resize();
+ }
+ addAxes(){const g=new THREE.Group(),origin=new THREE.Vector3(0,0,0);[[new THREE.Vector3(1,0,0),0xd8aa2d],[new THREE.Vector3(0,0,1),0xe8c766],[new THREE.Vector3(0,1,0),0xf5f2e9]].forEach(([d,c])=>g.add(new THREE.ArrowHelper(d,origin,1.3,c,.09,.05)));this.scene.add(g)}
+ resize(){const w=Math.max(250,this.host.clientWidth),h=Math.max(230,this.host.clientHeight);this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()}
+ clear(group=this.content){while(group.children.length){const o=group.children.pop();disposeObject(o)}}
+ reset(){this.camera.position.set(3.25,2.55,3.25);this.controls.target.set(0,0,0);this.controls.update()}
+ zoom(f){const d=this.camera.position.clone().sub(this.controls.target).multiplyScalar(f);this.camera.position.copy(this.controls.target).add(d);this.controls.update()}
+ setShell(R=regions.ball){this.clear(this.shell);if(R.kind==='ball'){
+   const solid=new THREE.Mesh(new THREE.SphereGeometry(1,48,28),new THREE.MeshPhysicalMaterial({color:0xd8aa2d,transparent:true,opacity:.07,roughness:.28,metalness:0,side:THREE.DoubleSide,depthWrite:false}));
+   const wire=new THREE.Mesh(new THREE.SphereGeometry(1.002,28,16),new THREE.MeshBasicMaterial({color:0xe8c766,transparent:true,opacity:.17,wireframe:true,depthWrite:false}));this.shell.add(solid,wire);
+  }else{const [xa,xb,ya,yb,za,zb]=R.box,geo=new THREE.BoxGeometry(xb-xa,zb-za,yb-ya),edge=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0xd8aa2d,transparent:true,opacity:.38}));edge.position.set((xa+xb)/2,(za+zb)/2,(ya+yb)/2);this.shell.add(edge)}
+ }
+ render(){this.controls.update();this.renderer.render(this.scene,this.camera)}
+}
+function colorFor(v,min,max,base){if(!Number.isFinite(v)||Math.abs(max-min)<1e-11)return new THREE.Color(base);const t=Math.max(0,Math.min(1,(v-min)/(max-min)));return new THREE.Color(0x6f4f0b).lerp(new THREE.Color(0xffe9a3),t)}
+function visibleCells(cells,sys){const mode=state.renderMode;if(mode==='all')return cells;if(mode==='shell')return cells.filter(c=>c.p.rho>.68);return cells.filter(c=>{if(sys==='rect')return !(c.p.x>.03&&c.p.y>.03);const t=c.p.theta;return !(t<PI*.55&&c.p.z>.02)})}
+function makeColoredMaterial(opacity=.72){return new THREE.MeshStandardMaterial({vertexColors:true,transparent:opacity<1,opacity,roughness:.48,metalness:.02,side:THREE.DoubleSide,depthWrite:true})}
+function pushVertex(arr,p){arr.push(p.x,p.z,p.y)}
+function addTri(data,a,b,c,color){[a,b,c].forEach(p=>{pushVertex(data.pos,p);data.col.push(color.r,color.g,color.b)})}
+function addQuad(data,a,b,c,d,color){addTri(data,a,b,c,color);addTri(data,a,c,d,color)}
+function cylPoint(r,t,z){return{x:r*Math.cos(t),y:r*Math.sin(t),z}}
+function sphPoint(q,t,f){return{x:q*Math.sin(f)*Math.cos(t),y:q*Math.sin(f)*Math.sin(t),z:q*Math.cos(f)}}
+function addCylCell(data,b,color,detail=3){const {r0,r1,t0,t1,z0,z1}=b,m=Math.max(2,detail);for(let i=0;i<m;i++){const a=t0+(t1-t0)*i/m,d=t0+(t1-t0)*(i+1)/m;addQuad(data,cylPoint(r0,a,z0),cylPoint(r1,a,z0),cylPoint(r1,d,z0),cylPoint(r0,d,z0),color);addQuad(data,cylPoint(r0,a,z1),cylPoint(r0,d,z1),cylPoint(r1,d,z1),cylPoint(r1,a,z1),color);addQuad(data,cylPoint(r1,a,z0),cylPoint(r1,a,z1),cylPoint(r1,d,z1),cylPoint(r1,d,z0),color);if(r0>1e-6)addQuad(data,cylPoint(r0,a,z0),cylPoint(r0,d,z0),cylPoint(r0,d,z1),cylPoint(r0,a,z1),color)}addQuad(data,cylPoint(r0,t0,z0),cylPoint(r0,t0,z1),cylPoint(r1,t0,z1),cylPoint(r1,t0,z0),color);addQuad(data,cylPoint(r0,t1,z0),cylPoint(r1,t1,z0),cylPoint(r1,t1,z1),cylPoint(r0,t1,z1),color)}
+function addGridSurface(data,nu,nv,point,color,flip=false){for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=point(i/nu,j/nv),b=point((i+1)/nu,j/nv),c=point((i+1)/nu,(j+1)/nv),d=point(i/nu,(j+1)/nv);flip?addQuad(data,a,d,c,b,color):addQuad(data,a,b,c,d,color)}}
+function addSphCell(data,b,color,detail=2){const {q0,q1,t0,t1,f0,f1}=b,m=Math.max(2,detail),lerp=(a,z,u)=>a+(z-a)*u;addGridSurface(data,m,m,(u,v)=>sphPoint(q1,lerp(t0,t1,u),lerp(f0,f1,v)),color);if(q0>1e-5)addGridSurface(data,m,m,(u,v)=>sphPoint(q0,lerp(t0,t1,u),lerp(f0,f1,v)),color,true);addGridSurface(data,m,m,(u,v)=>sphPoint(lerp(q0,q1,u),t0,lerp(f0,f1,v)),color,true);addGridSurface(data,m,m,(u,v)=>sphPoint(lerp(q0,q1,u),t1,lerp(f0,f1,v)),color);addGridSurface(data,m,m,(u,v)=>sphPoint(lerp(q0,q1,u),lerp(t0,t1,v),f0),color,true);addGridSurface(data,m,m,(u,v)=>sphPoint(lerp(q0,q1,u),lerp(t0,t1,v),f1),color)}
+function bufferMesh(data,opacity=.72){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(data.pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(data.col,3));g.computeVertexNormals();g.computeBoundingSphere();return new THREE.Mesh(g,makeColoredMaterial(opacity))}
+function buildRectModel(view,cells,vals){const geo=new THREE.BoxGeometry(1,1,1),mat=makeColoredMaterial(state.renderMode==='all'?.58:.78),mesh=new THREE.InstancedMesh(geo,mat,cells.length),edge=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({color:0x2b2415,wireframe:true,transparent:true,opacity:.18}),cells.length),M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),min=Math.min(...vals),max=Math.max(...vals);cells.forEach((c,i)=>{const b=c.bounds;P.set((b.x0+b.x1)/2,(b.z0+b.z1)/2,(b.y0+b.y1)/2);S.set(b.x1-b.x0,b.z1-b.z0,b.y1-b.y0);M.compose(P,Q,S);mesh.setMatrixAt(i,M);edge.setMatrixAt(i,M);mesh.setColorAt(i,colorFor(vals[i],min,max,0xd8aa2d))});mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;view.content.add(mesh,edge)}
+function buildCurvedModel(view,cells,vals,sys){const data={pos:[],col:[]},min=Math.min(...vals),max=Math.max(...vals),base=sys==='cyl'?0xe8c766:0xb98a12;cells.forEach((c,i)=>{const color=colorFor(vals[i],min,max,base);sys==='cyl'?addCylCell(data,c.bounds,color,Math.max(2,Math.ceil((c.bounds.t1-c.bounds.t0)/(PI/16)))):addSphCell(data,c.bounds,color,2)});const mesh=bufferMesh(data,state.renderMode==='all'?.48:.7);view.content.add(mesh);const edges=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,28),new THREE.LineBasicMaterial({color:0x3a301c,transparent:true,opacity:state.renderMode==='all'?.1:.2}));view.content.add(edges)}
+function drawModel(sys){const view=webglViews[sys];if(!view)return;view.clear();view.setShell(regions[state.region]);const cells=visibleCells(state.cells[sys]||[],sys),vals=cells.map(c=>state.fn(c.p));if(!cells.length)return;if(sys==='rect')buildRectModel(view,cells,vals);else buildCurvedModel(view,cells,vals,sys)}
+function drawAll(){['rect','cyl','sph'].forEach(drawModel)}
+function elementBounds(sys,mode){if(sys==='rect'){const d=mode==='all'?[.28,.28,.28]:mode==='x'?[1.25,.18,.18]:mode==='y'?[.18,1.25,.18]:[.18,.18,1.25];return{type:'rect',x0:-d[0]/2,x1:d[0]/2,y0:-d[1]/2,y1:d[1]/2,z0:-d[2]/2,z1:d[2]/2}}
+ if(sys==='cyl'){let dr=.2,dt=.34,dz=.26;if(mode==='r')dr=.68,dt=.16,dz=.17;if(mode==='theta')dr=.16,dt=1.3,dz=.17;if(mode==='z')dr=.16,dt=.17,dz=1.18;const r=.58,t=.72,z=0;return{type:'cyl',r0:Math.max(.02,r-dr/2),r1:Math.min(.96,r+dr/2),t0:t-dt/2,t1:t+dt/2,z0:z-dz/2,z1:z+dz/2}}
+ let dq=.22,dt=.3,df=.28;if(mode==='rho')dq=.72,dt=.16,df=.16;if(mode==='theta')dq=.15,dt=1.35,df=.16;if(mode==='phi')dq=.15,dt=.16,df=1.08;const q=.6,t=.65,f=1.05;return{type:'sph',q0:Math.max(.03,q-dq/2),q1:Math.min(.96,q+dq/2),t0:t-dt/2,t1:t+dt/2,f0:Math.max(.05,f-df/2),f1:Math.min(PI-.05,f+df/2)}}
+const elementCaptions={rect:{x:'A thin Δx slab: the x-directed thickness changes while Δy and Δz stay small.',y:'A thin Δy slab: parallel Cartesian planes keep the cross-section rectangular.',z:'A thin Δz slab: height changes independently of x and y.',all:'One box cell with volume Δx Δy Δz.'},cyl:{r:'A radial band: increasing Δr changes distance from the z-axis.',theta:'An angular slice: width grows from approximately r Δθ, so the sides fan outward.',z:'A vertical slice: Δz changes height without changing the polar footprint.',all:'One curved polar wedge with volume approximately r Δr Δθ Δz.'},sph:{rho:'A radial shell sector: both angular edge lengths grow with ρ.',theta:'An azimuthal slice: rotation through Δθ sweeps a wedge around the z-axis.',phi:'A polar-angle slice: Δφ moves between cones; its width depends on ρ.',all:'One spherical sector with volume approximately ρ² sinφ Δρ Δφ Δθ.'}};
+function rebuildElement(sys){const view=elementViews[sys],mode=state.elementModes[sys],b=elementBounds(sys,mode),color=new THREE.Color(sys==='rect'?0xd8aa2d:sys==='cyl'?0xe8c766:0xb98a12),data={pos:[],col:[]};view.clear();view.setShell(regions.ball);let mesh;if(sys==='rect'){const g=new THREE.BoxGeometry(b.x1-b.x0,b.z1-b.z0,b.y1-b.y0);mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,transparent:true,opacity:.8,roughness:.36,metalness:.02}));mesh.position.set((b.x0+b.x1)/2,(b.z0+b.z1)/2,(b.y0+b.y1)/2)}else{sys==='cyl'?addCylCell(data,b,color,16):addSphCell(data,b,color,12);mesh=bufferMesh(data,.8)}view.content.add(mesh);const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,20),new THREE.LineBasicMaterial({color:0x2a2110,transparent:true,opacity:.62}));e.position.copy(mesh.position);view.content.add(e);$(sys+'ElementCaption').textContent=elementCaptions[sys][mode]}
+function init3D(){try{['rect','cyl','sph'].forEach(sys=>{webglViews[sys]=new WebGLView(sys+'Canvas');elementViews[sys]=new WebGLView(sys+'Element',{element:true});elementViews[sys].camera.position.set(3,2.35,3);rebuildElement(sys)});document.querySelectorAll('.segmented').forEach(group=>group.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{const sys=group.dataset.element;state.elementModes[sys]=btn.dataset.mode;group.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn));rebuildElement(sys)})));function frame(){[...Object.values(webglViews),...Object.values(elementViews)].forEach(v=>v.render());requestAnimationFrame(frame)}frame();return true}catch(err){console.error(err);$('status').className='status bad';$('status').textContent='The mathematics is available, but WebGL could not start in this browser or device. Try enabling hardware acceleration or using a current browser.';document.querySelectorAll('.three-host,.element-host').forEach(h=>h.textContent='3D rendering unavailable');return false}}
+function boundTex(v){if(Math.abs(v)<1e-10)return'0';if(Math.abs(v-PI/4)<1e-10)return tex`\pi/4`;if(Math.abs(v-PI/2)<1e-10)return tex`\pi/2`;if(Math.abs(v-PI)<1e-10)return tex`\pi`;if(Math.abs(v-2*PI)<1e-10)return tex`2\pi`;if(Math.abs(v-Math.sqrt(2))<1e-10)return tex`\sqrt2`;if(Math.abs(v-Math.sqrt(3))<1e-10)return tex`\sqrt3`;return String(v)}
+function integralTex(sys,R){const f=fieldName(sys);
+ if(R.kind==='ball'){
+  if(sys==='rect'){const xa=R.part==='octant'?'0':'-1',ya=R.part==='octant'?'0':tex`-\sqrt{1-x^2}`,za=R.part==='full'?tex`-\sqrt{1-x^2-y^2}`:'0';return tex`\[\int_{${xa}}^1\int_{${ya}}^{\sqrt{1-x^2}}\int_{${za}}^{\sqrt{1-x^2-y^2}} ${f}\,dz\,dy\,dx\]`}
+  if(sys==='cyl'){const tb=R.part==='octant'?tex`\pi/2`:tex`2\pi`,za=R.part==='full'?tex`-\sqrt{1-r^2}`:'0';return tex`\[\int_0^{${tb}}\int_0^1\int_{${za}}^{\sqrt{1-r^2}} ${f}\,r\,dz\,dr\,d\theta\]`}
+  const tb=R.part==='octant'?tex`\pi/2`:tex`2\pi`,fb=R.part==='full'?tex`\pi`:tex`\pi/2`;return tex`\[\int_0^{${tb}}\int_0^{${fb}}\int_0^1 ${f}\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\]`;
+ }
+ const b=sys==='rect'?R.box:sys==='cyl'?R.cyl:R.sph;
+ if(sys==='rect')return tex`\[\int_{${boundTex(b[4])}}^{${boundTex(b[5])}}\int_{${boundTex(b[2])}}^{${boundTex(b[3])}}\int_{${boundTex(b[0])}}^{${boundTex(b[1])}} ${f}\,\mathbf1_D\,dx\,dy\,dz\]`;
+ if(sys==='cyl')return tex`\[\int_{${boundTex(b[4])}}^{${boundTex(b[5])}}\int_{${boundTex(b[2])}}^{${boundTex(b[3])}}\int_{${boundTex(b[0])}}^{${boundTex(b[1])}} ${f}\,\mathbf1_D\,r\,dr\,d\theta\,dz\]`;
+ return tex`\[\int_{${boundTex(b[2])}}^{${boundTex(b[3])}}\int_{${boundTex(b[4])}}^{${boundTex(b[5])}}\int_0^{${boundTex(b[1])}} ${f}\,\mathbf1_D\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\]`;
+}
+function sumTex(sys){if(sys==='rect')return tex`\[\sum_{i,j,k} f_R(x_i^*,y_j^*,z_k^*)\,\Delta x\,\Delta y\,\Delta z\]`;if(sys==='cyl')return tex`\[\sum_{i,j,k}f_C(r_i^*,\theta_j^*,z_k^*)\,r_i^*\Delta r\,\Delta\theta\,\Delta z\]`;return tex`\[\sum_{i,j,k}f_S(\rho_i^*,\theta_j^*,\phi_k^*)\,(\rho_i^*)^2\sin\phi_k^*\,\Delta\rho\,\Delta\theta\,\Delta\phi\]`}
+function exactInfo(){
+ if(state.region==='ball'&&state.symbolic)return{v:state.symbolic.value,t:exactTex(state.symbolic),mode:'symbolic'};
+ if(state.region==='ball'&&exactBall[state.preset])return exactBall[state.preset];
+ if((state.region==='upperBall'||state.region==='octantBall')&&['one','radial','z2'].includes(state.preset)){const base=exactBall[state.preset],factor=state.region==='upperBall'?1/2:1/8,den=state.preset==='one'?(state.region==='upperBall'?3:6):state.preset==='radial'?(state.region==='upperBall'?5:10):(state.region==='upperBall'?15:30);return{v:base.v*factor,t:tex`\frac{${state.region==='upperBall'?2:1}\pi}{${den}}`}}
+ if(state.preset==='one'&&state.region==='cylinder')return{v:PI,t:tex`\pi`};
+ if(state.preset==='one'&&state.region==='cube')return{v:8,t:'8'};
+ if(state.preset==='one'&&state.region==='cone')return{v:PI/3,t:tex`\frac{\pi}{3}`};
+ if(state.preset==='x'&&['upperBall','cylinder','cube','cone'].includes(state.region))return{v:0,t:'0'};
+ return null
+}
+function fnum(v){return Math.abs(v)<5e-11?'0.000000':v.toFixed(6)}
+function stepBlock(arr){return arr.map((x,i)=>`<div class="step${i===arr.length-1?' final-step':''}"><div class="math">${x}</div></div>`).join('')}
+const exactSteps={
+ one:{rect:[tex`\(I=\displaystyle\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\int_{-\sqrt{1-x^2-y^2}}^{\sqrt{1-x^2-y^2}}1\,dz\,dy\,dx\)`,tex`\(=\displaystyle\int_{-1}^{1}\pi(1-x^2)\,dx\)`,tex`\(=\pi\left[x-\frac{x^3}{3}\right]_{-1}^{1}\)`,tex`\(=\displaystyle\frac{4\pi}{3}\)`],cyl:[tex`\(I=\displaystyle\int_0^{2\pi}\int_0^1\int_{-\sqrt{1-r^2}}^{\sqrt{1-r^2}}r\,dz\,dr\,d\theta\)`,tex`\(=\displaystyle\int_0^{2\pi}\int_0^1 2r\sqrt{1-r^2}\,dr\,d\theta\)`,tex`\(=2\pi\left[-\frac23(1-r^2)^{3/2}\right]_0^1\)`,tex`\(=\displaystyle\frac{4\pi}{3}\)`],sph:[tex`\(I=\displaystyle\int_0^{2\pi}\int_0^\pi\int_0^1\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\)`,tex`\(=\left[\theta\right]_0^{2\pi}\left[-\cos\phi\right]_0^\pi\left[\frac{\rho^3}{3}\right]_0^1\)`,tex`\(=(2\pi)(2)\left(\frac13\right)\)`,tex`\(=\displaystyle\frac{4\pi}{3}\)`]},
+ radial:{rect:[tex`\(I=\displaystyle\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\int_{-h}^{h}(x^2+y^2+z^2)\,dz\,dy\,dx,\quad h=\sqrt{1-x^2-y^2}\)`,tex`\(=\displaystyle\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\left[2(x^2+y^2)h+\frac23h^3\right]dy\,dx\)`,tex`\(=\displaystyle\frac\pi2\int_{-1}^{1}(1-x^4)\,dx\)`,tex`\(=\displaystyle\frac\pi2\left[x-\frac{x^5}{5}\right]_{-1}^{1}=\frac{4\pi}{5}\)`],cyl:[tex`\(I=\displaystyle\int_0^{2\pi}\int_0^1\int_{-a}^{a}(r^2+z^2)r\,dz\,dr\,d\theta,\quad a=\sqrt{1-r^2}\)`,tex`\(=2\pi\displaystyle\int_0^1\left(2r^3\sqrt{1-r^2}+\frac23r(1-r^2)^{3/2}\right)dr\)`,tex`\(=2\pi\left(\frac4{15}+\frac2{15}\right)\)`,tex`\(=\displaystyle\frac{4\pi}{5}\)`],sph:[tex`\(I=\displaystyle\int_0^{2\pi}\int_0^\pi\int_0^1\rho^2\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\)`,tex`\(=(2\pi)(2)\displaystyle\int_0^1\rho^4\,d\rho\)`,tex`\(=4\pi\left[\frac{\rho^5}{5}\right]_0^1\)`,tex`\(=\displaystyle\frac{4\pi}{5}\)`]},
+ z2:{rect:[tex`\(I=\displaystyle\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\int_{-h}^{h}z^2\,dz\,dy\,dx,\quad h=\sqrt{1-x^2-y^2}\)`,tex`\(=\displaystyle\frac23\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}(1-x^2-y^2)^{3/2}\,dy\,dx\)`,tex`\(=\displaystyle\frac\pi4\int_{-1}^{1}(1-x^2)^2\,dx\)`,tex`\(=\displaystyle\frac\pi4\left[x-\frac{2x^3}{3}+\frac{x^5}{5}\right]_{-1}^{1}=\frac{4\pi}{15}\)`],cyl:[tex`\(I=\displaystyle\int_0^{2\pi}\int_0^1\int_{-\sqrt{1-r^2}}^{\sqrt{1-r^2}}z^2r\,dz\,dr\,d\theta\)`,tex`\(=\displaystyle\frac{4\pi}{3}\int_0^1r(1-r^2)^{3/2}\,dr\)`,tex`\(=\displaystyle\frac{4\pi}{3}\left(\frac15\right)\)`,tex`\(=\displaystyle\frac{4\pi}{15}\)`],sph:[tex`\(I=\displaystyle\int_0^{2\pi}\int_0^\pi\int_0^1\rho^2\cos^2\phi\;\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\)`,tex`\(=(2\pi)\left(\displaystyle\int_0^1\rho^4d\rho\right)\left(\displaystyle\int_0^\pi\cos^2\phi\sin\phi\,d\phi\right)\)`,tex`\(=(2\pi)\left(\frac15\right)\left(\frac23\right)\)`,tex`\(=\displaystyle\frac{4\pi}{15}\)`]},
+ x:{rect:[tex`\(I=\displaystyle\iiint_B x\,dV\)`,tex`\(B\text{ is symmetric under }(x,y,z)\mapsto(-x,y,z)\)`,tex`\(I=\displaystyle\iiint_B(-x)\,dV=-I\)`,tex`\(I=0\)`],cyl:[tex`\(I=\displaystyle\int_0^{2\pi}\int_0^1\int_{-\sqrt{1-r^2}}^{\sqrt{1-r^2}}r\cos\theta\;r\,dz\,dr\,d\theta\)`,tex`\(=\left(\displaystyle\int_0^{2\pi}\cos\theta\,d\theta\right)\left(\displaystyle\int_0^1 2r^2\sqrt{1-r^2}\,dr\right)\)`,tex`\(=0\cdot\displaystyle\int_0^1 2r^2\sqrt{1-r^2}\,dr\)`,tex`\(I=0\)`],sph:[tex`\(I=\displaystyle\int_0^{2\pi}\int_0^\pi\int_0^1\rho\sin\phi\cos\theta\;\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\)`,tex`\(=\left(\displaystyle\int_0^{2\pi}\cos\theta\,d\theta\right)\left(\displaystyle\int_0^\pi\sin^2\phi\,d\phi\right)\left(\displaystyle\int_0^1\rho^3\,d\rho\right)\)`,tex`\(=0\cdot\frac\pi2\cdot\frac14\)`,tex`\(I=0\)`]}
+};
+function quadraticSteps(sym){
+ const c=sym.c,F=rectPoly(c),G=cylPoly(c),H=sphPoly(c),answer=exactTex(sym),oneMinus=tex`(1-x^2)`,
+ rectAfterZ=polyTex([{c:rscale(c.a0,2),x:'h'},{c:rscale(c.ax,2),x:'xh'},{c:rscale(c.ay,2),x:'yh'},{c:rscale(c.axx,2),x:'x^2h'},{c:rscale(c.ayy,2),x:'y^2h'},{c:rscale(c.axy,2),x:'xyh'},{c:rscale(c.azz,2,3),x:'h^3'}]),
+ rectAfterY=polyTex([{c:c.a0,x:tex`\pi${oneMinus}`},{c:c.ax,x:tex`\pi x${oneMinus}`},{c:c.axx,x:tex`\pi x^2${oneMinus}`},{c:rscale(radd(c.ayy,c.azz),1,4),x:tex`\pi${oneMinus}^2`}]),
+ cylAfterZ=polyTex([{c:rscale(c.a0,2),x:'ar'},{c:rscale(c.ax,2),x:tex`ar^2\cos\theta`},{c:rscale(c.ay,2),x:tex`ar^2\sin\theta`},{c:rscale(c.axx,2),x:tex`ar^3\cos^2\theta`},{c:rscale(c.ayy,2),x:tex`ar^3\sin^2\theta`},{c:rscale(c.axy,2),x:tex`ar^3\sin\theta\cos\theta`},{c:rscale(c.azz,2,3),x:'a^3r'}]),
+ cylAfterTheta=polyTex([{c:rscale(c.a0,4),x:tex`\pi r\sqrt{1-r^2}`},{c:rscale(radd(c.axx,c.ayy),2),x:tex`\pi r^3\sqrt{1-r^2}`},{c:rscale(c.azz,4,3),x:tex`\pi r(1-r^2)^{3/2}`}]),
+ sphAfterTheta=polyTex([{c:rscale(c.a0,2),x:tex`\pi\rho^2\sin\phi`},{c:radd(c.axx,c.ayy),x:tex`\pi\rho^4\sin^3\phi`},{c:rscale(c.az,2),x:tex`\pi\rho^3\cos\phi\sin\phi`},{c:rscale(c.azz,2),x:tex`\pi\rho^4\cos^2\phi\sin\phi`}]),
+ sphAfterPhi=polyTex([{c:rscale(c.a0,4),x:tex`\pi\rho^2`},{c:rscale(radd(radd(c.axx,c.ayy),c.azz),4,3),x:tex`\pi\rho^4`}]);
+ const rect=[tex`\(f_R(x,y,z)=${F}\). Start with \(I=\displaystyle\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\int_{-h}^{h}(${F})\,dz\,dy\,dx\), where \(h=\sqrt{1-x^2-y^2}\).`,tex`Integrate in \(z\): \(I=\displaystyle\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\left(${rectAfterZ}\right)dy\,dx\). Terms odd in \(z\) evaluate to zero.`,tex`Integrate in \(y\): \(I=\displaystyle\int_{-1}^{1}\left(${rectAfterY}\right)dx\). Terms odd in \(y\) evaluate to zero.`,tex`Using \(\int_{-1}^{1}(1-x^2)dx=\frac43\), \(\int_{-1}^{1}x^2(1-x^2)dx=\frac4{15}\), and \(\int_{-1}^{1}(1-x^2)^2dx=\frac{16}{15}\), \(I=${answer}\).`];
+ const cyl=[tex`\(f_C(r,\theta,z)=${G}\). Choose the order \(dz\,d\theta\,dr\): \(I=\displaystyle\int_0^1\int_0^{2\pi}\int_{-a}^{a}(${G})\,r\,dz\,d\theta\,dr\), where \(a=\sqrt{1-r^2}\).`,tex`Integrate in \(z\): \(I=\displaystyle\int_0^1\int_0^{2\pi}\left(${cylAfterZ}\right)d\theta\,dr\). Terms odd in \(z\) evaluate to zero.`,tex`Integrate in \(\theta\): \(I=\displaystyle\int_0^1\left(${cylAfterTheta}\right)dr\). Sine, cosine, and mixed angular terms integrate to zero.`,tex`Integrate in \(r\): use \(\int_0^1r\sqrt{1-r^2}dr=\frac13\), \(\int_0^1r^3\sqrt{1-r^2}dr=\frac2{15}\), and \(\int_0^1r(1-r^2)^{3/2}dr=\frac15\), giving \(I=${answer}\).`];
+ const sph=[tex`\(f_S(\rho,\theta,\phi)=${H}\). Choose the order \(d\theta\,d\phi\,d\rho\): \(I=\displaystyle\int_0^1\int_0^\pi\int_0^{2\pi}(${H})\,\rho^2\sin\phi\,d\theta\,d\phi\,d\rho\).`,tex`Integrate in \(\theta\): \(I=\displaystyle\int_0^1\int_0^\pi\left(${sphAfterTheta}\right)d\phi\,d\rho\). Odd and mixed angular terms evaluate to zero.`,tex`Integrate in \(\phi\): \(I=\displaystyle\int_0^1\left(${sphAfterPhi}\right)d\rho\), using \(\int_0^\pi\sin\phi\,d\phi=2\), \(\int_0^\pi\sin^3\phi\,d\phi=\frac43\), and \(\int_0^\pi\cos^2\phi\sin\phi\,d\phi=\frac23\).`,tex`Integrate in \(\rho\): use \(\int_0^1\rho^2d\rho=\frac13\) and \(\int_0^1\rho^4d\rho=\frac15\), giving \(I=${answer}\).`];
+ return{rect,cyl,sph}
+}
+function updateSolutions(){const builtIn=state.region==='ball'&&exactSteps[state.preset]&&state.preset!=='custom',symbolic=state.region==='ball'&&state.symbolic,exact=builtIn?exactSteps[state.preset]:(symbolic?quadraticSteps(symbolic):null),systems=['rect','cyl','sph'];if(exact){$('solutionTitle').textContent='Complete symbolic solution paths';$('solutionIntro').textContent=symbolic&&!builtIn?'The entered field was recognized automatically as a quadratic polynomial. Each path converts that field, evaluates the iterated integral in order, and reaches the exact value.':'Each column starts from the full triple integral, performs the integrations or reductions in order, and reaches the same exact value.';systems.forEach(s=>$(s+'Steps').innerHTML=stepBlock(exact[s]));$('solutionNotice').innerHTML='<strong>Exact mode:</strong> the symbolic engine recognized this integrand. Riemann sums remain visible as a numerical check, but they are not being used as the final evaluation.'}
+ else{ $('solutionTitle').textContent='Numerical solution paths for this custom problem';$('solutionIntro').textContent='A general expression or region may not have an elementary antiderivative. The applet therefore shows the full integral, the coordinate-specific midpoint sum, and the evaluated finite approximation.';systems.forEach(s=>{$(s+'Steps').innerHTML=stepBlock([integralTex(s,regions[state.region]),conversionTex(s),sumTex(s),tex`\(I\approx ${fnum(state.values[s])}\quad(n=${state.n})\)`])});$('solutionNotice').innerHTML='<strong>Interpretation:</strong> the three finite sums can differ at coarse resolution because their cells meet curved boundaries differently. Increase the partition count and watch them converge toward a common value.'}
+}
+let typesetTimer=0;function typeset(){clearTimeout(typesetTimer);typesetTimer=setTimeout(()=>{if(window.MathJax?.typesetClear){const root=document.querySelector('main');MathJax.typesetClear([root]);MathJax.typesetPromise([root]).catch(console.warn)}},60)}
+function recompute(){const R=regions[state.region];state.symbolic=analyzeQuadratic(state.fn);for(const s of ['rect','cyl','sph']){const a=sample(s,R,state.n);state.cells[s]=a.cells;state.values[s]=a.total}const ex=exactInfo(),mean=(state.values.rect+state.values.cyl+state.values.sph)/3;$('problemMath').innerHTML=tex`\(\displaystyle \iiint_{${R.desc.split('=')[0]||'D'}} ${fieldName(state.source)}\,dV\), over \(${R.desc}\), with \(${fieldName(state.source)}=${simpleTex(state.expr)}\).`;$('referenceValue').innerHTML=ex?tex`\(${ex.t}\)`:'Numerical';$('referenceNote').textContent=ex?`${ex.mode==='symbolic'?'symbolically recognized • ':''}≈ ${ex.v.toFixed(6)}`:`three-model mean ≈ ${fnum(mean)}`;
+ for(const s of ['rect','cyl','sph']){$(s+'Integral').innerHTML=integralTex(s,R);$(s+'Sum').innerHTML=sumTex(s);$(s+'Conversion').innerHTML=conversionTex(s);$(s+'Approx').textContent=fnum(state.values[s]);$(s+'Error').textContent=ex?`absolute error ${Math.abs(state.values[s]-ex.v).toExponential(2)} • ${Math.abs(100*(state.values[s]-ex.v)/(ex.v||1)).toFixed(2)}%`:`difference from three-model mean ${Math.abs(state.values[s]-mean).toExponential(2)}`;const shown=visibleCells(state.cells[s],s).length,vals=state.cells[s].map(c=>state.fn(c.p)),lo=Math.min(...vals),hi=Math.max(...vals);$(s+'ModelNote').textContent=`${state.cells[s].length.toLocaleString()} cells evaluated • ${shown.toLocaleString()} visible in ${state.renderMode} view • sampled field range ${fnum(lo)} to ${fnum(hi)}`}
+ updateSolutions();drawAll();typeset()}
+function applyFunction(show=true){try{const candidate=$('expression').value,coordinateVars=new Set(['x','y','z','r','rho','theta','phi']),valid={rect:new Set(['x','y','z']),cyl:new Set(['r','theta','z']),sph:new Set(['rho','theta','phi'])},used=(candidate.match(/[A-Za-z_]+/g)||[]).filter(v=>coordinateVars.has(v)),wrong=used.find(v=>!valid[state.source].has(v));if(wrong)throw Error(`“${wrong}” is not a ${state.source==='rect'?'rectangular':state.source==='cyl'?'cylindrical':'spherical'} coordinate variable. Change the expression language or convert the variable.`);const nextFn=compileExpression(candidate);state.expr=candidate;state.fn=nextFn;state.drafts[state.source]=candidate;recompute();if(show){$('status').className='status';$('status').textContent=state.region==='ball'&&state.symbolic?'Exact symbolic mode: recognized a polynomial of degree at most 2. The exact integral and complete iterated work are shown below.':'Numerical fallback: this expression is valid, but it is outside the current exact symbolic class for this region. The Riemann comparison remains active.'}return true}catch(e){$('status').className='status bad';$('status').textContent=e.message;return false}}
+function setPreset(){state.preset=$('preset').value;if(state.preset!=='custom'){$('expression').value=expressionForPreset()}applyFunction(false)}
+$('preset').addEventListener('change',setPreset);$('sourceSystem').addEventListener('change',()=>{const previous=state.source;state.drafts[previous]=$('expression').value;state.source=$('sourceSystem').value;$('expression').value=state.preset!=='custom'?expressionForPreset():state.drafts[state.source];applyFunction(false)});$('region').addEventListener('change',()=>{state.region=$('region').value;recompute()});$('applyFunction').addEventListener('click',()=>{state.preset='custom';$('preset').value='custom';applyFunction()});$('expression').addEventListener('keydown',e=>{if(e.key==='Enter')$('applyFunction').click()});$('partitions').addEventListener('input',e=>{state.n=+e.target.value;$('nLabel').textContent=state.n;recompute()});$('renderMode').addEventListener('change',e=>{state.renderMode=e.target.value;recompute()});
+document.querySelectorAll('.coord').forEach(card=>{const sys=card.dataset.system;card.querySelectorAll('.view-tools button').forEach(b=>b.addEventListener('click',()=>{const v=webglViews[sys];if(!v)return;if(b.dataset.action==='in')v.zoom(.82);if(b.dataset.action==='out')v.zoom(1.22);if(b.dataset.action==='reset')v.reset()}))});
+init3D();state.fn=compileExpression('1');recompute();
+</script>
+</body>
+</html>
