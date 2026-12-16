@@ -42,7 +42,7 @@ export function SurfaceTiltExplorer() {
         <Control label="Projected height" value={height} min={1} max={4} onChange={setHeight}/>
         <div className="rounded-xl border border-gold-400/20 bg-black/25 p-4 text-sm leading-7 text-stone-300" aria-live="polite"><Formula block>{formula}</Formula><Formula block>{integrand}</Formula>
           <p>Shadow: <strong className="text-gold-300">{fmt(shadow)}</strong> square units</p><p>Tilt factor: <strong className="text-gold-300">{fmt(tilt)}</strong></p><p>Surface area: <strong className="text-gold-300">{fmt(shadow*tilt)}</strong> square units</p>
-          <p className="mt-1 text-xs text-stone-500">Changing the height's constant term would move the patch but leave its area unchanged.</p>
+          <p className="mt-1 text-xs text-stone-500">Changing the height&apos;s constant term would move the patch but leave its area unchanged.</p>
         </div>
       </div>
     </div>

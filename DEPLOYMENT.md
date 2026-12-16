@@ -1,6 +1,6 @@
 # Vercel Deployment
 
-This is the canonical, flat Units 12–14 project.
+This is the flat development website package for v1.3.0-beta.3 (24 modules, 95 generators). It does not alter the protected v1.2.0 baseline or deploy anything.
 
 ## Required project root
 
@@ -24,4 +24,20 @@ There must not be another copy of the project nested inside this directory.
 
 The shared `Module` contract is defined only in `lib/content-types.ts`. Every module includes required `chapter` and `section` fields, and the `Chapter` union includes Unit 15.
 
-This package contains 21 modules and 73 parameterized practice generators across Units 12–15. Section 14.8 and Section 15.1 use the same typed module, routing, progress, and practice architecture as the existing lessons.
+This package contains 24 modules and 95 parameterized practice generator families across Units 12–15. Section 15.5 includes two interactive SVG explorers. All existing module slugs, generator IDs, localStorage progress keys, and existing math/visualization code are preserved.
+## Beta.3 consolidated patch: verification before deployment
+
+The Node.js engine is pinned to `22.x` instead of an open-ended minimum. Use Node.js 22 for local and Vercel parity. After extracting the files into a clean project root, run:
+
+```bash
+npm install
+npm run lint
+npm run typecheck
+npm run test:generators
+node scripts/verify-surface-structure.mjs
+python3 scripts/verify-surface-area.py
+npm audit
+npm run build
+```
+
+The pinned Next.js `15.5.31` incorporates the December 15, 2026 security release; React/React DOM are on `19.1.10`. Do not override or ignore lint or TypeScript build errors. This ZIP is a separate development artifact, not a deployment, and the full Next.js production build must be run with installed dependencies before publishing. The npm registry was HTTP 403 in the packaging environment; no lockfile was generated, and the local full build could not be certified. After a successful install, commit the generated `package-lock.json` alongside the site for reproducible deployments (then use `npm ci`). Confirm all lesson routes, Desmos/KaTeX, new explorers, practice controls and progress persistence in a browser before deploying.

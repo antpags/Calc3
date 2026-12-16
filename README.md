@@ -1,4 +1,4 @@
-> **Current development build: 1.3.0-beta.2.** Section 15.3 adds lesson 23 and eight new practice families (87 total). See `BETA-2-RELEASE.md` for new features, verified tests and uncompleted build/browser QA. This is a separate development snapshot: do not deploy without review.
+> **Current development package: 1.3.0-beta.3, consolidated build/security patch (2026-12-16).** 24 lessons and 95 generator families. See `BETA-3-PATCH-VERIFICATION.md` for the exact corrections, offline verification and outstanding npm/build checks. The protected v1.2.0 release, GitHub and Vercel are unchanged.
 
 # Multivariable Calculus
 
@@ -6,7 +6,7 @@ A responsive multivariable-calculus study site built with Next.js, TypeScript, R
 
 ## Included learning modules
 
-The 22-module course is organized by Stewart Calculus Units 12–15.
+The 24-module course is organized by Stewart Calculus Units 12–15.
 
 ### Unit 12 — Vectors and the Geometry of Space
 
@@ -41,12 +41,14 @@ The 22-module course is organized by Stewart Calculus Units 12–15.
 
 21. Double Integrals over Rectangles (15.1)
 22. Double Integrals over General Regions (15.2) — Type I/II slices, reversing order, splitting, and area/volume
+23. Double Integrals in Polar Coordinates (15.3) — polar bounds, radial integration, and interactive explorers
+24. Surface Area (15.5) — tilted patches, graph projections, paraboloids, and interactive visualizations
 
 Each module includes learning objectives, core formulas, concept explanations, step-by-step worked examples, infinite parameterized practice generators, collapsible hints and computed steps, local progress tracking, and related-topic navigation. Selected modules include opt-in Desmos embeds.
 
 ## Infinite practice generators
 
-All 79 practice cards across Units 12–15 are backed by typed generator functions in `lib/practice-generators.ts`. Each generator:
+All 95 practice cards across Units 12–15 are backed by typed generator functions in `lib/practice-generators.ts`. Each generator:
 
 - samples a fresh set of parameters from a seeded pseudo-random stream;
 - constructs the prompt and mathematical display from those parameters;
@@ -82,8 +84,12 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Quality checks
 
 ```bash
+npm run lint
 npm run typecheck
 npm run test:generators
+node scripts/verify-surface-structure.mjs
+python3 scripts/verify-surface-area.py
+npm audit --omit=dev
 npm run build
 ```
 
@@ -158,6 +164,6 @@ This additive lesson is derived from the harmonized Unit 15 student LaTeX notes 
 
 See `docs/HARMONIZED-LESSON-STANDARD.md` for source attribution, QA requirements, and the integration convention for future sections.
 
-### Verification status for this development copy
+### Historical Section 15.2 verification status (superseded by beta.3)
 
-The 79-family seeded mathematics audit has passed using `node scripts/verify-offline.mjs` (15,800 generated instances, 4,000 invariant checks across 20 recently added families). Full Next.js typecheck and production build were **not** run because both the configured npm package feed and the public npm registry returned HTTP 403 for `@types/node` in this workspace. This code has not been rendered/tested in a browser, and no deployment was attempted. After dependencies are accessible, rerun the standard checks above and inspect the SVG slice lab and progress persistence.
+The original 79-family seeded mathematics audit has passed using `node scripts/verify-offline.mjs` (15,800 generated instances, 4,000 invariant checks across 20 recently added families). Full Next.js typecheck and production build were **not** run because both the configured npm package feed and the public npm registry returned HTTP 403 for `@types/node` in this workspace. This code has not been rendered/tested in a browser, and no deployment was attempted. After dependencies are accessible, rerun the standard checks above and inspect the SVG slice lab and progress persistence.
