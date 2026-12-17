@@ -1,5 +1,6 @@
 import type { PracticeProblem } from "./content-types.js";
-import { generateIntelligentProblem } from "./intelligent-practice.js";
+// Resolve the TypeScript source in Next/Webpack; the test compiler rewrites .ts to .js.
+import { generateIntelligentProblem } from "./intelligent-practice.ts";
 
 export type PracticeStep = {
   label: string;

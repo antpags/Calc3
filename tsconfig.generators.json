@@ -4,6 +4,7 @@
     "incremental": false,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "rewriteRelativeImportExtensions": true,
     "noEmit": false,
     "outDir": ".generator-test-dist",
     "target": "ES2022"

@@ -14,7 +14,7 @@ function load(path){
  const code=ts.transpileModule(read(path+'.ts'),{fileName:path+'.ts',reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
  assert.ok(!code.diagnostics?.some(d=>d.category===ts.DiagnosticCategory.Error),`syntax errors in ${path}`);
  const mod={exports:{}};cache.set(path,mod.exports);
- const inner=p=>{if(p.startsWith('./'))return load('lib/'+p.slice(2).replace(/\.js$/,''));if(p.startsWith('@/lib/'))return load('lib/'+p.slice(6));throw Error(`unsupported import: ${p}`)};
+ const inner=p=>{if(p.startsWith('./'))return load('lib/'+p.slice(2).replace(/\.(?:ts|js)$/,''));if(p.startsWith('@/lib/'))return load('lib/'+p.slice(6));throw Error(`unsupported import: ${p}`)};
  vm.runInNewContext('(function(require,module,exports){'+code.outputText+'\n})',{}, {filename:path})(inner,mod,mod.exports);
  cache.set(path,mod.exports);return mod.exports;
 }

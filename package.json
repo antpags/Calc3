@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test:generators": "node scripts/run-generator-tests.mjs",
     "test:math-prose": "node scripts/verify-math-prose.mjs",
+    "test:module-resolution": "node scripts/verify-import-resolution.mjs",
     "test:intelligent": "node scripts/verify-intelligent.mjs"
   },
   "dependencies": {
