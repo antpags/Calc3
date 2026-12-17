@@ -77,11 +77,12 @@ for(const category of intelligentPrototypeCatalog){
  assert.ok(unique.size>=20,`insufficient parameter variation: ${category.id}`);
  console.log(`${category.section}: 1000 sequential generations, 5/5 archetypes, ${unique.size} distinct prompt/display/answer combinations.`);
 }
-// Legacy cards do not enter the new logic, and their seed behavior is unchanged.
+// The original families remain directly accessible, but displayed legacy cards
+// now use intelligent selection within their original lesson.
 for(const id of generatedPracticeIds.slice(0,15)){
  const seed=initialPracticeSeed(id);
  assert.equal(generateIntelligentProblem(id,seed),undefined);
- assert.equal(nextIntelligentSeed(id,seed,nextPracticeSeed),nextPracticeSeed(seed));
+ assert.ok(Number.isInteger(nextIntelligentSeed(id,seed,nextPracticeSeed)));
 }
 try {
  const file=join(dir,'problems.jsonl');writeFileSync(file,rows.join('\n')+'\n');

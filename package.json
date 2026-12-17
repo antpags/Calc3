@@ -1,6 +1,6 @@
 {
   "name": "multivariable-calculus",
-  "version": "1.4.0-alpha.1",
+  "version": "1.4.0-alpha.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,8 @@
     "test:generators": "node scripts/run-generator-tests.mjs",
     "test:math-prose": "node scripts/verify-math-prose.mjs",
     "test:module-resolution": "node scripts/verify-import-resolution.mjs",
-    "test:intelligent": "node scripts/verify-intelligent.mjs"
+    "test:intelligent": "node scripts/verify-intelligent.mjs",
+    "test:rotation": "node scripts/verify-legacy-rotation.mjs"
   },
   "dependencies": {
     "katex": "^0.16.22",

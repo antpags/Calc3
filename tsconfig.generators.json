@@ -13,6 +13,7 @@
     "lib/content-types.ts",
     "lib/practice-generators.ts",
     "lib/intelligent-practice.ts",
+    "lib/lesson-practice-catalog.ts",
     "scripts/verify-generators.mts"
   ]
 }

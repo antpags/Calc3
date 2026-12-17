@@ -1,5 +1,6 @@
 import {
   generatePracticeProblem,
+  generateLegacyPracticeProblem,
   generatedPracticeIds,
   initialPracticeSeed,
   nextPracticeSeed,
@@ -273,7 +274,7 @@ for (const id of actualIds) {
   const signatures = new Set<string>();
 
   for (let index = 0; index < 200; index += 1) {
-    const problem = generatePracticeProblem(id, seed);
+    const problem = generateLegacyPracticeProblem(id, seed);
     if (!problem.prompt || !problem.answer || !problem.hint || problem.steps.length < 2) {
       throw new Error(`Generator ${id} returned an incomplete problem for seed ${seed}.`);
     }

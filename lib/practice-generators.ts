@@ -1,6 +1,7 @@
 import type { PracticeProblem } from "./content-types.js";
 // Resolve the TypeScript source in Next/Webpack; the test compiler rewrites .ts to .js.
 import { generateIntelligentProblem } from "./intelligent-practice.ts";
+import { legacyLessonById } from "./lesson-practice-catalog.ts";
 
 export type PracticeStep = {
   label: string;
@@ -931,86 +932,86 @@ const generators: Record<string, Generator> = {
     return body({a,b,width,height,k,shadow},
       `Find the surface area of z=${a}x+${b}y+3 over the rectangle 0≤x≤${width}, 0≤y≤${height}.`,undefined,
       "Differentiate the graph; a plane has a constant area-stretch factor.",[
-      {label:"Project",explanation:"The shadow is a rectangle.",math:`D=[0,${width}]\times[0,${height}],\quad A(D)=${shadow}`},
-      {label:"Compute gradient",explanation:"The height's constant term does not affect tilt.",math:`f_x=${a},\quad f_y=${b},\quad\sqrt{1+f_x^2+f_y^2}=\sqrt{${k}}`},
-      {label:"Integrate",explanation:"The tilt factor is constant.",math:`A=\int_0^{${width}}\int_0^{${height}}\sqrt{${k}}\,dy\,dx=${shadow}\sqrt{${k}}`},
-      ],`A=${shadow}\sqrt{${k}}`);
+      {label:"Project",explanation:"The shadow is a rectangle.",math:`D=[0,${width}]\\times[0,${height}],\\quad A(D)=${shadow}`},
+      {label:"Compute gradient",explanation:"The height's constant term does not affect tilt.",math:`f_x=${a},\\quad f_y=${b},\\quad\\sqrt{1+f_x^2+f_y^2}=\\sqrt{${k}}`},
+      {label:"Integrate",explanation:"The tilt factor is constant.",math:`A=\\int_0^{${width}}\\int_0^{${height}}\\sqrt{${k}}\\,dy\\,dx=${shadow}\\sqrt{${k}}`},
+      ],`A=${shadow}\\sqrt{${k}}`);
   },
   "sa-2": (r) => {
     const a=r.int(1,4), b=r.int(1,4), h=r.int(2,8), k=1+a*a+b*b;
     const shadowNumerator=h*h, shadowDenominator=2*a*b;
     return body({a,b,h,k,shadowNumerator,shadowDenominator},
       `Find the surface area of ax+by+z=h in the first octant, with a=${a}, b=${b}, h=${h}.`,
-      `${a}x+${b}y+z=${h},\qquad x,y,z\ge0`,"Project onto the intercept triangle, not onto its bounding rectangle.",[
-      {label:"Solve and project",explanation:"Use the x- and y-intercepts on the z=0 plane.",math:`z=${h}-${a}x-${b}y,\quad0\le x\le\frac{${h}}{${a}},\quad0\le y\le\frac{${h}-${a}x}{${b}}`},
-      {label:"Find triangle area",explanation:"Half the product of the projected intercepts.",math:`A(D)=\frac12\frac{${h}}{${a}}\frac{${h}}{${b}}=${fraction(shadowNumerator,shadowDenominator)}`},
-      {label:"Apply the scale",explanation:"The graph derivatives are -a and -b.",math:`A=\sqrt{1+${a}^2+${b}^2}\cdot A(D)=${fraction(shadowNumerator,shadowDenominator)}\sqrt{${k}}`},
-      ],`A=${fraction(shadowNumerator,shadowDenominator)}\sqrt{${k}}`);
+      `${a}x+${b}y+z=${h},\\qquad x,y,z\\ge0`,"Project onto the intercept triangle, not onto its bounding rectangle.",[
+      {label:"Solve and project",explanation:"Use the x- and y-intercepts on the z=0 plane.",math:`z=${h}-${a}x-${b}y,\\quad0\\le x\\le\\frac{${h}}{${a}},\\quad0\\le y\\le\\frac{${h}-${a}x}{${b}}`},
+      {label:"Find triangle area",explanation:"Half the product of the projected intercepts.",math:`A(D)=\\frac12\\frac{${h}}{${a}}\\frac{${h}}{${b}}=${fraction(shadowNumerator,shadowDenominator)}`},
+      {label:"Apply the scale",explanation:"The graph derivatives are -a and -b.",math:`A=\\sqrt{1+${a}^2+${b}^2}\\cdot A(D)=${fraction(shadowNumerator,shadowDenominator)}\\sqrt{${k}}`},
+      ],`A=${fraction(shadowNumerator,shadowDenominator)}\\sqrt{${k}}`);
   },
   "sa-3": (r) => {
     const a=r.int(1,4),b=r.int(1,4),w=r.int(1,5),h=r.int(1,5),axis=r.pick(["x","y"] as const);
     const k=1+a*a+b*b,shadow=w*h;
     const dependent=axis, other=axis==="x"?"y":"x", plane=axis==="x"?"yz":"xz";
-    const partials=axis==="x"?`h_y=${a},\ h_z=${b}`:`g_x=${a},\ g_z=${b}`;
+    const partials=axis==="x"?`h_y=${a},\\ h_z=${b}`:`g_x=${a},\\ g_z=${b}`;
     return body({a,b,w,h,k,shadow,axis},
       `Find the surface area of ${dependent}=${a}${other}+${b}z on the rectangle 0≤${other}≤${w}, 0≤z≤${h}.`,undefined,
       `Project onto the ${plane}-plane, not automatically the xy-plane.`,[
-      {label:"Choose a projection",explanation:`${dependent} is the dependent coordinate, so use the ${plane}-plane.`,math:`D_{${plane}}:[0,${w}]\times[0,${h}]`},
-      {label:"Differentiate",explanation:"Only the independent coordinates appear in the area factor.",math:`${partials},\quad\sqrt{1+${a}^2+${b}^2}=\sqrt{${k}}`},
-      {label:"Find surface area",explanation:"Multiply the area of the projected rectangle by the constant scale.",math:`A=${w}\cdot${h}\sqrt{${k}}=${shadow}\sqrt{${k}}`},
-      ],`A=${shadow}\sqrt{${k}}`);
+      {label:"Choose a projection",explanation:`${dependent} is the dependent coordinate, so use the ${plane}-plane.`,math:`D_{${plane}}:[0,${w}]\\times[0,${h}]`},
+      {label:"Differentiate",explanation:"Only the independent coordinates appear in the area factor.",math:`${partials},\\quad\\sqrt{1+${a}^2+${b}^2}=\\sqrt{${k}}`},
+      {label:"Find surface area",explanation:"Multiply the area of the projected rectangle by the constant scale.",math:`A=${w}\\cdot${h}\\sqrt{${k}}=${shadow}\\sqrt{${k}}`},
+      ],`A=${shadow}\\sqrt{${k}}`);
   },
   "sa-4": (r) => {
     const c=r.int(1,4),R=r.int(1,5),q=c*c,K=1+q*R*R;
     return body({c,R,q,K},
       `Find the surface area of z=${c}xy over x²+y²≤${R*R}.`,undefined,
       "Compute fₓ and fᵧ, and then use r dr dθ over the disk.",[
-      {label:"Differentiate",explanation:"The squared derivatives add to c²r².",math:`f_x=${c}y,\ f_y=${c}x,\quad\sqrt{1+f_x^2+f_y^2}=\sqrt{1+${q}r^2}`},
-      {label:"Convert the disk",explanation:"Sweep all angles, with r from 0 to R.",math:`A=2\pi\int_0^{${R}}r\sqrt{1+${q}r^2}\,dr`},
-      {label:"Substitute",explanation:"Use u=1+c²r², so du=2c²r dr.",math:`A=\frac{2\pi}{3(${q})}\left[(1+${q}r^2)^{3/2}\right]_0^{${R}}`},
-      {label:"Evaluate",explanation:"Subtract the lower endpoint u=1.",math:`A=\frac{2\pi}{${3*q}}(${K}^{3/2}-1)`},
-      ],`A=\frac{2\pi}{${3*q}}(${K}\sqrt{${K}}-1)`);
+      {label:"Differentiate",explanation:"The squared derivatives add to c²r².",math:`f_x=${c}y,\\ f_y=${c}x,\\quad\\sqrt{1+f_x^2+f_y^2}=\\sqrt{1+${q}r^2}`},
+      {label:"Convert the disk",explanation:"Sweep all angles, with r from 0 to R.",math:`A=2\\pi\\int_0^{${R}}r\\sqrt{1+${q}r^2}\\,dr`},
+      {label:"Substitute",explanation:"Use u=1+c²r², so du=2c²r dr.",math:`A=\\frac{2\\pi}{3(${q})}\\left[(1+${q}r^2)^{3/2}\\right]_0^{${R}}`},
+      {label:"Evaluate",explanation:"Subtract the lower endpoint u=1.",math:`A=\\frac{2\\pi}{${3*q}}(${K}^{3/2}-1)`},
+      ],`A=\\frac{2\\pi}{${3*q}}(${K}\\sqrt{${K}}-1)`);
   },
   "sa-5": (r) => {
     const c=r.int(1,4),R=r.int(1,4),q=4*c*c,K=1+q*R*R;
     return body({c,R,q,K},
       `Find the surface area of z=${c}(x²+y²) above x²+y²≤${R*R}.`,undefined,
       "The tilt is √(1+4c²r²). Include the polar Jacobian.",[
-      {label:"Differentiate",explanation:"The two squared partials sum to 4c²r².",math:`f_x=${2*c}x,\ f_y=${2*c}y,\quad\sqrt{1+f_x^2+f_y^2}=\sqrt{1+${q}r^2}`},
-      {label:"Project",explanation:"The shadow is a full disk of radius R.",math:`A=2\pi\int_0^{${R}}r\sqrt{1+${q}r^2}\,dr`},
-      {label:"Integrate",explanation:"Use u=1+4c²r², so du=8c²r dr.",math:`A=\frac{2\pi}{${3*q}}\left[(1+${q}r^2)^{3/2}\right]_0^{${R}}`},
-      {label:"Evaluate",explanation:"Subtract the lower endpoint value of 1.",math:`A=\frac{2\pi}{${3*q}}(${K}\sqrt{${K}}-1)`},
-      ],`A=\frac{2\pi}{${3*q}}(${K}\sqrt{${K}}-1)`);
+      {label:"Differentiate",explanation:"The two squared partials sum to 4c²r².",math:`f_x=${2*c}x,\\ f_y=${2*c}y,\\quad\\sqrt{1+f_x^2+f_y^2}=\\sqrt{1+${q}r^2}`},
+      {label:"Project",explanation:"The shadow is a full disk of radius R.",math:`A=2\\pi\\int_0^{${R}}r\\sqrt{1+${q}r^2}\\,dr`},
+      {label:"Integrate",explanation:"Use u=1+4c²r², so du=8c²r dr.",math:`A=\\frac{2\\pi}{${3*q}}\\left[(1+${q}r^2)^{3/2}\\right]_0^{${R}}`},
+      {label:"Evaluate",explanation:"Subtract the lower endpoint value of 1.",math:`A=\\frac{2\\pi}{${3*q}}(${K}\\sqrt{${K}}-1)`},
+      ],`A=\\frac{2\\pi}{${3*q}}(${K}\\sqrt{${K}}-1)`);
   },
   "sa-6": (r) => {
     const c=r.int(1,3),R=r.int(1,5),q=4*c*c,K=1+q*R*R;
     return body({c,R,q,K},
       `Find the surface area of z=${c}(x²−y²) above x²+y²≤${R*R}.`,undefined,
       "Though the graph changes sign, surface area is the integral of the positive tilt factor.",[
-      {label:"Differentiate",explanation:"The minus sign disappears after squaring the y-partial.",math:`f_x=${2*c}x,\ f_y=-${2*c}y,\quad1+f_x^2+f_y^2=1+${q}r^2`},
-      {label:"Set up",explanation:"Polar bounds cover the entire disk.",math:`A=\int_0^{2\pi}\int_0^{${R}}\sqrt{1+${q}r^2}\,r\,dr\,d\theta`},
-      {label:"Evaluate",explanation:"Apply u=1+4c²r² as in the paraboloid area calculation.",math:`A=\frac{2\pi}{${3*q}}(${K}\sqrt{${K}}-1)`},
-      ],`A=\frac{2\pi}{${3*q}}(${K}\sqrt{${K}}-1)`);
+      {label:"Differentiate",explanation:"The minus sign disappears after squaring the y-partial.",math:`f_x=${2*c}x,\\ f_y=-${2*c}y,\\quad1+f_x^2+f_y^2=1+${q}r^2`},
+      {label:"Set up",explanation:"Polar bounds cover the entire disk.",math:`A=\\int_0^{2\\pi}\\int_0^{${R}}\\sqrt{1+${q}r^2}\\,r\\,dr\\,d\\theta`},
+      {label:"Evaluate",explanation:"Apply u=1+4c²r² as in the paraboloid area calculation.",math:`A=\\frac{2\\pi}{${3*q}}(${K}\\sqrt{${K}}-1)`},
+      ],`A=\\frac{2\\pi}{${3*q}}(${K}\\sqrt{${K}}-1)`);
   },
   "sa-7": (r) => {
     const c=r.int(1,5),a=r.int(1,3),b=a+r.int(1,4),k=1+c*c,ring=b*b-a*a;
     return body({c,a,b,k,ring},
       `Find the area of z=${c}√(x²+y²) above the annulus ${a*a}≤x²+y²≤${b*b}.`,undefined,
       "The projection avoids the nonsmooth apex, so the tilt is constant.",[
-      {label:"Check differentiability",explanation:"The annulus has r≥a>0, so both partial derivatives exist everywhere.",math:`${a}\le r\le${b},\quad 0\le\theta\le2\pi`},
-      {label:"Compute the tilt",explanation:"The gradient length is c.",math:`f_x=\frac{${c}x}{r},\quad f_y=\frac{${c}y}{r},\quad \sqrt{1+f_x^2+f_y^2}=\sqrt{${k}}`},
-      {label:"Integrate",explanation:"Use the area of the annular shadow.",math:`A=\sqrt{${k}}\int_0^{2\pi}\int_${a}^${b}r\,dr\,d\theta=${ring}\pi\sqrt{${k}}`},
-      ],`A=${ring}\pi\sqrt{${k}}`);
+      {label:"Check differentiability",explanation:"The annulus has r≥a>0, so both partial derivatives exist everywhere.",math:`${a}\\le r\\le${b},\\quad 0\\le\\theta\\le2\\pi`},
+      {label:"Compute the tilt",explanation:"The gradient length is c.",math:`f_x=\\frac{${c}x}{r},\\quad f_y=\\frac{${c}y}{r},\\quad \\sqrt{1+f_x^2+f_y^2}=\\sqrt{${k}}`},
+      {label:"Integrate",explanation:"Use the area of the annular shadow.",math:`A=\\sqrt{${k}}\\int_0^{2\\pi}\\int_${a}^${b}r\\,dr\\,d\\theta=${ring}\\pi\\sqrt{${k}}`},
+      ],`A=${ring}\\pi\\sqrt{${k}}`);
   },
   "sa-8": (r) => {
     const a=r.int(1,5),b=r.int(0,5),width=r.int(1,6),height=r.int(1,6),k=1+a*a+b*b,shadow=width*height;
     return body({a,b,width,height,k,shadow},
       `A plane z=${a}x+${b}y+1 lies over a ${width} by ${height} rectangle. Find the actual area and the ratio of surface area to its shadow.`,undefined,
       "The ratio is the tangent-plane stretch, not the surface height.",[
-      {label:"Shadow",explanation:"The rectangle's projected area is width times height.",math:`A(D)=${width}\cdot${height}=${shadow}`},
-      {label:"Scale",explanation:"The gradient gives the stretch at every point.",math:`f_x=${a},\quad f_y=${b},\quad\text{scale}=\sqrt{${k}}`},
-      {label:"Area and ratio",explanation:"Divide the actual area by the shadow area to obtain the scale.",math:`A(S)=${shadow}\sqrt{${k}},\quad\frac{A(S)}{A(D)}=\sqrt{${k}}`},
-      ],`A(S)=${shadow}\sqrt{${k}},\quad A(S)/A(D)=\sqrt{${k}}`);
+      {label:"Shadow",explanation:"The rectangle's projected area is width times height.",math:`A(D)=${width}\\cdot${height}=${shadow}`},
+      {label:"Scale",explanation:"The gradient gives the stretch at every point.",math:`f_x=${a},\\quad f_y=${b},\\quad\\text{scale}=\\sqrt{${k}}`},
+      {label:"Area and ratio",explanation:"Divide the actual area by the shadow area to obtain the scale.",math:`A(S)=${shadow}\\sqrt{${k}},\\quad\\frac{A(S)}{A(D)}=\\sqrt{${k}}`},
+      ],`A(S)=${shadow}\\sqrt{${k}},\\quad A(S)/A(D)=\\sqrt{${k}}`);
   },
 
   // Additive Stewart Section 15.6; previous 95 generator functions/IDs are untouched.
@@ -1383,9 +1384,8 @@ const generators: Record<string, Generator> = {
 
 export const generatedPracticeIds = Object.freeze(Object.keys(generators));
 
-export function generatePracticeProblem(id: string, seed: number, fallback?: PracticeProblem): GeneratedPracticeProblem {
-  const intelligent = generateIntelligentProblem(id, seed);
-  if (intelligent) return intelligent;
+/** Stable access to the exact alpha.1 generators, for independent regression checks. */
+export function generateLegacyPracticeProblem(id: string, seed: number, fallback?: PracticeProblem): GeneratedPracticeProblem {
   const generator = generators[id];
   if (!generator) {
     if (!fallback) throw new Error(`No practice generator or fallback exists for ${id}.`);
@@ -1400,4 +1400,34 @@ export function generatePracticeProblem(id: string, seed: number, fallback?: Pra
     };
   }
   return { id, seed, ...generator(makeRng(seed)) };
+}
+
+/** Every original card remains under its original ID, while each new draw selects
+ * one of the curriculum-aligned, independently solved archetypes in its lesson.
+ * The original 168 generator bodies are unchanged and can still be validated
+ * separately by generateLegacyPracticeProblem.
+ */
+export function generatePracticeProblem(id: string, seed: number, fallback?: PracticeProblem): GeneratedPracticeProblem {
+  const intelligent = generateIntelligentProblem(id, seed);
+  if (intelligent) return intelligent;
+  const entry = legacyLessonById.get(id);
+  if (!entry) return generateLegacyPracticeProblem(id, seed, fallback);
+  const variants = entry.lesson.variants;
+  const index = ((seed >>> 0) + entry.index) % variants.length;
+  const variant = variants[index];
+  // The requested ID and progress storage never change, even when the exercise
+  // is mathematically sourced from another existing family in the same lesson.
+  const exercise = generateLegacyPracticeProblem(variant.id, seed, fallback);
+  return {
+    ...exercise,
+    id,
+    parameters: {
+      ...exercise.parameters,
+      archetype: variant.objective,
+      archetypeKey: variant.id,
+      learningObjective: variant.objective,
+      difficulty: variant.difficulty,
+      section: entry.lesson.section,
+    },
+  };
 }

@@ -1,7 +1,9 @@
-/** v1.4.0-alpha.1: additive, deterministic multi-archetype practice engine.
- * Never consumes or rewrites the legacy 168 practice families or progress IDs.
+/** Curriculum-wide deterministic archetype practice engine.
+ * Preserves all 168 legacy generator implementations and progress IDs.
+ * The original five alpha pilot cards remain as separate challenges.
  */
 import type { GeneratedPracticeProblem, PracticeStep } from './practice-generators.js';
+import { legacyLessonById } from './lesson-practice-catalog.ts';
 
 type Body = Omit<GeneratedPracticeProblem, 'id'|'seed'>;
 type Random = { int:(lo:number,hi:number)=>number; pick:<T>(values:readonly T[])=>T; sign:()=>number };
@@ -62,8 +64,17 @@ const prototypes:Record<string,Prototype>={
 
 export const intelligentPrototypeIds=Object.freeze(Object.keys(prototypes));
 export const intelligentPrototypeCatalog=Object.freeze(intelligentPrototypeIds.map(id=>({id,section:prototypes[id].section,title:prototypes[id].title,archetypes:prototypes[id].archetypes.map(a=>({key:a.key,objective:a.objective,difficulty:a.difficulty}))})));
-export function intelligentArchetypeKey(id:string,seed:number):string|undefined{const p=prototypes[id];return p?.archetypes[(seed>>>0)%p.archetypes.length]?.key;}
-/** Existing seeds are kept for all legacy IDs; this helper applies only to new prototype cards. */
+export function intelligentArchetypeKey(id:string,seed:number):string|undefined{
+ const p=prototypes[id];
+ if(p)return p.archetypes[(seed>>>0)%p.archetypes.length].key;
+ const entry=legacyLessonById.get(id);
+ if(!entry)return undefined;
+ const index=((seed>>>0)+entry.index)%entry.lesson.variants.length;
+ return entry.lesson.variants[index].id;
+}
+/** Rotates all curriculum cards, including the 168 preserved legacy IDs.
+ * The seed sequence is deterministic, and skips a draw when its archetype repeats.
+ */
 export function nextIntelligentSeed(id:string,previous:number,nextLegacySeed:(seed:number)=>number):number{
  const current=intelligentArchetypeKey(id,previous);
  let seed=nextLegacySeed(previous);

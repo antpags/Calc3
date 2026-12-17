@@ -1,0 +1,20 @@
+{
+  "version": "1.4.0-alpha.2",
+  "lessons": 33,
+  "legacyPracticeIds": 168,
+  "pilotChallengeCards": 5,
+  "totalVisibleCards": 173,
+  "legacyCurriculumArchetypes": 168,
+  "pilotArchetypes": 25,
+  "legacyRotatedDraws": 42000,
+  "consecutiveArchetypeRepeats": 0,
+  "legacyGeneratorRegressionSamples": 33600,
+  "legacyNumericInvariantChecks": 21800,
+  "pilotGeneratorChecks": 5000,
+  "legacySolutionParity": "pass",
+  "structuralMathTeXChecks": "pass",
+  "productionBuild": "blocked: dependencies unavailable, Next missing",
+  "browserInteractions": "not tested",
+  "katexRuntime": "not tested",
+  "source": "Corrected alpha.1 import-resolution patch; never deployed"
+}

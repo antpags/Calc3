@@ -1,0 +1,38 @@
+
+> multivariable-calculus@1.4.0-alpha.2 test:rotation
+> node scripts/verify-legacy-rotation.mjs
+
+12.1        three-dimensional-coordinates: 3 archetypes, 750 draws; rotation PASS
+12.2        vectors-in-space: 3 archetypes, 750 draws; rotation PASS
+12.3        dot-product: 3 archetypes, 750 draws; rotation PASS
+12.4        cross-product: 3 archetypes, 750 draws; rotation PASS
+12.5        lines-and-planes: 3 archetypes, 750 draws; rotation PASS
+12.6        quadric-surfaces: 3 archetypes, 750 draws; rotation PASS
+13.1–13.2   vector-valued-functions: 3 archetypes, 750 draws; rotation PASS
+13.3        arc-length: 3 archetypes, 750 draws; rotation PASS
+13.3        curvature: 3 archetypes, 750 draws; rotation PASS
+13.3        tnb-frenet-frame: 3 archetypes, 750 draws; rotation PASS
+13.4        motion-in-space: 3 archetypes, 750 draws; rotation PASS
+14.1–14.2   multivariable-functions: 3 archetypes, 750 draws; rotation PASS
+14.3        partial-derivatives: 3 archetypes, 750 draws; rotation PASS
+14.4        tangent-planes-linearization: 4 archetypes, 1000 draws; rotation PASS
+14.3        clairauts-theorem: 3 archetypes, 750 draws; rotation PASS
+14.5        multivariable-chain-rule: 3 archetypes, 750 draws; rotation PASS
+14.6        gradient: 3 archetypes, 750 draws; rotation PASS
+14.6        directional-derivatives: 3 archetypes, 750 draws; rotation PASS
+14.7        extrema-second-derivative-test: 4 archetypes, 1000 draws; rotation PASS
+14.8        lagrange-multipliers: 5 archetypes, 1250 draws; rotation PASS
+15.1        double-integrals-rectangles: 9 archetypes, 2250 draws; rotation PASS
+15.2        double-integrals-general-regions: 6 archetypes, 1500 draws; rotation PASS
+15.3        double-integrals-polar-coordinates: 8 archetypes, 2000 draws; rotation PASS
+15.5        surface-area: 8 archetypes, 2000 draws; rotation PASS
+15.6        triple-integrals: 9 archetypes, 2250 draws; rotation PASS
+15.7        triple-integrals-cylindrical-coordinates: 8 archetypes, 2000 draws; rotation PASS
+15.8        triple-integrals-spherical-coordinates: 8 archetypes, 2000 draws; rotation PASS
+15.10       change-of-variables-multiple-integrals: 8 archetypes, 2000 draws; rotation PASS
+16.1        vector-fields: 8 archetypes, 2000 draws; rotation PASS
+16.2        line-integrals: 8 archetypes, 2000 draws; rotation PASS
+16.3        fundamental-theorem-line-integrals: 8 archetypes, 2000 draws; rotation PASS
+16.4        greens-theorem: 8 archetypes, 2000 draws; rotation PASS
+16.5        curl-and-divergence: 8 archetypes, 2000 draws; rotation PASS
+PASS 42000 intelligent draws across 168 preserved card IDs, 33 lessons, all 168 different existing archetypes reached on every card, zero adjacent repeats, exact legacy-solutions parity, progress identities unchanged.

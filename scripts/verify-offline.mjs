@@ -29,8 +29,9 @@ function transpile(filename, out, transform = s => s) {
   writeFileSync(join(dir, out), transform(diagnostics.outputText));
 }
 try {
-  transpile('lib/intelligent-practice.ts', 'intelligent-practice.mjs');
-  transpile('lib/practice-generators.ts', 'practice-generators.mjs', s => s.replace(/\.\/intelligent-practice\.(?:ts|js)/g, './intelligent-practice.mjs'));
+  transpile('lib/lesson-practice-catalog.ts', 'lesson-practice-catalog.mjs');
+  transpile('lib/intelligent-practice.ts', 'intelligent-practice.mjs', s => s.replace(/\.\/lesson-practice-catalog\.(?:ts|js)/g, './lesson-practice-catalog.mjs'));
+  transpile('lib/practice-generators.ts', 'practice-generators.mjs', s => s.replace(/\.\/(intelligent-practice|lesson-practice-catalog)\.(?:ts|js)/g, './$1.mjs'));
   transpile('scripts/verify-generators.mts', 'verify-generators.mjs', s => s.replaceAll('../lib/practice-generators.js', './practice-generators.mjs'));
   const test = spawnSync(process.execPath, [join(dir, 'verify-generators.mjs')], { stdio: 'inherit' });
   if (test.status !== 0) process.exit(test.status ?? 1);
