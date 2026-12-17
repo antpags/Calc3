@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { DesmosEmbed } from "@/components/desmos-embed";
 import { Math } from "@/components/math";
+import { MathProse } from "@/components/math-prose";
 import { ModuleCompletion } from "@/components/module-completion";
 import { PracticeSet } from "@/components/practice-set";
 import { RegionSliceLab } from "@/components/region-slice-lab";
@@ -67,7 +68,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
             <div>
               <p className="eyebrow">{currentModule.eyebrow}</p>
               <h1 className="serif mt-4 text-balance text-5xl font-semibold leading-[.98] tracking-[-.035em] sm:text-7xl">{currentModule.title}</h1>
-              <p className="mt-6 max-w-3xl text-base leading-8 text-stone-400 sm:text-lg">{currentModule.summary}</p>
+              <p className="mt-6 max-w-3xl text-base leading-8 text-stone-400 sm:text-lg"><MathProse>{currentModule.summary}</MathProse></p>
             </div>
             <div className="panel rounded-2xl p-5">
               <p className="eyebrow">Key formula</p>
@@ -106,7 +107,7 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               {currentModule.objectives.map((objective, index) => (
                 <div key={objective} className="flex gap-3 rounded-xl border border-white/10 bg-white/[.02] p-4">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold-400/30 font-mono text-[.6rem] text-gold-300">{index + 1}</span>
-                  <p className="text-sm leading-6 text-stone-400">{objective}</p>
+                  <p className="text-sm leading-6 text-stone-400"><MathProse>{objective}</MathProse></p>
                 </div>
               ))}
             </div>
@@ -238,9 +239,9 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
                 <article key={idea.title} className="panel rounded-2xl p-6">
                   <span className="font-mono text-xs text-gold-300">0{index + 1}</span>
                   <h3 className="serif mt-7 text-2xl font-semibold">{idea.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-stone-500">{idea.explanation}</p>
+                  <p className="mt-3 text-sm leading-7 text-stone-500"><MathProse>{idea.explanation}</MathProse></p>
                   <div className="mt-6 border-t border-white/10 pt-5"><Math block>{idea.formula}</Math></div>
-                  {idea.note && <p className="mt-3 text-xs leading-5 text-stone-600">{idea.note}</p>}
+                  {idea.note && <p className="mt-3 text-xs leading-5 text-stone-400"><MathProse>{idea.note}</MathProse></p>}
                 </article>
               ))}
             </div>

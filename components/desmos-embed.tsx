@@ -3,6 +3,7 @@
 import { ExternalLink, Maximize2, MonitorPlay, X } from "lucide-react";
 import { useState } from "react";
 import type { Module } from "@/lib/content-types";
+import { MathProse } from "@/components/math-prose";
 
 export function DesmosEmbed({ config }: { config: NonNullable<Module["desmos"]> }) {
   const [loaded, setLoaded] = useState(false);
@@ -18,7 +19,7 @@ export function DesmosEmbed({ config }: { config: NonNullable<Module["desmos"]> 
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="serif text-lg font-semibold">{config.title}</h3>
-          <p className="mt-1 text-xs leading-relaxed text-stone-500">{config.description}</p>
+          <p className="mt-1 text-xs leading-relaxed text-stone-500"><MathProse>{config.description}</MathProse></p>
         </div>
         <div className="flex gap-2">
           {loaded && (

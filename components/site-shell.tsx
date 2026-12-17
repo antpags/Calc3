@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { modules, searchRecords } from "@/lib/content";
+import { MathProse } from "@/components/math-prose";
 import { useProgress } from "@/components/progress-provider";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -185,7 +186,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                         <span className="serif font-semibold text-stone-100">{result.title}</span>
                         <span className="rounded-full border border-white/10 px-2 py-0.5 text-[.58rem] uppercase tracking-wider text-stone-500">{result.type}</span>
                       </span>
-                      <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-stone-500">{result.description}</span>
+                      <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-stone-500"><MathProse>{result.description}</MathProse></span>
                     </span>
                   </Link>
                 ))

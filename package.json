@@ -1,6 +1,6 @@
 {
   "name": "multivariable-calculus",
-  "version": "1.3.0-beta.9",
+  "version": "1.3.0-beta.10",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,7 +12,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test:generators": "node scripts/run-generator-tests.mjs"
+    "test:generators": "node scripts/run-generator-tests.mjs",
+    "test:math-prose": "node scripts/verify-math-prose.mjs"
   },
   "dependencies": {
     "katex": "^0.16.22",

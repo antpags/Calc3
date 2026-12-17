@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck, Check, Compass, Sigma, Sparkles, Target } from "lucide-react";
 import { Math as Formula } from "@/components/math";
+import { MathProse } from "@/components/math-prose";
 import { useProgress } from "@/components/progress-provider";
 import { modules } from "@/lib/content";
 
@@ -128,7 +129,7 @@ export function HomeDashboard() {
                         </div>
                         <p className="eyebrow mt-9">Module {String(module.number).padStart(2, "0")}</p>
                         <h4 className="serif mt-2 text-2xl font-semibold">{module.title}</h4>
-                        <p className="mt-3 text-sm leading-6 text-stone-500">{module.summary}</p>
+                        <p className="mt-3 text-sm leading-6 text-stone-500"><MathProse>{module.summary}</MathProse></p>
                         <div className="mt-auto border-t border-white/10 pt-5">
                           <Formula>{module.signatureFormula}</Formula>
                         </div>

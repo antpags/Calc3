@@ -4,6 +4,7 @@ import { Check, ChevronDown, Eye, Lightbulb, RefreshCw, RotateCcw, Sparkles } fr
 import { useState } from "react";
 import type { PracticeProblem } from "@/lib/content-types";
 import { Math } from "@/components/math";
+import { MathProse } from "@/components/math-prose";
 import { useProgress } from "@/components/progress-provider";
 import {
   generatePracticeProblem,
@@ -65,7 +66,7 @@ export function PracticeSet({ problems }: { problems: PracticeProblem[] }) {
                     seed {seed.toString(16).padStart(8, "0")}
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-stone-300">{problem.prompt}</p>
+                <p className="text-sm leading-relaxed text-stone-300"><MathProse>{problem.prompt}</MathProse></p>
                 {problem.display && (
                   <div className="mt-3 overflow-hidden rounded-lg bg-black/25 px-3 py-2">
                     <Math block>{problem.display}</Math>
@@ -109,7 +110,7 @@ export function PracticeSet({ problems }: { problems: PracticeProblem[] }) {
                 {hintOpen && (
                   <div className="flex gap-3 rounded-xl border border-amber-300/15 bg-amber-300/[.045] p-4 text-sm leading-relaxed text-stone-400 animate-rise">
                     <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
-                    <div><span className="font-semibold text-gold-200">Hint. </span>{problem.hint}</div>
+                    <div><span className="font-semibold text-gold-200">Hint. </span><MathProse>{problem.hint}</MathProse></div>
                   </div>
                 )}
                 {stepsOpen && (
@@ -122,7 +123,7 @@ export function PracticeSet({ problems }: { problems: PracticeProblem[] }) {
                           </span>
                           <div>
                             <p className="text-[.64rem] font-bold uppercase tracking-[.12em] text-gold-300">{step.label}</p>
-                            <p className="mt-1 text-sm leading-relaxed text-stone-400">{step.explanation}</p>
+                            <p className="mt-1 text-sm leading-relaxed text-stone-400"><MathProse>{step.explanation}</MathProse></p>
                             {step.math && <div className="mt-2 overflow-hidden rounded-lg bg-black/25 px-3 py-2"><Math block>{step.math}</Math></div>}
                           </div>
                         </li>

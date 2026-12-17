@@ -22,8 +22,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ["Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Palatino", "Georgia", "serif"],
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["Calc3 Collegiate", "Georgia", "serif"],
+        sans: ["Calc3 Collegiate", "Georgia", "serif"],
         mono: ["SFMono-Regular", "Consolas", "Liberation Mono", "monospace"],
       },
       boxShadow: {

@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronDown, ChevronRight, Sparkles } from "lucide-react"
 import { useState } from "react";
 import type { WorkedExample as WorkedExampleType } from "@/lib/content-types";
 import { Math as Formula } from "@/components/math";
+import { MathProse } from "@/components/math-prose";
 
 export function WorkedExample({ example, index, diagram }: { example: WorkedExampleType; index: number; diagram?: React.ReactNode }) {
   const [open, setOpen] = useState(index === 0);
@@ -31,7 +32,7 @@ export function WorkedExample({ example, index, diagram }: { example: WorkedExam
 
       {open && (
         <div className="border-t border-white/10 px-5 pb-6 pt-5 sm:px-7">
-          <p className="text-sm leading-relaxed text-stone-400">{example.prompt}</p>
+          <p className="text-sm leading-relaxed text-stone-400"><MathProse>{example.prompt}</MathProse></p>
           {example.display && (
             <div className="mt-4 rounded-xl border border-gold-400/15 bg-black/25 px-4 py-4">
               <Formula block>{example.display}</Formula>
@@ -45,7 +46,7 @@ export function WorkedExample({ example, index, diagram }: { example: WorkedExam
                 <span className="relative z-10 mt-4 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold-400/30 bg-coal font-mono text-[.65rem] text-gold-300">{stepIndex + 1}</span>
                 <div className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/20 p-4 sm:p-5">
                   <h4 className="serif font-semibold text-stone-100">{step.label}</h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-stone-500">{step.explanation}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-stone-500"><MathProse>{step.explanation}</MathProse></p>
                   {step.math && <div className="mt-3 rounded-lg bg-white/[.025] px-3 py-2"><Formula block>{step.math}</Formula></div>}
                 </div>
               </div>
