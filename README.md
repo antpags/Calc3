@@ -1,3 +1,7 @@
+# v1.4.0-alpha.1 — Intelligent Infinite Practice pilot (development only)
+
+Five additive challenge cards (Sections 12.5, 13.3, 14.7, 15.2 and 16.3), 25 total archetypes, and a deterministic shared engine; 33 lessons and all 168 original generator IDs retained. See [ALPHA-1-RELEASE.md](ALPHA-1-RELEASE.md) for test results and release blockers. **Not deployed; v1.2.0 protected.**
+
 # v1.3.0-beta.9 — Unit 16 Vector Calculus integration (development only)
 
 The **Calculus III Units 12–15 Harmonized Comprehensive Library** is the canonical reference. The existing Change of Variables in Multiple Integrals lesson is correctly labeled **Stewart Section 15.10** throughout the current website. The canonical Unit 15 library intentionally omits **15.4 and 15.9**; the course map does not invent placeholders or renumber other lessons.

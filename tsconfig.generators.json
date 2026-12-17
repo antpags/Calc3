@@ -11,6 +11,7 @@
   "include": [
     "lib/content-types.ts",
     "lib/practice-generators.ts",
+    "lib/intelligent-practice.ts",
     "scripts/verify-generators.mts"
   ]
 }

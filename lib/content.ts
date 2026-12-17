@@ -22,7 +22,7 @@ export type {
   WorkedExample,
 } from "@/lib/content-types";
 
-export const modules: Module[] = [
+const baseModules: Module[] = [
   ...unit12Modules,
   {
     slug: "vector-valued-functions",
@@ -1614,6 +1614,23 @@ export const modules: Module[] = [
   changeVariablesModule,
   ...unit16Modules,
 ];
+
+/** Five additive section-wide challenge cards; all 168 legacy cards are untouched. */
+const intelligentSections: Record<string,string> = {
+  "12.5":"ip-12-5", "13.3":"ip-13-3", "14.7":"ip-14-7", "15.2":"ip-15-2", "16.3":"ip-16-3",
+};
+const targetSlugs = new Set(["lines-and-planes", "arc-length", "extrema-second-derivative-test", "double-integrals-general-regions", "fundamental-theorem-line-integrals"]);
+export const modules: Module[] = baseModules.map(m => {
+  if (!targetSlugs.has(m.slug)) return m;
+  const id=intelligentSections[m.section];
+  if (!id) throw new Error(`Missing intelligent prototype for ${m.slug}`);
+  return {...m, practice:[...m.practice, {
+    id, prompt:"Section-wide challenge: five rotating mathematical archetypes.",
+    hint:"Use the learning objective shown by the generated problem.",
+    solution:"The generated card supplies a complete worked solution.",
+    answer:String.raw`\text{See computed result}`,
+  }]};
+});
 
 export const moduleBySlug = (slug: string): Module | undefined =>
   modules.find((module) => module.slug === slug);

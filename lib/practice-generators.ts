@@ -1,4 +1,5 @@
 import type { PracticeProblem } from "./content-types.js";
+import { generateIntelligentProblem } from "./intelligent-practice.js";
 
 export type PracticeStep = {
   label: string;
@@ -1382,6 +1383,8 @@ const generators: Record<string, Generator> = {
 export const generatedPracticeIds = Object.freeze(Object.keys(generators));
 
 export function generatePracticeProblem(id: string, seed: number, fallback?: PracticeProblem): GeneratedPracticeProblem {
+  const intelligent = generateIntelligentProblem(id, seed);
+  if (intelligent) return intelligent;
   const generator = generators[id];
   if (!generator) {
     if (!fallback) throw new Error(`No practice generator or fallback exists for ${id}.`);

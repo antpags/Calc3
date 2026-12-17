@@ -8,7 +8,7 @@ import vm from 'node:vm';
 const root=resolve(import.meta.dirname,'..'),read=f=>readFileSync(join(root,f),'utf8');
 const require=createRequire(import.meta.url),ts=require(resolve(realpathSync(execFileSync('which',['tsc'],{encoding:'utf8'}).trim()),'..','..','lib','typescript.js'));
 const loaded=new Map();
-function load(path){if(loaded.has(path))return loaded.get(path);const code=ts.transpileModule(read(path+'.ts'),{fileName:path+'.ts',compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const module={exports:{}};loaded.set(path,module.exports);const inner=p=>{if(p.startsWith('@/lib/'))return load('lib/'+p.slice(6));throw Error(p)};vm.runInNewContext('(function(require,module,exports){'+code+'\n})',{}, {filename:path})(inner,module,module.exports);loaded.set(path,module.exports);return module.exports;}
+function load(path){if(loaded.has(path))return loaded.get(path);const code=ts.transpileModule(read(path+'.ts'),{fileName:path+'.ts',compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const module={exports:{}};loaded.set(path,module.exports);const inner=p=>{if(p.startsWith('@/lib/'))return load('lib/'+p.slice(6));if(p.startsWith('./'))return load('lib/'+p.slice(2).replace(/\.js$/,''));throw Error(p)};vm.runInNewContext('(function(require,module,exports){'+code+'\n})',{}, {filename:path})(inner,module,module.exports);loaded.set(path,module.exports);return module.exports;}
 const {modules,searchRecords,moduleBySlug,getAdjacentModules}=load('lib/content');
 const {generatedPracticeIds,generatePracticeProblem,initialPracticeSeed,nextPracticeSeed}=load('lib/practice-generators');
 const {unit16Modules}=load('lib/unit16-content');
@@ -17,7 +17,7 @@ assert.equal(modules.length,33);assert.equal(generatedPracticeIds.length,168);as
 assert.equal(unit16Modules.length,5);assert.equal(modules.filter(m=>m.chapter==='Unit 16').length,5);
 let examples=0,keys=0;
 for (const [i,m] of unit16Modules.entries()){
- assert.equal(m.section,sections[i]);assert.equal(m.number,29+i);assert.equal(m.practice.length,8);assert.ok(m.workedExamples.length>=5);examples+=m.workedExamples.length;keys+=m.keyIdeas.length;
+ assert.equal(m.section,sections[i]);assert.equal(m.number,29+i);assert.ok(m.practice.length>=8);assert.ok(m.workedExamples.length>=5);examples+=m.workedExamples.length;keys+=m.keyIdeas.length;
  assert.ok(m.resources?.length);assert.ok(searchRecords.some(r=>r.id===m.slug));
  for(const r of m.resources)assert.ok(statSync(join(root,'public',r.href.replace(/^\//,''))).size>10000);
  for (let j=0;j<8;j++){const id=`u16${prefixes[i]}-${j+1}`;assert.equal(m.practice[j].id,id);assert.ok(generatedPracticeIds.includes(id));const p=generatePracticeProblem(id,initialPracticeSeed(id));assert.ok(p.steps.length>=2);assert.ok(p.answer);}

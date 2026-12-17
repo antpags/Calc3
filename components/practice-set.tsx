@@ -6,6 +6,7 @@ import type { PracticeProblem } from "@/lib/content-types";
 import { Math } from "@/components/math";
 import { MathProse } from "@/components/math-prose";
 import { useProgress } from "@/components/progress-provider";
+import { nextIntelligentSeed } from "@/lib/intelligent-practice";
 import {
   generatePracticeProblem,
   initialPracticeSeed,
@@ -27,7 +28,7 @@ export function PracticeSet({ problems }: { problems: PracticeProblem[] }) {
   const newProblem = (id: string) => {
     setSeeds((current) => ({
       ...current,
-      [id]: nextPracticeSeed(current[id] ?? initialPracticeSeed(id)),
+      [id]: nextIntelligentSeed(id, current[id] ?? initialPracticeSeed(id), nextPracticeSeed),
     }));
     setOpenHints((current) => current.filter((item) => item !== id));
     setOpenSteps((current) => current.filter((item) => item !== id));
@@ -40,6 +41,9 @@ export function PracticeSet({ problems }: { problems: PracticeProblem[] }) {
         const seed = seeds[sourceProblem.id] ?? initialPracticeSeed(sourceProblem.id);
         const problem = generatePracticeProblem(sourceProblem.id, seed, sourceProblem);
         const complete = completedProblems.includes(sourceProblem.id);
+        const objective = typeof problem.parameters.learningObjective === "string" ? problem.parameters.learningObjective : undefined;
+        const archetype = typeof problem.parameters.archetype === "string" ? problem.parameters.archetype : undefined;
+        const difficulty = typeof problem.parameters.difficulty === "number" ? problem.parameters.difficulty : undefined;
         const hintOpen = openHints.includes(sourceProblem.id);
         const stepsOpen = openSteps.includes(sourceProblem.id);
 
@@ -66,6 +70,13 @@ export function PracticeSet({ problems }: { problems: PracticeProblem[] }) {
                     seed {seed.toString(16).padStart(8, "0")}
                   </span>
                 </div>
+                {objective && archetype && (
+                  <div className="mb-3 flex flex-wrap items-center gap-2 text-[.65rem] text-gold-200">
+                    <span className="rounded-md border border-gold-400/20 px-2 py-1">Archetype: {archetype.replaceAll("-", " ")}</span>
+                    <span className="rounded-md border border-gold-400/20 px-2 py-1">Level {difficulty} / 3</span>
+                    <span className="w-full text-stone-400">Objective: {objective}</span>
+                  </div>
+                )}
                 <p className="text-sm leading-relaxed text-stone-300"><MathProse>{problem.prompt}</MathProse></p>
                 {problem.display && (
                   <div className="mt-3 overflow-hidden rounded-lg bg-black/25 px-3 py-2">

@@ -27,6 +27,7 @@ const expectedIds = [
 ].sort();
 
 const actualIds = [...generatedPracticeIds].sort();
+// The alpha prototypes are additional cards, not changes to the baseline 168.
 if (JSON.stringify(actualIds) !== JSON.stringify(expectedIds)) {
   const missing = expectedIds.filter((id) => !actualIds.includes(id));
   const extra = actualIds.filter((id) => !expectedIds.includes(id));
