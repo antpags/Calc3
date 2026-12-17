@@ -24,6 +24,8 @@ const {lessonPracticeFamilies,legacyLessonById}=load('lib/lesson-practice-catalo
 const {modules}=load('lib/content');
 const {generatedPracticeIds,generatePracticeProblem,generateLegacyPracticeProblem,initialPracticeSeed,nextPracticeSeed}=load('lib/practice-generators');
 const {intelligentArchetypeKey,nextIntelligentSeed}=load('lib/intelligent-practice');
+const {objectiveArchetypeCatalog}=load('lib/objective-archetypes');
+const expanded=new Set(objectiveArchetypeCatalog.map(e=>e.id));
 const ids=new Set(generatedPracticeIds);
 function checkMath(expression,id){
  if(!expression)return;
@@ -56,17 +58,19 @@ for(const lesson of lessonPracticeFamilies){
   let seed=initialPracticeSeed(variant.id),previous='',seen=new Set(),unique=new Set();
   for(let i=0;i<250;i++){
    const key=intelligentArchetypeKey(variant.id,seed);
-   assert.ok(actual.includes(key),`wrong selected family ${variant.id}`);
+   assert.ok(expanded.has(variant.id) ? (key===variant.id||objectiveArchetypeCatalog.some(e=>e.id===variant.id&&e.key===key)) : actual.includes(key),`wrong selected family ${variant.id}`);
    assert.notEqual(key,previous,`repeat ${variant.id} iteration ${i}`);
    const p=generatePracticeProblem(variant.id,seed);
-   const source=generateLegacyPracticeProblem(key,seed);
+   const source=generateLegacyPracticeProblem(expanded.has(variant.id)?variant.id:key,seed);
    assert.equal(p.id,variant.id);
    assert.equal(p.seed,seed);
    assert.equal(p.parameters.archetypeKey,key);
-   assert.equal(p.parameters.learningObjective,lesson.variants.find(a=>a.id===key).objective);
+   assert.equal(p.parameters.learningObjective,expanded.has(variant.id)?variant.objective:lesson.variants.find(a=>a.id===key).objective);
    assert.equal(p.parameters.section,lesson.section);
-   assert.deepEqual([p.prompt,p.display,p.hint,p.solution,p.answer],[source.prompt,source.display,source.hint,source.solution,source.answer]);
-   assert.equal(JSON.stringify(p.steps),JSON.stringify(source.steps));
+   if(!expanded.has(variant.id)||key===variant.id){
+     assert.deepEqual([p.prompt,p.display,p.hint,p.solution,p.answer],[source.prompt,source.display,source.hint,source.solution,source.answer]);
+     assert.equal(JSON.stringify(p.steps),JSON.stringify(source.steps));
+   }
    assert.equal(JSON.stringify(p),JSON.stringify(generatePracticeProblem(variant.id,seed)));
    assert.ok(p.steps.length>=2 && p.answer && p.prompt && p.hint);
    assert.ok(!/NaN|undefined|Infinity/.test([p.prompt,p.display,p.answer,...p.steps.map(s=>s.math)].join(' ')));
@@ -77,7 +81,7 @@ for(const lesson of lessonPracticeFamilies){
    assert.notEqual(intelligentArchetypeKey(variant.id,next),key);
    seed=next; generated++;consecutiveChecks++;
   }
-  assert.equal(seen.size,actual.length,`not all lesson types seen by ${variant.id}`);
+  assert.equal(seen.size,expanded.has(variant.id)?2:actual.length,`not all types seen by ${variant.id}`);
   assert.ok(unique.size>=actual.length,`too little parameter variation ${variant.id}`);
   const old=generateLegacyPracticeProblem(variant.id,initialPracticeSeed(variant.id));
   assert.equal(old.id,variant.id);assert.ok(old.answer);checkedLegacy++;
@@ -86,4 +90,4 @@ for(const lesson of lessonPracticeFamilies){
 }
 assert.equal(generated,168*250);
 assert.equal(checkedLegacy,168);
-console.log(`PASS ${generated} intelligent draws across 168 preserved card IDs, 33 lessons, all 168 different existing archetypes reached on every card, zero adjacent repeats, exact legacy-solutions parity, progress identities unchanged.`);
+console.log(`PASS ${generated} intelligent draws across 168 preserved card IDs, 33 lessons, 33 objective-locked upgraded cards and 135 alpha.2 lesson-rotation cards, zero adjacent repeats, unchanged legacy generator parity, progress identities unchanged.`);

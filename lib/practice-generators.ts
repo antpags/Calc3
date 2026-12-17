@@ -2,6 +2,7 @@ import type { PracticeProblem } from "./content-types.js";
 // Resolve the TypeScript source in Next/Webpack; the test compiler rewrites .ts to .js.
 import { generateIntelligentProblem } from "./intelligent-practice.ts";
 import { legacyLessonById } from "./lesson-practice-catalog.ts";
+import { generateObjectiveProblem, objectiveArchetypeKey } from "./objective-archetypes.ts";
 
 export type PracticeStep = {
   label: string;
@@ -1410,6 +1411,20 @@ export function generateLegacyPracticeProblem(id: string, seed: number, fallback
 export function generatePracticeProblem(id: string, seed: number, fallback?: PracticeProblem): GeneratedPracticeProblem {
   const intelligent = generateIntelligentProblem(id, seed);
   if (intelligent) return intelligent;
+  const objective = generateObjectiveProblem(id, seed);
+  if (objective) {
+    const entry = legacyLessonById.get(id);
+    return {...objective, parameters:{...objective.parameters,section:entry?.lesson.section ?? ''}};
+  }
+  if (objectiveArchetypeKey(id, seed)) {
+    const original = generateLegacyPracticeProblem(id, seed, fallback);
+    const entry = legacyLessonById.get(id);
+    const variant = entry?.lesson.variants[entry.index];
+    return {...original, parameters: {...original.parameters,
+      archetype: variant?.objective ?? id, archetypeKey:id,
+      learningObjective: variant?.objective ?? id, difficulty: variant?.difficulty ?? 2,
+      section: entry?.lesson.section ?? ''}};
+  }
   const entry = legacyLessonById.get(id);
   if (!entry) return generateLegacyPracticeProblem(id, seed, fallback);
   const variants = entry.lesson.variants;

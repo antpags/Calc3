@@ -4,6 +4,7 @@
  */
 import type { GeneratedPracticeProblem, PracticeStep } from './practice-generators.js';
 import { legacyLessonById } from './lesson-practice-catalog.ts';
+import { objectiveArchetypeKey } from './objective-archetypes.ts';
 
 type Body = Omit<GeneratedPracticeProblem, 'id'|'seed'>;
 type Random = { int:(lo:number,hi:number)=>number; pick:<T>(values:readonly T[])=>T; sign:()=>number };
@@ -65,6 +66,8 @@ const prototypes:Record<string,Prototype>={
 export const intelligentPrototypeIds=Object.freeze(Object.keys(prototypes));
 export const intelligentPrototypeCatalog=Object.freeze(intelligentPrototypeIds.map(id=>({id,section:prototypes[id].section,title:prototypes[id].title,archetypes:prototypes[id].archetypes.map(a=>({key:a.key,objective:a.objective,difficulty:a.difficulty}))})));
 export function intelligentArchetypeKey(id:string,seed:number):string|undefined{
+ const target=objectiveArchetypeKey(id,seed);
+ if(target)return target;
  const p=prototypes[id];
  if(p)return p.archetypes[(seed>>>0)%p.archetypes.length].key;
  const entry=legacyLessonById.get(id);
