@@ -3,7 +3,7 @@
 ## Protected baseline and scope
 
 - The source of truth for the original application is `Multivariable-Calculus-Units-12-15-Infinite-Practice-v1.2.0.zip`. Do not overwrite or deploy this archive. This package is a development derivative; no GitHub push or Vercel deployment is part of this work.
-- Preserve existing lesson `slug`, `number`, `section`, and every practice `id` byte-for-byte. Maintain the current browser-local progress storage keys (`multivariable-calculus-progress-v1`, `golden-gradient-progress-v1`) and state shape. Add new slugs and IDs only; never renumber existing lessons or reuse old practice IDs.
+- Preserve existing lesson `slug`, `number`, and every practice `id` byte-for-byte. Section labels should not change except to correct a confirmed conflict with the canonical harmonized library (the beta.8 15.9 → 15.10 correction is recorded in `HARMONIZED-NUMBERING-RECONCILIATION.md`). Maintain the current browser-local progress storage keys (`multivariable-calculus-progress-v1`, `golden-gradient-progress-v1`) and state shape. Add new slugs and IDs only; never renumber existing lessons or reuse old practice IDs.
 - Do not alter existing mathematics renderer (`Math` + KaTeX), black/gold design primitives, existing Desmos URLs/embeds, or seeded generators. Do not silently replace a Desmos activity with an unverified link.
 
 ## Canonical instructional source

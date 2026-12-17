@@ -1,4 +1,4 @@
-export type Chapter = "Unit 12" | "Unit 13" | "Unit 14" | "Unit 15";
+export type Chapter = "Unit 12" | "Unit 13" | "Unit 14" | "Unit 15" | "Unit 16";
 
 export type LessonStep = {
   label: string;
@@ -54,5 +54,6 @@ export type Module = {
   workedExamples: WorkedExample[];
   practice: PracticeProblem[];
   desmos?: DesmosConfig;
+  resources?: { label: string; href: string; description?: string }[];
   connections: string[];
 };

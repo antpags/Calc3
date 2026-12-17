@@ -20,6 +20,10 @@ import { WorkedExample } from "@/components/worked-example";
 import { SurfaceTiltExplorer, RadialSurfaceAreaExplorer, SurfaceExampleDiagram } from "@/components/surface-area-explorers";
 import { VolumeBoxExplorer, TetrahedronOrderExplorer, TripleIntegralExampleDiagram } from "@/components/triple-integral-explorers";
 import { TripleIntegralCoordinateLab } from "@/components/triple-integral-coordinate-lab";
+import { CylindricalProjectionExplorer, ParaboloidFiberExplorer } from "@/components/cylindrical-explorers";
+import { SphericalAngleExplorer, SphericalVolumeExplorer } from "@/components/spherical-explorers";
+import { JacobianGridExplorer, CurvedRegionExplorer } from "@/components/change-variables-explorers";
+import { VectorFieldExplorer, LineWorkExplorer, ConservativePathExplorer, GreensExplorer, CurlDivergenceExplorer } from "@/components/unit16-explorers";
 import { getAdjacentModules, moduleBySlug, modules } from "@/lib/content";
 import type { Module } from "@/lib/content-types";
 
@@ -81,6 +85,10 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           {currentModule.section === "15.3" && <a href="#polar-lab" className="hover:text-gold-300">Polar explorers</a>}
           {currentModule.section === "15.5" && <a href="#surface-lab" className="hover:text-gold-300">Surface labs</a>}
           {currentModule.section === "15.6" && <><a href="#triple-lab" className="hover:text-gold-300">Solid labs</a><a href="#coordinate-lab" className="hover:text-gold-300">Coordinate lab</a></>}
+          {currentModule.section === "15.7" && <a href="#cylindrical-lab" className="hover:text-gold-300">Cylindrical labs</a>}
+          {currentModule.section === "15.8" && <a href="#spherical-lab" className="hover:text-gold-300">Spherical labs</a>}
+          {currentModule.section === "15.10" && <a href="#jacobian-lab" className="hover:text-gold-300">Jacobian labs</a>}
+          {currentModule.chapter === "Unit 16" && <><a href="#vector-lab" className="hover:text-gold-300">Interactive lab</a><a href="#lesson-resources" className="hover:text-gold-300">Student packet</a></>}
           <a href="#examples" className="hover:text-gold-300">Worked examples</a>
           <a href="#practice" className="hover:text-gold-300">Practice</a>
           {currentModule.desmos && <a href="#explore" className="hover:text-gold-300">Explore</a>}
@@ -103,6 +111,21 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
               ))}
             </div>
           </section>
+
+          {currentModule.chapter === "Unit 16" && (
+            <>
+              <div className="my-16 gold-rule" />
+              <section id="vector-lab" className="scroll-mt-32">
+                <SectionLabel icon={<Network className="h-4 w-4" />} text="Interactive vector calculus laboratory" />
+                <h2 className="serif mb-7 mt-4 text-3xl font-semibold sm:text-4xl">See the field and follow the mathematics.</h2>
+                {currentModule.section === "16.1" && <VectorFieldExplorer />}
+                {currentModule.section === "16.2" && <LineWorkExplorer />}
+                {currentModule.section === "16.3" && <ConservativePathExplorer />}
+                {currentModule.section === "16.4" && <GreensExplorer />}
+                {currentModule.section === "16.5" && <CurlDivergenceExplorer />}
+              </section>
+            </>
+          )}
 
           {currentModule.section === "15.2" && (
             <>
@@ -166,6 +189,42 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
             </>
           )}
 
+          {currentModule.section === "15.7" && (
+            <>
+              <div className="my-16 gold-rule" />
+              <section id="cylindrical-lab" className="scroll-mt-32">
+                <SectionLabel icon={<Network className="h-4 w-4" />} text="Interactive cylindrical-coordinate labs" />
+                <h2 className="serif mb-7 mt-4 text-3xl font-semibold sm:text-4xl">See the projection. Trace the vertical fibers.</h2>
+                <div className="space-y-6"><CylindricalProjectionExplorer /><ParaboloidFiberExplorer /></div>
+                <p className="mt-4 text-xs leading-6 text-stone-500">For a rotatable 3D comparison of rectangular, cylindrical, and spherical partitions, visit the preserved Coordinate Lab in Section 15.6.</p>
+              </section>
+            </>
+          )}
+
+          {currentModule.section === "15.8" && (
+            <>
+              <div className="my-16 gold-rule" />
+              <section id="spherical-lab" className="scroll-mt-32">
+                <SectionLabel icon={<Network className="h-4 w-4" />} text="Interactive spherical-coordinate labs" />
+                <h2 className="serif mb-7 mt-4 text-3xl font-semibold sm:text-4xl">Rotate, tilt, and accumulate volume.</h2>
+                <div className="space-y-6"><SphericalAngleExplorer /><SphericalVolumeExplorer /></div>
+                <p className="mt-4 text-xs leading-6 text-stone-500">For rotatable 3D partitions, explore the preserved Triple Integral Coordinate Lab in Section 15.6.</p>
+              </section>
+            </>
+          )}
+
+          {currentModule.section === "15.10" && (
+            <>
+              <div className="my-16 gold-rule" />
+              <section id="jacobian-lab" className="scroll-mt-32">
+                <SectionLabel icon={<Network className="h-4 w-4" />} text="Interactive Jacobian laboratories" />
+                <h2 className="serif mb-7 mt-4 text-3xl font-semibold sm:text-4xl">Deform a grid. Straighten a region.</h2>
+                <div className="space-y-6"><JacobianGridExplorer /><CurvedRegionExplorer /></div>
+                <p className="mt-4 text-xs leading-6 text-stone-500">These diagrams use local SVG rendering and built-in browser controls. Explore three-dimensional coordinate-volume factors in the preserved Triple Integral Coordinate Lab in Section 15.6.</p>
+              </section>
+            </>
+          )}
+
           <div className="my-16 gold-rule" />
 
           <section id="concepts" className="scroll-mt-32">
@@ -188,6 +247,25 @@ export default async function ModulePage({ params }: { params: Promise<{ slug: s
           </section>
 
           <div className="my-16 gold-rule" />
+
+          {currentModule.resources && currentModule.resources.length > 0 && (
+            <>
+              <div className="my-16 gold-rule" />
+              <section id="lesson-resources" className="scroll-mt-32">
+                <SectionLabel icon={<BookOpen className="h-4 w-4" />} text="Harmonized student materials" />
+                <h2 className="serif mb-5 mt-4 text-3xl font-semibold sm:text-4xl">Take the lesson with you.</h2>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {currentModule.resources.map(resource => (
+                    <a key={resource.href} href={resource.href} download className="panel panel-hover rounded-xl border border-gold-400/20 p-5 text-sm font-semibold text-gold-300 underline underline-offset-4 hover:text-gold-200">
+                      {resource.label} (PDF)
+                      {resource.description && <span className="mt-2 block text-xs font-normal leading-5 text-stone-400 no-underline">{resource.description}</span>}
+                    </a>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs leading-5 text-stone-500">These are the student editions. Instructor solution keys are not published in the student website.</p>
+              </section>
+            </>
+          )}
 
           <section id="examples" className="scroll-mt-32">
             <SectionLabel icon={<FlaskConical className="h-4 w-4" />} text="Worked examples" />

@@ -33,7 +33,7 @@ try {
   transpile('scripts/verify-generators.mts', 'verify-generators.mjs', s => s.replaceAll('../lib/practice-generators.js', './practice-generators.mjs'));
   const test = spawnSync(process.execPath, [join(dir, 'verify-generators.mjs')], { stdio: 'inherit' });
   if (test.status !== 0) process.exit(test.status ?? 1);
-  for (const file of ['lib/unit15-general-regions.ts', 'lib/unit15-polar.ts', 'lib/unit15-surface-area.ts', 'lib/unit15-triple-integrals.ts', 'components/region-slice-lab.tsx', 'components/polar-explorers.tsx', 'components/surface-area-explorers.tsx', 'components/triple-integral-explorers.tsx', 'app/learn/[slug]/page.tsx', 'lib/content.ts']) {
+  for (const file of ['lib/unit15-general-regions.ts', 'lib/unit15-polar.ts', 'lib/unit15-surface-area.ts', 'lib/unit15-triple-integrals.ts', 'lib/unit15-cylindrical.ts', 'lib/unit15-spherical.ts', 'lib/unit15-change-variables.ts', 'components/change-variables-explorers.tsx', 'components/spherical-explorers.tsx', 'components/cylindrical-explorers.tsx', 'components/region-slice-lab.tsx', 'components/polar-explorers.tsx', 'components/surface-area-explorers.tsx', 'components/triple-integral-explorers.tsx', 'app/learn/[slug]/page.tsx', 'lib/content.ts']) {
     transpile(file, file.replaceAll('/', '_').replaceAll('[', '').replaceAll(']', '') + '.mjs');
   }
   console.log('All new TypeScript/TSX sources passed the syntax transpilation check.');

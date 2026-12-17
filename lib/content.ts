@@ -6,6 +6,10 @@ import { generalRegionsModule } from "@/lib/unit15-general-regions";
 import { polarModule } from "@/lib/unit15-polar";
 import { surfaceAreaModule } from "@/lib/unit15-surface-area";
 import { tripleIntegralsModule } from "@/lib/unit15-triple-integrals";
+import { cylindricalModule } from "@/lib/unit15-cylindrical";
+import { sphericalModule } from "@/lib/unit15-spherical";
+import { changeVariablesModule } from "@/lib/unit15-change-variables";
+import { unit16Modules } from "@/lib/unit16-content";
 import type { Module } from "@/lib/content-types";
 
 export type {
@@ -1605,6 +1609,10 @@ export const modules: Module[] = [
   polarModule,
   surfaceAreaModule,
   tripleIntegralsModule,
+  cylindricalModule,
+  sphericalModule,
+  changeVariablesModule,
+  ...unit16Modules,
 ];
 
 export const moduleBySlug = (slug: string): Module | undefined =>

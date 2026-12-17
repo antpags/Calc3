@@ -20,6 +20,10 @@ const expectedIds = [
   "pc-1", "pc-2", "pc-3", "pc-4", "pc-5", "pc-6", "pc-7", "pc-8",
   "sa-1", "sa-2", "sa-3", "sa-4", "sa-5", "sa-6", "sa-7", "sa-8",
   "ti-1", "ti-2", "ti-3", "ti-4", "ti-5", "ti-6", "ti-7", "ti-8", "ti-9",
+  "cy-1", "cy-2", "cy-3", "cy-4", "cy-5", "cy-6", "cy-7", "cy-8",
+  "sp-1", "sp-2", "sp-3", "sp-4", "sp-5", "sp-6", "sp-7", "sp-8",
+  "cv-1", "cv-2", "cv-3", "cv-4", "cv-5", "cv-6", "cv-7", "cv-8",
+  ...["vf","li","ft","gt","cd"].flatMap(prefix=>Array.from({length:8},(_,i)=>`u16${prefix}-${i+1}`)),
 ].sort();
 
 const actualIds = [...generatedPracticeIds].sort();
@@ -36,6 +40,10 @@ const newIds = new Set([
   "pc-1", "pc-2", "pc-3", "pc-4", "pc-5", "pc-6", "pc-7", "pc-8",
   "sa-1", "sa-2", "sa-3", "sa-4", "sa-5", "sa-6", "sa-7", "sa-8",
   "ti-1", "ti-2", "ti-3", "ti-4", "ti-5", "ti-6", "ti-7", "ti-8", "ti-9",
+  "cy-1", "cy-2", "cy-3", "cy-4", "cy-5", "cy-6", "cy-7", "cy-8",
+  "sp-1", "sp-2", "sp-3", "sp-4", "sp-5", "sp-6", "sp-7", "sp-8",
+  "cv-1", "cv-2", "cv-3", "cv-4", "cv-5", "cv-6", "cv-7", "cv-8",
+  ...["vf","li","ft","gt","cd"].flatMap(prefix=>Array.from({length:8},(_,i)=>`u16${prefix}-${i+1}`)),
 ]);
 
 type Generated = ReturnType<typeof generatePracticeProblem>;
@@ -57,6 +65,52 @@ function exact(actual: number, expected: number, problem: Generated, label: stri
 function validateNewMathematics(problem: Generated) {
   const p = (key: string) => numeric(problem, key);
   switch (problem.id) {
+    case "u16vf-1": exact(p("resultX"),p("a")*p("x"),problem,"field x");exact(p("resultY"),p("b")*p("y"),problem,"field y"); break;
+    case "u16li-4": exact(p("result"),p("p")*p("a")+p("q")*p("b"),problem,"constant force work");break;
+    case "u16ft-2": exact(p("result"),p("a")*p("X")**2+p("b")*p("Y")**2,problem,"endpoint potential difference");break;
+    case "u16gt-1": exact(p("result"),(p("p")+p("q"))*p("a")*p("b"),problem,"Green rectangle");break;
+    case "u16gt-5": exact(p("result"),p("p")*p("a")**2*p("b")+p("q")*p("a")*p("b")**2,problem,"flux rectangle");break;
+    case "u16cd-6": exact(p("result"),2*(p("a")*p("x")+p("b")*p("y")+p("c")*p("z")),problem,"point divergence");break;
+    case "cv-1": exact(p("n")/p("denominator"),p("A")**2*p("B")/4,problem,"parallelogram integral"); break;
+    case "cv-2": exact(p("n")/p("denominator"),5*(4*p("U")**2*p("V")+3*p("U")*p("V")**2)/2,problem,"linear mapped integral"); break;
+    case "cv-3": exact(p("n")/p("denominator"),(p("b")**2-p("a")**2)*(p("k")-1)/(4*p("k")),problem,"hyperbolic integral"); break;
+    case "cv-4": exact(p("result"),(p("b")-p("a"))*(p("d")-p("c")),problem,"inverse cancellation"); break;
+    case "cv-5": exact(p("coefficient"),p("a")*p("b"),problem,"ellipse area / pi"); break;
+    case "cv-6": exact(p("coefficient"),p("R")**4/2,problem,"polar moment / pi"); break;
+    case "cv-7": exact(p("result"),6*p("L")**4,problem,"3D cube"); break;
+    case "cv-8": exact(p("result"),6*p("U")*p("V")*p("W")*(p("W")-p("U")/2),problem,"3D box"); break;
+    case "sp-1": exact(p("coefficient"),4*p("R")**3/3,problem,"ball volume / pi"); break;
+    case "sp-2": exact(p("coefficient"),2*p("R")**3/3,problem,"upper hemisphere volume / pi"); break;
+    case "sp-3": exact(p("coefficient"),2*(p("b")**3-p("a")**3)/3,problem,"cone-limited shell radial factor / pi"); break;
+    case "sp-4": exact(p("coefficient"),p("a")**3,problem,"shifted sphere cone volume / pi"); break;
+    case "sp-5": exact(p("coefficient"),p("R")**4/4,problem,"upper hemisphere moment / pi"); break;
+    case "sp-6": exact(p("coefficient"),4*p("R")**5/5,problem,"ball radial moment / pi"); break;
+    case "sp-7": exact(p("coefficient"),(p("b")**3-p("a")**3)/6,problem,"first octant shell / pi"); break;
+    case "sp-8": exact(p("result"),0,problem,"odd x spherical symmetry"); break;
+    case "cy-1": case "cy-2":
+      exact(p("coefficient"),p("R")**4/2,problem,"cylindrical paraboloid volume / pi");
+      exact(p("H"),p("R")**2,problem,"paraboloid rim intersection");
+      break;
+    case "cy-3":
+      exact(p("coefficient"),p("H")*p("R")**4/2,problem,"cylindrical radial moment / pi");
+      break;
+    case "cy-4":
+      exact(p("H"),p("R")**2,problem,"density paraboloid rim");
+      exact(p("coefficient"),p("k")*p("R")**6/3,problem,"height density mass / pi");
+      break;
+    case "cy-5":
+      exact(p("coefficient"),p("H")*p("R")**2/4,problem,"quarter cylinder volume / pi");
+      break;
+    case "cy-6":
+      exact(p("coefficient"),p("a")**2*p("H"),problem,"offset disk volume / pi");
+      break;
+    case "cy-7":
+      exact(p("result"),0,problem,"odd x symmetry");
+      break;
+    case "cy-8":
+      exact(p("coefficient"),(p("b")**2-p("a")**2)*p("H"),problem,"annular cylinder volume / pi");
+      if (!(p("a")>0&&p("b")>p("a"))) throw new Error("Invalid annular radii");
+      break;
     case "ti-1":
       exact(p("result"), p("a")*p("b")*p("c")*(p("p")*p("a")+p("q")*p("b")+p("s")*p("c"))/2, problem,"affine box integral");
       break;

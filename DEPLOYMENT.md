@@ -1,8 +1,10 @@
+> **Current development status (v1.3.0-beta.8; canonical Section 15.10):** Not deployed. 28 modules and 128 generators. The instructions below document the older beta.3 deployment workflow and do not authorize changes to GitHub or Vercel. Run `node scripts/verify-canonical-numbering.mjs`, all existing checks, `npm run typecheck`, `npm run build`, and browser QA before any future separate deployment decision. The protected v1.2.0 baseline remains outside this package.
+
 > **Beta.4 development hold:** Do not deploy before completing dependency installation, typecheck, lint, production build and interactive browser smoke tests. The new `/learn/triple-integrals` lesson is not a production release. See `BETA-4-RELEASE.md`; sections below describe prior beta.3 release procedure.
 
 # Vercel Deployment
 
-This is the flat development website package for v1.3.0-beta.3 (24 modules, 95 generators). It does not alter the protected v1.2.0 baseline or deploy anything.
+The guidance below originated with v1.3.0-beta.3 (24 modules, 95 generators) and is retained for historical reference; this supplied package is v1.3.0-beta.8 (28 modules, 128 generators). It does not alter the protected v1.2.0 baseline or deploy anything.
 
 ## Required project root
 

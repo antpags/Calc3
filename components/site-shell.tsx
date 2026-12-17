@@ -220,7 +220,7 @@ function SidebarContent({
   progress: number;
   close: () => void;
 }) {
-  const chapters = (["Unit 12", "Unit 13", "Unit 14", "Unit 15"] as const).map((chapter) => ({
+  const chapters = (["Unit 12", "Unit 13", "Unit 14", "Unit 15", "Unit 16"] as const).map((chapter) => ({
     chapter,
     modules: modules.filter((module) => module.chapter === chapter),
   }));

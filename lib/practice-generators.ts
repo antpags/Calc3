@@ -1108,6 +1108,275 @@ const generators: Record<string, Generator> = {
       ],String.raw`\boxed{0}`);
   },
 
+  // Stewart 15.7: additive families; original 104 IDs are never renamed or modified.
+  "cy-1": (rng) => {
+    const R=rng.int(1,6), H=R**2, coefficient=R**4/2;
+    return body({R,H,coefficient},`Find the volume above z=x²+y² and below z=${H}.`,undefined,
+      "Intersect z=r² with z=H, and remember dV=r dz dr dθ.",[
+        {label:"Rim",explanation:"The surfaces meet where r²=H.",math:String.raw`0\le r\le${R},\quad0\le\theta\le2\pi`},
+        {label:"Set up",explanation:"The paraboloid is the bottom and the plane is the top.",math:String.raw`V=\int_0^{2\pi}\int_0^{${R}}\int_{r^2}^{${H}}r\,dz\,dr\,d\theta`},
+        {label:"Evaluate",explanation:"Integrate the vertical height times r.",math:String.raw`V=2\pi\int_0^{${R}}(${H}-r^2)r\,dr=${fraction(R**4,2)}\pi`},
+      ],String.raw`\boxed{${fraction(R**4,2)}\pi}`);
+  },
+  "cy-2": (rng) => {
+    const R=rng.int(1,6),H=R**2,coefficient=R**4/2;
+    return body({R,H,coefficient},`Find the volume below z=${H}−x²−y² and above z=0.`,undefined,
+      "Use 0≤z≤H−r² and r from 0 to √H.",[
+        {label:"Project",explanation:"The roof touches z=0 at r=R.",math:String.raw`0\le\theta\le2\pi,\quad0\le r\le${R}`},
+        {label:"Set up",explanation:"The Jacobian contributes the additional factor r.",math:String.raw`V=\int_0^{2\pi}\int_0^{${R}}\int_0^{${H}-r^2}r\,dz\,dr\,d\theta`},
+        {label:"Evaluate",explanation:"The vertical height is H−r².",math:String.raw`V=2\pi\int_0^{${R}}(${H}-r^2)r\,dr=${fraction(R**4,2)}\pi`},
+      ],String.raw`\boxed{${fraction(R**4,2)}\pi}`);
+  },
+  "cy-3": (rng) => {
+    const R=rng.int(1,6),H=rng.int(1,6),coefficient=H*R**4/2;
+    return body({R,H,coefficient},`Evaluate ∭E (x²+y²) dV for x²+y²≤${R**2}, 0≤z≤${H}.`,undefined,
+      "x²+y²=r²; multiply by the extra Jacobian r.",[
+        {label:"Convert",explanation:"The integrand times the volume element is r³ dz dr dθ.",math:String.raw`(x^2+y^2)dV=r^3\,dz\,dr\,d\theta`},
+        {label:"Bounds",explanation:"This is a full cylinder.",math:String.raw`I=\int_0^{2\pi}\int_0^{${R}}\int_0^{${H}}r^3\,dz\,dr\,d\theta`},
+        {label:"Evaluate",explanation:"Multiply the radial fourth-power contribution by height and full angle.",math:String.raw`I=2\pi\cdot${H}\cdot\frac{${R}^4}{4}=${fraction(H*R**4,2)}\pi`},
+      ],String.raw`\boxed{${fraction(H*R**4,2)}\pi}`);
+  },
+  "cy-4": (rng) => {
+    const R=rng.int(1,5),H=R**2,k=rng.int(1,5),coefficient=k*R**6/3;
+    return body({R,H,k,coefficient},`Find the mass above z=x²+y² and below z=${H}, with density δ=${k}z.`,undefined,
+      "Use mass ∭δ dV, with r²≤z≤H.",[
+        {label:"Describe solid",explanation:"The projection is the full disk up to the surface intersection.",math:String.raw`0\le\theta\le2\pi,\quad0\le r\le${R},\quad r^2\le z\le${H}`},
+        {label:"Mass integral",explanation:"Transform density and include the Jacobian r.",math:String.raw`m=\int_0^{2\pi}\int_0^{${R}}\int_{r^2}^{${H}}${k}zr\,dz\,dr\,d\theta`},
+        {label:"Evaluate",explanation:"First integrate z, then r. The result is kπR⁶/3.",math:String.raw`m=\pi(${k})\int_0^{${R}}(${H**2}r-r^5)\,dr=${fraction(k*R**6,3)}\pi`},
+      ],String.raw`\boxed{${fraction(k*R**6,3)}\pi}`);
+  },
+  "cy-5": (rng) => {
+    const R=rng.int(1,7),H=rng.int(1,7),coefficient=R**2*H/4;
+    return body({R,H,coefficient},`Find the first-octant volume inside x²+y²≤${R**2} and below z=${H}.`,undefined,
+      "Restrict the polar angle to the first quadrant.",[
+        {label:"Angle",explanation:"x≥0 and y≥0 restrict θ to one quarter of the circle.",math:String.raw`0\le\theta\le\frac\pi2`},
+        {label:"Bounds",explanation:"The cylinder has radius R and height H.",math:String.raw`V=\int_0^{\pi/2}\int_0^{${R}}\int_0^{${H}}r\,dz\,dr\,d\theta`},
+        {label:"Evaluate",explanation:"Quarter disk area times height.",math:String.raw`V=\frac\pi4(${R})^2(${H})=${fraction(R**2*H,4)}\pi`},
+      ],String.raw`\boxed{${fraction(R**2*H,4)}\pi}`);
+  },
+  "cy-6": (rng) => {
+    const a=rng.int(1,6),H=rng.int(1,6),coefficient=a*a*H;
+    return body({a,H,coefficient},`Find the volume of the vertical solid x²+y²≤${2*a}x, 0≤z≤${H}.`,undefined,
+      "Convert the offset circle to r≤2a cosθ; cosθ must be nonnegative.",[
+        {label:"Identify disk",explanation:"Complete the square in xy or convert its radial boundary.",math:String.raw`(x-${a})^2+y^2\le${a*a}`},
+        {label:"Angular and radial bounds",explanation:"Only angles with cosθ≥0 contribute.",math:String.raw`-\frac\pi2\le\theta\le\frac\pi2,\quad0\le r\le${2*a}\cos\theta`},
+        {label:"Volume",explanation:"Integrate r or use the disk area πa² times height.",math:String.raw`V=\int_{-\pi/2}^{\pi/2}\int_0^{${2*a}\cos\theta}\int_0^{${H}}r\,dz\,dr\,d\theta=${a*a*H}\pi`},
+      ],String.raw`\boxed{${a*a*H}\pi}`);
+  },
+  "cy-7": (rng) => {
+    const R=rng.int(1,7),H=rng.int(1,7),k=rng.int(1,5);
+    return body({R,H,k,result:0},`Evaluate ∭E ${k}xz dV on x²+y²≤${R**2}, 0≤z≤${H}.`,undefined,
+      "Reflect x↦−x; the solid stays unchanged but the integrand changes sign.",[
+        {label:"Convert",explanation:"xz becomes rz cosθ; multiply by r again.",math:String.raw`(${k}xz)dV=${k}r^2z\cos\theta\,dz\,dr\,d\theta`},
+        {label:"Check symmetry",explanation:"The full cylinder is symmetric under x→−x.",math:String.raw`\int_0^{2\pi}\cos\theta\,d\theta=0`},
+        {label:"Conclude",explanation:"The other factors are finite and the angular contributions cancel.",math:String.raw`\iiint_E${k}xz\,dV=0`},
+      ],String.raw`\boxed{0}`);
+  },
+  "cy-8": (rng) => {
+    const a=rng.int(1,4),b=rng.int(a+1,a+6),H=rng.int(1,6),coefficient=H*(b*b-a*a);
+    return body({a,b,H,coefficient},`Find the volume of ${a*a}≤x²+y²≤${b*b}, 0≤z≤${H}.`,undefined,
+      "The radial interval is [a,b], not [0,b].",
+      [{label:"Convert annulus",explanation:"The projection has a circular hole.",math:String.raw`${a}\le r\le${b},\quad0\le\theta\le2\pi`},
+       {label:"Bounds",explanation:"The height is constant.",math:String.raw`V=\int_0^{2\pi}\int_${a}^{${b}}\int_0^{${H}}r\,dz\,dr\,d\theta`},
+       {label:"Compute",explanation:"Subtract inner disk area from outer disk area, then multiply by height.",math:String.raw`V=${H}\pi(${b*b}-${a*a})=${coefficient}\pi`}],
+      String.raw`\boxed{${coefficient}\pi}`);
+  },
+
+  // Stewart 15.8: additive spherical families; all 112 earlier IDs stay intact.
+  "sp-1": (rng) => {
+    const R=rng.int(1,7),coefficient=4*R**3/3;
+    return body({R,coefficient},`Find the volume of the ball x²+y²+z²≤${R**2}.`,undefined,
+      "The full ball covers all θ and φ, with 0≤ρ≤R.",[
+      {label:"Bounds",explanation:"Every direction is included.",math:String.raw`0\le\theta\le2\pi,\quad0\le\phi\le\pi,\quad0\le\rho\le${R}`},
+      {label:"Volume element",explanation:"Keep both Jacobian factors.",math:String.raw`V=\int_0^{2\pi}\int_0^\pi\int_0^{${R}}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`},
+      {label:"Evaluate",explanation:"Multiply the radial contribution R³/3 by 4π.",math:String.raw`V=\frac43\pi(${R})^3=${fraction(4*R**3,3)}\pi`},
+    ],String.raw`\boxed{${fraction(4*R**3,3)}\pi}`);
+  },
+  "sp-2": (rng) => {
+    const R=rng.int(1,7),coefficient=2*R**3/3;
+    return body({R,coefficient},`Find the volume of the upper hemisphere of radius ${R}, centered at the origin.`,undefined,
+      "Above z=0 means cosφ≥0, so φ runs only to π/2.",[
+      {label:"Inclination",explanation:"Upper half means angles at most 90° from +z.",math:String.raw`0\le\phi\le\frac\pi2`},
+      {label:"Set up",explanation:"Retain every azimuth and the full radial interval.",math:String.raw`V=\int_0^{2\pi}\int_0^{\pi/2}\int_0^{${R}}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`},
+      {label:"Evaluate",explanation:"Angular factor is 2π rather than 4π.",math:String.raw`V=2\pi\cdot\frac{${R}^3}{3}=${fraction(2*R**3,3)}\pi`},
+    ],String.raw`\boxed{${fraction(2*R**3,3)}\pi}`);
+  },
+  "sp-3": (rng) => {
+    const a=rng.int(1,4),b=rng.int(a+1,a+6),coefficient=2*(b**3-a**3)/3;
+    return body({a,b,coefficient},`Find the volume of ${a*a}≤x²+y²+z²≤${b*b} above z=√(x²+y²).`,undefined,
+      "The cone z=r sets 0≤φ≤π/4; radii range from a to b.",[
+      {label:"Surfaces",explanation:"Spherical shells use constant radius; the upper cone limits inclination.",math:String.raw`${a}\le\rho\le${b},\quad0\le\phi\le\frac\pi4`},
+      {label:"Set up",explanation:"The solid rotates around the z-axis.",math:String.raw`V=\int_0^{2\pi}\int_0^{\pi/4}\int_${a}^{${b}}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`},
+      {label:"Evaluate",explanation:"Angular inclination contributes 1−√2/2.",math:String.raw`V=\frac{2\pi}{3}(${b**3}-${a**3})\left(1-\frac{\sqrt2}{2}\right)`},
+    ],String.raw`\boxed{${fraction(2*(b**3-a**3),3)}\pi\left(1-\frac{\sqrt2}{2}\right)}`);
+  },
+  "sp-4": (rng) => {
+    const a=rng.int(1,6),coefficient=a**3;
+    return body({a,coefficient},`Find the volume inside x²+y²+z²=${2*a}z and above z=√(x²+y²).`,undefined,
+      "The sphere becomes ρ=2a cosφ; above the cone means φ≤π/4.",[
+      {label:"Radial boundary",explanation:"Divide ρ²=2aρcosφ by ρ away from the origin; include ρ=0.",math:String.raw`0\le\rho\le${2*a}\cos\phi`},
+      {label:"Cone",explanation:"Above z=r is closer to +z.",math:String.raw`0\le\theta\le2\pi,\quad0\le\phi\le\frac\pi4`},
+      {label:"Integrate",explanation:"The angular integral of cos³φ sinφ from 0 to π/4 is 3/16.",math:String.raw`V=\frac{2\pi}{3}(${2*a})^3\cdot\frac{3}{16}=${coefficient}\pi`},
+    ],String.raw`\boxed{${coefficient}\pi}`);
+  },
+  "sp-5": (rng) => {
+    const R=rng.int(1,6),coefficient=R**4/4;
+    return body({R,coefficient},`Evaluate ∭E z dV over the upper hemisphere x²+y²+z²≤${R**2}, z≥0.`,undefined,
+      "Use z=ρ cosφ and multiply by ρ² sinφ.",[
+      {label:"Upper hemisphere",explanation:"z≥0 gives inclination 0 to π/2.",math:String.raw`0\le\rho\le${R},\quad0\le\phi\le\frac\pi2,\quad0\le\theta\le2\pi`},
+      {label:"Convert the integrand",explanation:"The power of ρ becomes three.",math:String.raw`I=\int_0^{2\pi}\int_0^{\pi/2}\int_0^{${R}}\rho^3\cos\phi\sin\phi\,d\rho\,d\phi\,d\theta`},
+      {label:"Evaluate",explanation:"Radial factor R⁴/4; inclination factor 1/2; azimuth 2π.",math:String.raw`I=2\pi\cdot\frac{${R}^4}{4}\cdot\frac12=${fraction(R**4,4)}\pi`},
+    ],String.raw`\boxed{${fraction(R**4,4)}\pi}`);
+  },
+  "sp-6": (rng) => {
+    const R=rng.int(1,6),coefficient=4*R**5/5;
+    return body({R,coefficient},`Evaluate ∭E (x²+y²+z²) dV for the centered ball of radius ${R}.`,undefined,
+      "The integrand transforms to ρ²; the complete integrand is ρ⁴ sinφ.",[
+      {label:"Transform integrand",explanation:"Distance squared is ρ².",math:String.raw`(x^2+y^2+z^2)dV=\rho^4\sin\phi\,d\rho\,d\phi\,d\theta`},
+      {label:"Bounds",explanation:"Full ball: all azimuth and inclination angles.",math:String.raw`I=\int_0^{2\pi}\int_0^\pi\int_0^{${R}}\rho^4\sin\phi\,d\rho\,d\phi\,d\theta`},
+      {label:"Evaluate",explanation:"Radial integral gives R⁵/5, angular factors multiply to 4π.",math:String.raw`I=4\pi\frac{${R}^5}{5}=${fraction(4*R**5,5)}\pi`},
+    ],String.raw`\boxed{${fraction(4*R**5,5)}\pi}`);
+  },
+  "sp-7": (rng) => {
+    const a=rng.int(1,4),b=rng.int(a+1,a+6),coefficient=(b**3-a**3)/6;
+    return body({a,b,coefficient},`Find the volume in the first octant between spherical radii ${a} and ${b}.`,undefined,
+      "The first octant occupies a quarter of azimuth and half of inclination.",[
+      {label:"Angles",explanation:"x,y,z≥0 means both θ and φ range from 0 to π/2.",math:String.raw`0\le\theta\le\frac\pi2,\quad0\le\phi\le\frac\pi2`},
+      {label:"Integrate",explanation:"The radial bounds describe the shell.",math:String.raw`V=\int_0^{\pi/2}\int_0^{\pi/2}\int_${a}^{${b}}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`},
+      {label:"Check with symmetry",explanation:"The octant is one eighth of the full shell.",math:String.raw`V=\frac18\cdot\frac{4\pi}{3}(${b**3}-${a**3})=${fraction(b**3-a**3,6)}\pi`},
+    ],String.raw`\boxed{${fraction(b**3-a**3,6)}\pi}`);
+  },
+  "sp-8": (rng) => {
+    const R=rng.int(1,7),k=rng.int(1,5),result=0;
+    return body({R,k,result},`Evaluate ∭E ${k}x dV on the ball x²+y²+z²≤${R**2}.`,undefined,
+      "Reflect x↦−x; the centered ball is invariant, but the integrand changes sign.",[
+      {label:"Symmetry",explanation:"For every (x,y,z) the opposite-x point belongs to the same ball.",math:String.raw`f(-x,y,z)=-f(x,y,z)`},
+      {label:"Convert",explanation:"x=ρ sinφ cosθ; multiply by ρ² sinφ.",math:String.raw`${k}x\,dV=${k}\rho^3\sin^2\phi\cos\theta\,d\rho\,d\phi\,d\theta`},
+      {label:"Angular cancellation",explanation:"The azimuth makes a complete turn.",math:String.raw`\int_0^{2\pi}\cos\theta\,d\theta=0\quad\Longrightarrow\quad I=0`},
+    ],String.raw`\boxed{0}`);
+  },
+
+
+  // Canonical Stewart 15.10: parameterized Jacobian families.
+  "cv-1": (rng) => {
+    const A=rng.int(1,5), B=rng.int(1,5), C=rng.int(0,4), n=A*A*B;
+    return body({A,B,C,n,denominator:4},`Evaluate ∫∫R(x−y)dA where ${0}≤x−y≤${A}, ${C}≤x+y≤${C+B}.`,undefined,
+      "Use u=x−y, v=x+y, with inverse Jacobian 1/2.",[
+        {label:"Straighten the lines",explanation:"These two linear families form independent source bounds.",math:String.raw`0\le u\le${A},\quad ${C}\le v\le${C+B}`},
+        {label:"Inverse and determinant",explanation:"Solve x=(u+v)/2 and y=(v−u)/2; area scale is 1/2.",math:String.raw`|J|=\frac12,\quad x-y=u`},
+        {label:"Integrate",explanation:"The v interval has length B.",math:String.raw`\int_0^{${A}}\int_${C}^{${C+B}}\frac u2\,dv\,du=${fraction(n,4)}`}
+      ],String.raw`\boxed{${fraction(n,4)}}`);
+  },
+  "cv-2": (rng) => {
+    const U=rng.int(1,5),V=rng.int(1,5),n=5*(4*U*U*V+3*U*V*V);
+    return body({U,V,n,denominator:2},`For x=3u+v, y=u+2v, 0≤u≤${U}, 0≤v≤${V}, integrate x+y on the image.`,undefined,
+      "Use |J|=5 and x+y=4u+3v.",[
+        {label:"Jacobian",explanation:"The mapping is linear and has constant area scaling.",math:String.raw`|J|=|3\cdot2-1\cdot1|=5`},
+        {label:"New integrand",explanation:"Substitute the affine coordinates.",math:String.raw`x+y=4u+3v`},
+        {label:"Integrate",explanation:"Evaluate two elementary monomials on a rectangle.",math:String.raw`\int_0^{${U}}\int_0^{${V}}5(4u+3v)\,dv\,du=${fraction(n,2)}`}
+      ],String.raw`\boxed{${fraction(n,2)}}`);
+  },
+  "cv-3": (rng) => {
+    const a=rng.int(1,3),b=rng.int(a+1,a+5),k=rng.int(2,5),n=(b*b-a*a)*(k-1),d=4*k;
+    return body({a,b,k,n,denominator:d},`In the first quadrant bounded by xy=${a}, xy=${b}, y=x and y=${k}x, evaluate ∫∫R x² dA.`,undefined,
+      "Set u=xy, v=y/x; x²=u/v and dA=du dv/(2v).",[
+        {label:"Rectangular source",explanation:"First-quadrant positivity makes the inverse unique.",math:String.raw`${a}\le u\le${b},\quad1\le v\le${k}`},
+        {label:"Inverse scale",explanation:"The forward Jacobian is 2v; invert it.",math:String.raw`|J|=\frac1{2v},\quad x^2=\frac uv`},
+        {label:"Evaluate",explanation:"Separate u and v factors.",math:String.raw`\int_${a}^{${b}}\int_1^{${k}}\frac{u}{2v^2}\,dv\,du=${fraction(n,d)}`}
+      ],String.raw`\boxed{${fraction(n,d)}}`);
+  },
+  "cv-4": (rng) => {
+    const a=rng.int(1,3),b=rng.int(a+1,a+5),c=rng.int(1,3),d=rng.int(c+1,c+5),result=(b-a)*(d-c);
+    return body({a,b,c,d,result},`In the first quadrant, let ${a}≤x²−y²≤${b}, ${c}≤xy≤${d}. Evaluate ∫∫R 2(x²+y²) dA.`,undefined,
+      "Choose u=x²−y², v=xy. The weighted integrand cancels the inverse Jacobian.",[
+        {label:"New rectangular region",explanation:"The repeated level expressions are the correct variables.",math:String.raw`${a}\le u\le${b},\quad${c}\le v\le${d}`},
+        {label:"Inverse determinant",explanation:"The forward determinant is 2(x²+y²), positive in this region.",math:String.raw`dA=\frac{du\,dv}{2\sqrt{u^2+4v^2}}`},
+        {label:"Cancellation",explanation:"The transformed function is 2√(u²+4v²); the product with dA is 1.",math:String.raw`\int_${a}^{${b}}\int_${c}^{${d}}1\,dv\,du=${result}`}
+      ],String.raw`\boxed{${result}}`);
+  },
+  "cv-5": (rng) => {
+    const a=rng.int(1,8),b=rng.int(1,8),coefficient=a*b;
+    return body({a,b,coefficient},`Find the area of the ellipse x²/${a*a}+y²/${b*b}≤1.`,undefined,
+      "Use x=a r cosθ, y=b r sinθ on the unit polar disk.",[
+        {label:"Change coordinates",explanation:"Stretch the disk horizontally and vertically.",math:String.raw`x=${a}r\cos\theta,\quad y=${b}r\sin\theta`},
+        {label:"Jacobian",explanation:"Multiplication by the semiaxes and polar radius is essential.",math:String.raw`|J|=${coefficient}r`},
+        {label:"Evaluate",explanation:"Integrate r from 0 to 1 and θ through 2π.",math:String.raw`\int_0^{2\pi}\int_0^1 ${coefficient}r\,dr\,d\theta=${coefficient}\pi`}
+      ],String.raw`\boxed{${coefficient}\pi}`);
+  },
+  "cv-6": (rng) => {
+    const R=rng.int(1,7),coefficient=R**4/2;
+    return body({R,coefficient},`Evaluate ∫∫R(x²+y²)dA on x²+y²≤${R*R}.`,undefined,
+      "Polar substitution yields integrand r³, not r².",[
+        {label:"Polar disk",explanation:"The radial limit is R.",math:String.raw`0\le r\le${R},\quad0\le\theta\le2\pi`},
+        {label:"Transformed integrand",explanation:"Multiply distance squared r² by the polar determinant r.",math:String.raw`(x^2+y^2)dA=r^3\,dr\,d\theta`},
+        {label:"Integrate",explanation:"The radial integral is R⁴/4.",math:String.raw`\int_0^{2\pi}\int_0^{${R}}r^3\,dr\,d\theta=${fraction(R**4,2)}\pi`}
+      ],String.raw`\boxed{${fraction(R**4,2)}\pi}`);
+  },
+  "cv-7": (rng) => {
+    const L=rng.int(1,6),result=6*L**4;
+    return body({L,result},`For [0,${L}]³ with x=u+v, y=v+w, z=u+w, evaluate ∫∫∫R(x+y+z)dV.`,undefined,
+      "Use 3×3 determinant 2; x+y+z=2(u+v+w).",[
+        {label:"Volume Jacobian",explanation:"The coordinate vectors span a parallelepiped twice the source volume.",math:String.raw`\det\begin{bmatrix}1&1&0\\0&1&1\\1&0&1\end{bmatrix}=2`},
+        {label:"Replace the integrand",explanation:"Both determinant and integrand contribute a factor 2.",math:String.raw`(x+y+z)dV=4(u+v+w)\,du\,dv\,dw`},
+        {label:"Integrate",explanation:"Each of three variables contributes L⁴/2.",math:String.raw`\int_0^{${L}}\int_0^{${L}}\int_0^{${L}}4(u+v+w)\,dw\,dv\,du=${result}`}
+      ],String.raw`\boxed{${result}}`);
+  },
+  "cv-8": (rng) => {
+    const U=rng.int(1,4),V=rng.int(1,4),W=rng.int(U,U+5),result=6*U*V*W*W-3*U*U*V*W;
+    return body({U,V,W,result},`For 0≤u≤${U}, 0≤v≤${V}, 0≤w≤${W}, with x=u+2v, y=3v, z=2w−u, integrate z over the image.`,undefined,
+      "Use determinant 6 and z=2w−u.",[
+        {label:"Volume Jacobian",explanation:"The image volume is six times the box volume.",math:String.raw`\det\begin{bmatrix}1&2&0\\0&3&0\\-1&0&2\end{bmatrix}=6`},
+        {label:"Transform height",explanation:"The height coordinate is 2w−u, not w.",math:String.raw`z\,dV=6(2w-u)\,du\,dv\,dw`},
+        {label:"Integrate",explanation:"Average z equals W−U/2 on this box.",math:String.raw`\int_0^{${U}}\int_0^{${V}}\int_0^{${W}}6(2w-u)\,dw\,dv\,du=${result}`}
+      ],String.raw`\boxed{${result}}`);
+  },
+
+  // Unit 16.1: evaluating, interpreting, and differentiating vector fields.
+  "u16vf-1": (r) => { const a=r.int(1,6),b=r.int(1,6),x=r.int(-4,4),y=r.int(-4,4);return body({a,b,x,y,resultX:a*x,resultY:b*y},`Evaluate F=⟨${a}x,${b}y⟩ at (${x},${y}).`,undefined,"Substitute the point in each component.",[{label:"Substitute",explanation:"Replace x and y with their values.",math:String.raw`\mathbf F(${x},${y})=\langle${a}(${x}),${b}(${y})\rangle`},{label:"Compute",explanation:"Scale each coordinate independently.",math:String.raw`\mathbf F=\langle${a*x},${b*y}\rangle`}],String.raw`\boxed{\langle${a*x},${b*y}\rangle}`);},
+  "u16vf-2": (r) => {const x=r.int(1,5),y=r.int(1,5),z=r.int(1,5);return body({x,y,z,a:y*z,b:x*z,c:x*y},`Evaluate F=⟨yz,xz,xy⟩ at (${x},${y},${z}).`,undefined,"Multiply the correct pairs of coordinates.",[{label:"Substitute",explanation:"Keep x, y, z in the displayed order.",math:String.raw`\langle(${y})(${z}),(${x})(${z}),(${x})(${y})\rangle`},{label:"Compute",explanation:"Each component is a product of two given numbers.",math:String.raw`\langle${y*z},${x*z},${x*y}\rangle`}],String.raw`\boxed{\langle${y*z},${x*z},${x*y}\rangle}`);},
+  "u16vf-3":(r)=>{const a=r.int(1,6),b=r.int(1,6),c=r.int(1,5);return body({a,b,c},`Find ∇f for f=${a}x²+${b}y²+${c}xy.`,undefined,"Differentiate each component while holding the other coordinate constant.",[{label:"x partial",explanation:"Differentiate polynomial terms in x.",math:String.raw`f_x=${2*a}x+${c}y`},{label:"y partial",explanation:"Differentiate polynomial terms in y.",math:String.raw`f_y=${c}x+${2*b}y`}],String.raw`\boxed{\nabla f=\langle${2*a}x+${c}y,${c}x+${2*b}y\rangle}`);},
+  "u16vf-4":(r)=>{const a=r.int(1,6),b=r.int(1,6);return body({a,b},`Recover a scalar potential for F=⟨${2*a}x,${2*b}y⟩.`,undefined,"Integrate the first component and match the second.",[{label:"Integrate P",explanation:"An unknown function of y remains.",math:String.raw`f=${a}x^2+g(y)`},{label:"Match Q",explanation:"g′(y) equals the second component.",math:String.raw`g(y)=${b}y^2+C`}],String.raw`\boxed{f=${a}x^2+${b}y^2+C}`);},
+  "u16vf-5":(r)=>{const x=r.int(1,6),y=r.int(1,6);return body({x,y,radX:x,radY:y,rotX:-y,rotY:x},`At (${x},${y}), evaluate radial A=⟨x,y⟩ and rotational B=⟨−y,x⟩.`,undefined,"Radial points outward; rotational turns each arrow 90° counterclockwise.",[{label:"Radial",explanation:"Copy the position coordinates.",math:String.raw`\mathbf A=\langle${x},${y}\rangle`},{label:"Rotational",explanation:"Swap coordinates and negate the old y.",math:String.raw`\mathbf B=\langle${-y},${x}\rangle`}],String.raw`\boxed{A=\langle${x},${y}\rangle,\ B=\langle${-y},${x}\rangle}`);},
+  "u16vf-6":(r)=>{const a=r.int(1,6),b=r.int(1,6);return body({a,b,squared:a*a+b*b},`Find ||F(${a},${b})|| if F(x,y)=⟨x,y⟩.`,undefined,"Use the Euclidean norm.",[{label:"Square",explanation:"Add squared components.",math:String.raw`\|F\|^2=${a*a}+${b*b}=${a*a+b*b}`},{label:"Root",explanation:"Take the nonnegative square root.",math:String.raw`\|F\|=\sqrt{${a*a+b*b}}`}],String.raw`\boxed{\sqrt{${a*a+b*b}}}`);},
+  "u16vf-7":(r)=>{const a=r.int(1,6),b=r.int(1,6),x=r.int(1,5),y=r.int(1,5);return body({a,b,x,y,gx:2*a*x,gy:2*b*y},`Evaluate ∇(${a}x²+${b}y²) at (${x},${y}).`,undefined,"Differentiate first, evaluate second.",[{label:"Differentiate",explanation:"Treat the other coordinate as constant.",math:String.raw`\nabla f=\langle${2*a}x,${2*b}y\rangle`},{label:"Evaluate",explanation:"Substitute x and y into both gradient components.",math:String.raw`\langle${2*a*x},${2*b*y}\rangle`}],String.raw`\boxed{\langle${2*a*x},${2*b*y}\rangle}`);},
+  "u16vf-8":(r)=>{const k=r.int(1,7),R=r.int(1,6);return body({k,R,tx:0,ty:k*R},`For F=⟨−${k}y,${k}x⟩, find the arrow at (${R},0) and identify its rotation direction.`,undefined,"Evaluate on the positive x-axis.",[{label:"Evaluate",explanation:"At y=0, the first component vanishes.",math:String.raw`F(${R},0)=\langle0,${k*R}\rangle`},{label:"Interpret",explanation:"An upward arrow on the positive x-axis means counterclockwise rotation.",math:String.raw`\text{counterclockwise}`}],String.raw`\boxed{\langle0,${k*R}\rangle\text{, CCW}}`);},
+  // Unit 16.2: ds vs dr, orientation, wire density, and 3D curves.
+  "u16li-1":(r)=>{const L=r.int(1,6),k=r.int(1,5);return body({L,k,n:k*L*L},`Evaluate ∫C ${k}x ds on r(t)=⟨t,t⟩, 0≤t≤${L}.`,undefined,"Speed is √2, not 1.",[{label:"Speed",explanation:"Differentiate both components.",math:String.raw`ds=\sqrt2\,dt`},{label:"Integrate",explanation:"Substitute x=t.",math:String.raw`\int_0^{${L}}${k}t\sqrt2dt=${fraction(k*L*L,2)}\sqrt2`}],String.raw`\boxed{${fraction(k*L*L,2)}\sqrt2}`);},
+  "u16li-2":(r)=>{const a=r.int(1,5),L=r.int(1,6),k=r.int(1,4);return body({a,L,k,squared:1+a*a,n:k*a*L*L},`Evaluate ∫C ${k}y ds for r(t)=⟨t,${a}t⟩, 0≤t≤${L}.`,undefined,"Multiply y(t) by speed √(1+a²).",[{label:"Arc length factor",explanation:"The derivative is ⟨1,a⟩.",math:String.raw`ds=\sqrt{${1+a*a}}dt`},{label:"Integrate",explanation:"Replace y with at.",math:String.raw`\int_0^{${L}}${k*a}t\sqrt{${1+a*a}}dt=${fraction(k*a*L*L,2)}\sqrt{${1+a*a}}`}],String.raw`\boxed{${fraction(k*a*L*L,2)}\sqrt{${1+a*a}}}`);},
+  "u16li-3":(r)=>{const a=r.int(1,6),b=r.int(1,6),rho=r.int(1,6);return body({a,b,rho,length2:a*a+b*b},`Find mass of a wire from (0,0) to (${a},${b}) with constant density ${rho}.`,undefined,"Mass equals density times segment length.",[{label:"Parametrize",explanation:"The velocity is constant.",math:String.raw`\mathbf r(t)=\langle${a}t,${b}t\rangle,\quad0\le t\le1`},{label:"Integrate density",explanation:"Multiply density by speed.",math:String.raw`m=\int_0^1${rho}\sqrt{${a*a+b*b}}dt`}],String.raw`\boxed{${rho}\sqrt{${a*a+b*b}}}`);},
+  "u16li-4":(r)=>{const p=r.int(1,6),q=r.int(1,6),a=r.int(1,5),b=r.int(1,5);return body({p,q,a,b,result:p*a+q*b},`Compute work of constant F=⟨${p},${q}⟩ on any curve from (0,0) to (${a},${b}).`,undefined,"A constant field dots with net displacement.",[{label:"Displacement",explanation:"Only the endpoints matter for a constant field.",math:String.raw`\Delta r=\langle${a},${b}\rangle`},{label:"Dot product",explanation:"Use components of force and displacement.",math:String.raw`W=${p}(${a})+${q}(${b})=${p*a+q*b}`}],String.raw`\boxed{${p*a+q*b}}`);},
+  "u16li-5":(r)=>{const R=r.int(1,6),k=r.int(1,6);return body({R,k,coefficient:-k*R*R},`Work for F=⟨${k}y,−${k}x⟩ along the CCW quarter circle of radius ${R} (first quadrant).`,undefined,"Use r=⟨Rcos t,Rsin t⟩, 0≤t≤π/2.",[{label:"Dot with tangent",explanation:"The field opposes the CCW tangent.",math:String.raw`F(r)\cdot r'=-${k*R*R}`},{label:"Integrate",explanation:"Quarter turn has angle π/2.",math:String.raw`W=\int_0^{\pi/2}(-${k*R*R})dt=-${fraction(k*R*R,2)}\pi`}],String.raw`\boxed{-${fraction(k*R*R,2)}\pi}`);},
+  "u16li-6":(r)=>{const L=r.int(1,7),p=r.int(1,7);return body({L,p,forward:p*L,reverse:-p*L},`Compute work of F=⟨${p},0⟩ from (0,0) to (${L},0) and on the reversed segment.`,undefined,"Reversing an oriented vector line integral changes its sign.",[{label:"Forward",explanation:"Integrate p dx along increasing x.",math:String.raw`W=${p}(${L})=${p*L}`},{label:"Reverse",explanation:"The endpoints are swapped.",math:String.raw`W_{-C}=-${p*L}`}],String.raw`\boxed{${p*L}\text{ forward},\ -${p*L}\text{ reverse}}`);},
+  "u16li-7":(r)=>{const k=r.int(1,7),R=r.int(1,6);return body({k,R,coefficient:2*k*R*R},`Compute ∮C F·dr for F=⟨−${k}y,${k}x⟩ on CCW circle of radius ${R}.`,undefined,"The field is tangent to the circle.",[{label:"Dot product",explanation:"A full-turn parametrization gives a constant integrand.",math:String.raw`F(r)\cdot r'=${k*R*R}`},{label:"Evaluate",explanation:"Integrate t from 0 to 2π.",math:String.raw`W=\int_0^{2\pi}${k*R*R}dt=${2*k*R*R}\pi`}],String.raw`\boxed{${2*k*R*R}\pi}`);},
+  "u16li-8":(r)=>{const a=r.int(1,5),b=r.int(1,5),L=r.int(1,5);return body({a,b,L,n:b*L*L,speed2:1+a*a+b*b},`Evaluate ∫C z ds for r(t)=⟨t,${a}t,${b}t⟩, 0≤t≤${L}.`,undefined,"Compute 3D speed, including z′.",[{label:"Speed",explanation:"All three coordinate derivatives contribute.",math:String.raw`\|r'\|=\sqrt{${1+a*a+b*b}}`},{label:"Integrate",explanation:"Along the curve, z=bt.",math:String.raw`\int_0^{${L}}${b}t\sqrt{${1+a*a+b*b}}dt=${fraction(b*L*L,2)}\sqrt{${1+a*a+b*b}}`}],String.raw`\boxed{${fraction(b*L*L,2)}\sqrt{${1+a*a+b*b}}}`);},
+  // Unit 16.3: revised scalar-vs-vector practice and global topology.
+  "u16ft-1":(r)=>{const a=r.int(1,5),L=r.int(1,6);return body({a,L,speed2:1+a*a},`Evaluate scalar ∫C y ds along r(t)=⟨t,${a}t⟩, 0≤t≤${L}; do NOT use FTLI.`,undefined,"FTLI concerns ∫F·dr, whereas ds requires speed.",[{label:"Scalar weight",explanation:"Substitute y=at.",math:String.raw`y(t)=${a}t,\quad ds=\sqrt{${1+a*a}}dt`},{label:"Integrate",explanation:"This is scalar accumulation.",math:String.raw`\int_0^{${L}}${a}t\sqrt{${1+a*a}}dt=${fraction(a*L*L,2)}\sqrt{${1+a*a}}`}],String.raw`\boxed{${fraction(a*L*L,2)}\sqrt{${1+a*a}}}`);},
+  "u16ft-2":(r)=>{const a=r.int(1,5),b=r.int(1,5),X=r.int(1,5),Y=r.int(1,5);return body({a,b,X,Y,result:a*X*X+b*Y*Y},`F=⟨${2*a}x,${2*b}y⟩. Find potential and work (0,0)→(${X},${Y}).`,undefined,"Integrate the x-component, then match f_y.",[{label:"Potential",explanation:"The field is a gradient of a quadratic.",math:String.raw`f=${a}x^2+${b}y^2`},{label:"Endpoint difference",explanation:"Subtract f(0,0) from f(X,Y).",math:String.raw`W=${a*X*X}+${b*Y*Y}=${a*X*X+b*Y*Y}`}],String.raw`\boxed{${a*X*X+b*Y*Y}}`);},
+  "u16ft-3":(r)=>{const a=r.int(1,6),b=r.int(1,6);return body({a,b,result:a},`F=⟨eˣ cos y,−eˣ sin y+${2*b}y⟩. From (0,0) to (ln ${a+1},0), find work.`,undefined,"Use potential eˣ cos y+b y²; here both endpoints have y=0.",[{label:"Potential",explanation:"Differentiate to verify both components.",math:String.raw`f=e^x\cos y+${b}y^2`},{label:"Endpoints",explanation:"The terminal exponential is a+1 and the initial exponential is 1.",math:String.raw`W=${a+1}-1=${a}`}],String.raw`\boxed{${a}}`);},
+  "u16ft-4":(r)=>{const a=r.int(1,5),b=r.int(1,5),c=r.int(1,5);return body({a,b,c,result:a*b+b*c+c*a},`Compute conservative work of F=⟨y+z,x+z,x+y⟩ from origin to (${a},${b},${c}).`,undefined,"A potential is xy+xz+yz.",[{label:"Potential check",explanation:"Its three partial derivatives reproduce the field.",math:String.raw`f=xy+xz+yz`},{label:"Endpoint",explanation:"The potential at origin is zero.",math:String.raw`W=${a*b}+${a*c}+${b*c}=${a*b+a*c+b*c}`}],String.raw`\boxed{${a*b+a*c+b*c}}`);},
+  "u16ft-5":(r)=>{const a=r.int(1,5),b=r.int(1,5);return body({a,b,result:0},`For gradient F=∇(${a}x²+${b}y²), find ∮C F·dr around any closed curve in R².`,undefined,"Potential is defined throughout the plane.",[{label:"Check gradient",explanation:"The field is conservative everywhere.",math:String.raw`F=\nabla(${a}x^2+${b}y^2)`},{label:"Closed endpoints",explanation:"Start and end coincide, so potential differences cancel.",math:String.raw`\oint_C F\cdot dr=0`}],String.raw`\boxed{0}`);},
+  "u16ft-6":(r)=>{const a=r.int(1,6),b=r.int(1,6);return body({a,b,difference:a},`For F=⟨${a}y,0⟩, compare P_y and Q_x on R². Conservative?`,undefined,"Differentiate the opposite components.",[{label:"Cross partials",explanation:"P changes with y; Q is constantly zero.",math:String.raw`P_y=${a},\quad Q_x=0`},{label:"Conclude",explanation:"The necessary equality fails.",math:String.raw`${a}\ne0\Rightarrow\text{not conservative}`}],String.raw`\boxed{\text{not conservative}}`);},
+  "u16ft-7":(r)=>{const a=r.int(1,6),L=r.int(1,7);return body({a,L,forward:a*L,reverse:-a*L},`Find work of F=⟨${a},0⟩ along a segment (0,0)→(${L},0), then reverse it.`,undefined,"Use the direction-dependent dr integral.",[{label:"Forward",explanation:"A constant field dotted with displacement.",math:String.raw`W=${a*L}`},{label:"Reversed",explanation:"Swap endpoints, negate displacement.",math:String.raw`W_{-C}=-${a*L}`}],String.raw`\boxed{${a*L},\ -${a*L}}`);},
+  "u16ft-8":(r)=>{const R=r.int(1,7),k=r.int(1,6);return body({R,k,coefficient:2*k},`For G=${k}⟨−y/r²,x/r²⟩ on R²\\{0}, find CCW circulation around circle radius ${R}. Is G globally conservative?`,undefined,"The origin is absent; a closed loop can wind around it.",[{label:"Direct parametrization",explanation:"The dot product simplifies to the constant k.",math:String.raw`G(r(t))\cdot r'(t)=${k}`},{label:"Loop and topology",explanation:"Nonzero work around a loop rules out a global potential.",math:String.raw`W=\int_0^{2\pi}${k}dt=${2*k}\pi`}],String.raw`\boxed{${2*k}\pi\text{; not globally conservative}}`);},
+  // Unit 16.4: revised circulation / flux / holes curriculum.
+  "u16gt-1":(r)=>{const a=r.int(1,5),b=r.int(1,5),p=r.int(1,6),q=r.int(1,6);return body({a,b,p,q,result:(p+q)*a*b},`CCW rectangle [0,${a}]×[0,${b}]: ∮(−${p}y dx+${q}x dy).`,undefined,"Calculate Qx−Py; multiply by rectangle area.",[{label:"Curl",explanation:"Derivative of qx is q; derivative of −py is −p.",math:String.raw`Q_x-P_y=${q}+${p}=${p+q}`},{label:"Green",explanation:"Area of the rectangle is ab.",math:String.raw`W=(${p+q})(${a*b})=${(p+q)*a*b}`}],String.raw`\boxed{${(p+q)*a*b}}`);},
+  "u16gt-2":(r)=>{const R=r.int(1,7),p=r.int(1,6),q=r.int(1,6);return body({R,p,q,coefficient:(p+q)*R*R},`Evaluate ∮(−${p}y dx+${q}x dy) on CCW circle x²+y²=${R*R}.`,undefined,"Curl is constant; area is πR².",[{label:"Curl",explanation:"Qx−Py=p+q.",math:String.raw`Q_x-P_y=${p+q}`},{label:"Disk",explanation:"Multiply by the disk area.",math:String.raw`W=${p+q}\pi(${R}^2)=${(p+q)*R*R}\pi`}],String.raw`\boxed{${(p+q)*R*R}\pi}`);},
+  "u16gt-3":(r)=>{const a=r.int(1,6),b=r.int(1,6),k=r.int(1,6);return body({a,b,k,n:-k*a*a*b},`Clockwise triangle (0,0),(${a},0),(0,${b}): evaluate ∮ ${k}x² dy.`,undefined,"Qx=2kx; integrate over triangle, then reverse sign.",[{label:"Curl",explanation:"P=0 and Q=kx².",math:String.raw`Q_x-P_y=${2*k}x`},{label:"Orientation",explanation:"For the triangle, ∬x dA=a²b/6.",math:String.raw`W_{CW}=-${2*k}\frac{${a*a*b}}6=-${fraction(k*a*a*b,3)}`}],String.raw`\boxed{-${fraction(k*a*a*b,3)}}`);},
+  "u16gt-4":(r)=>{const a=r.int(1,7),b=r.int(1,7);return body({a,b,coefficient:a*b},`Find area enclosed by x=${a}cos t,y=${b}sin t (CCW), via the boundary formula.`,undefined,"Integrate (x y′−y x′)/2.",[{label:"Derivative",explanation:"For an ellipse, the integrand is the constant ab.",math:String.raw`xy'-yx'=${a*b}`},{label:"Area",explanation:"Integrate half the constant over 2π.",math:String.raw`A=\frac12\int_0^{2\pi}${a*b}dt=${a*b}\pi`}],String.raw`\boxed{${a*b}\pi}`);},
+  "u16gt-5":(r)=>{const a=r.int(1,6),b=r.int(1,6),p=r.int(1,6),q=r.int(1,6);const result=p*a*a*b+q*a*b*b;return body({a,b,p,q,result},`Outward flux of F=⟨${p}x²,${q}y²⟩ across rectangle [0,${a}]×[0,${b}].`,undefined,"Flux uses Px+Qy, not Qx−Py.",[{label:"Divergence",explanation:"Differentiate each component in its own coordinate.",math:String.raw`P_x+Q_y=${2*p}x+${2*q}y`},{label:"Double integral",explanation:"Integrate over the rectangle.",math:String.raw`\iint_D(${2*p}x+${2*q}y)dA=${result}`}],String.raw`\boxed{${result}}`);},
+  "u16gt-6":(r)=>{const R=r.int(1,6),p=r.int(1,6);return body({R,p,coefficient:-2*p*R*R},`Clockwise circle radius ${R}: ∮(−${p}y dx+${p}x dy).`,undefined,"Negate the CCW circulation.",[{label:"Curl",explanation:"Both partial derivatives contribute p.",math:String.raw`Q_x-P_y=${2*p}`},{label:"Reverse",explanation:"Multiply by πR² and negate.",math:String.raw`W=-${2*p*R*R}\pi`}],String.raw`\boxed{-${2*p*R*R}\pi}`);},
+  "u16gt-7":(r)=>{const a=r.int(1,4),b=r.int(a+1,a+5),k=r.int(1,6);return body({a,b,k,result:0},`For G=${k}⟨−y/r²,x/r²⟩, evaluate positive total boundary circulation of annulus ${a}≤r≤${b}.`,undefined,"Use outer CCW and inner CW. The field is smooth on the annulus.",[{label:"Boundary components",explanation:"Each CCW circle contributes 2πk; inner orientation is reversed.",math:String.raw`W_{\rm outer}=${2*k}\pi,\quad W_{\rm inner}=-${2*k}\pi`},{label:"Combine",explanation:"Zero curl on the annulus agrees with the cancellation.",math:String.raw`W_{\partial D}=0`}],String.raw`\boxed{0}`);},
+  "u16gt-8":(r)=>{const R=r.int(1,7),k=r.int(1,6);return body({R,k,coefficient:2*k},`For G=${k}⟨−y/r²,x/r²⟩ on CCW circle radius ${R}, can Green be applied to the filled disk? Find work directly.`,undefined,"The origin is a singularity; Green cannot be applied to a disk containing it.",[{label:"Domain",explanation:"G has a singularity at (0,0), which lies inside the circle.",math:String.raw`(0,0)\notin\mathrm{dom}(G)`},{label:"Direct computation",explanation:"On a circle G·r′=k.",math:String.raw`\oint G\cdot dr=${2*k}\pi`}],String.raw`\boxed{${2*k}\pi\text{; filled-disk Green invalid}}`);},
+  // Unit 16.5: curl is a vector; divergence a scalar.
+  "u16cd-1":(r)=>{const k=r.int(1,7);return body({k},`Compute curl of F=⟨0,0,${k}xy⟩.`,undefined,"Only R has nonzero derivatives.",[{label:"First component",explanation:"Ry=kx.",math:String.raw`R_y=${k}x`},{label:"Middle sign",explanation:"Pz−Rx=−ky; third is zero.",math:String.raw`\nabla\times F=\langle${k}x,-${k}y,0\rangle`}],String.raw`\boxed{\langle${k}x,-${k}y,0\rangle}`);},
+  "u16cd-2":(r)=>{const a=r.int(1,5),b=r.int(1,5),c=r.int(1,5);return body({a,b,c},`Compute divergence of F=⟨${a}x²,${b}y²,${c}z²⟩.`,undefined,"Differentiate matching components only.",[{label:"Partials",explanation:"Each power is squared.",math:String.raw`P_x=${2*a}x,\ Q_y=${2*b}y,\ R_z=${2*c}z`},{label:"Sum",explanation:"Divergence is a scalar field.",math:String.raw`\nabla\cdot F=${2*a}x+${2*b}y+${2*c}z`}],String.raw`\boxed{${2*a}x+${2*b}y+${2*c}z}`);},
+  "u16cd-3":(r)=>{const k=r.int(1,8);return body({k,curlZ:2*k,div:0},`Find curl and divergence of F=⟨−${k}y,${k}x,0⟩.`,undefined,"Rotation without expansion.",[{label:"Curl",explanation:"Qx−Py=k−(−k).",math:String.raw`\nabla\times F=\langle0,0,${2*k}\rangle`},{label:"Divergence",explanation:"Diagonal partials all vanish.",math:String.raw`\nabla\cdot F=0`}],String.raw`\boxed{\nabla\times F=\langle0,0,${2*k}\rangle,\ \nabla\cdot F=0}`);},
+  "u16cd-4":(r)=>{const a=r.int(1,6),b=r.int(1,6),c=r.int(1,6);return body({a,b,c},`Find curl of gradient ∇(${a}xy+${b}yz+${c}xz).`,undefined,"For a C² potential, curl of the gradient is zero.",[{label:"Gradient",explanation:"Compute all three first partial derivatives.",math:String.raw`\nabla f=\langle${a}y+${c}z,${a}x+${b}z,${b}y+${c}x\rangle`},{label:"Curl",explanation:"Mixed partials cancel pairwise.",math:String.raw`\nabla\times\nabla f=\mathbf0`}],String.raw`\boxed{\mathbf0}`);},
+  "u16cd-5":(r)=>{const a=r.int(1,6),b=r.int(1,6),c=r.int(1,6);return body({a,b,c},`Find curl of F=⟨${a}y,${b}z,${c}x⟩.`,undefined,"Remember the middle component is Pz−Rx.",[{label:"Cross derivatives",explanation:"Ry=0,Qz=b; Pz=0,Rx=c; Qx=0,Py=a.",math:String.raw`R_y-Q_z=-${b},\ P_z-R_x=-${c},\ Q_x-P_y=-${a}`},{label:"Assemble",explanation:"Curl has three components.",math:String.raw`\nabla\times F=\langle-${b},-${c},-${a}\rangle`}],String.raw`\boxed{\langle-${b},-${c},-${a}\rangle}`);},
+  "u16cd-6":(r)=>{const a=r.int(1,5),b=r.int(1,5),c=r.int(1,5),x=r.int(1,4),y=r.int(1,4),z=r.int(1,4);return body({a,b,c,x,y,z,result:2*a*x+2*b*y+2*c*z},`At (${x},${y},${z}), evaluate divergence of F=⟨${a}x²,${b}y²,${c}z²⟩.`,undefined,"Compute a scalar expression, then substitute the point.",[{label:"Divergence",explanation:"Partial derivatives in corresponding coordinates.",math:String.raw`\nabla\cdot F=${2*a}x+${2*b}y+${2*c}z`},{label:"Evaluate",explanation:"Insert given x,y,z.",math:String.raw`\nabla\cdot F=${2*a*x+2*b*y+2*c*z}`}],String.raw`\boxed{${2*a*x+2*b*y+2*c*z}}`);},
+  "u16cd-7":(r)=>{const a=r.int(1,7),b=r.int(1,7),c=r.int(1,7);return body({a,b,c,result:2*(a+b+c)},`Compute Laplacian of f=${a}x²+${b}y²+${c}z².`,undefined,"Laplacian is the sum of the unmixed second partial derivatives.",[{label:"Second derivatives",explanation:"Each squared coordinate contributes a constant.",math:String.raw`f_{xx}=${2*a},\ f_{yy}=${2*b},\ f_{zz}=${2*c}`},{label:"Sum",explanation:"This also equals divergence of the gradient.",math:String.raw`\nabla^2f=${2*(a+b+c)}`}],String.raw`\boxed{${2*(a+b+c)}}`);},
+  "u16cd-8":(r)=>{const k=r.int(1,6),h=r.int(1,6);return body({k,h,div:2*h,curl:2*k},`For F=⟨${h}x−${k}y,${k}x+${h}y,0⟩, find divergence and curl.`,undefined,"Split expansion (h) and rotation (k) terms.",[{label:"Divergence",explanation:"Diagonal derivatives are h and h.",math:String.raw`\nabla\cdot F=${2*h}`},{label:"Curl",explanation:"Qx−Py=k−(−k)=2k.",math:String.raw`\nabla\times F=\langle0,0,${2*k}\rangle`}],String.raw`\boxed{\nabla\cdot F=${2*h},\quad\nabla\times F=\langle0,0,${2*k}\rangle}`);},
+
 };
 
 export const generatedPracticeIds = Object.freeze(Object.keys(generators));

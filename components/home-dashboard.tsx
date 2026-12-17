@@ -10,7 +10,7 @@ export function HomeDashboard() {
   const { completedModules, completedProblems } = useProgress();
   const nextModule = modules.find((module) => !completedModules.includes(module.slug)) ?? modules[0];
   const progress = Math.round((completedModules.length / modules.length) * 100);
-  const chapters = (["Unit 12", "Unit 13", "Unit 14", "Unit 15"] as const).map((chapter) => ({
+  const chapters = (["Unit 12", "Unit 13", "Unit 14", "Unit 15", "Unit 16"] as const).map((chapter) => ({
     chapter,
     modules: modules.filter((module) => module.chapter === chapter),
   }));
@@ -28,7 +28,7 @@ export function HomeDashboard() {
               <span className="text-gold-300">Multivariable Calculus.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-balance text-base leading-8 text-stone-400 sm:text-lg">
-              Review key ideas, follow worked examples, and practice Units 12–15—from vectors and geometry in space through constrained optimization and double integrals.
+              Review key ideas, follow worked examples, and practice Units 12–16—from geometry and multivariable integration through vector fields, line integrals, Green’s theorem, curl, and divergence.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href={`/learn/${nextModule.slug}`} className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-3 text-sm font-bold text-black transition hover:bg-gold-300">
@@ -107,7 +107,9 @@ export function HomeDashboard() {
                           ? "Vector Functions"
                           : chapter === "Unit 14"
                             ? "Functions of Several Variables"
-                            : "Multiple Integrals"}
+                            : chapter === "Unit 15"
+                              ? "Multiple Integrals"
+                              : "Vector Calculus"}
                     </h3>
                   </div>
                   <p className="text-xs uppercase tracking-[.14em] text-stone-600">{chapterModules.length} modules</p>
